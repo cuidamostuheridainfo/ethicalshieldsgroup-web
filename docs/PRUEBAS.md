@@ -1,5 +1,16 @@
 # Pruebas
 
+## 3 dic 2026: seis cambios de animación
+
+Chrome local (Playwright) sobre `diseno/maqueta/index.html`, servido por HTTP, en 1440×900 (mouse) y 390×844 (táctil), con la animación completa y con movimiento reducido. Sin errores de consola y sin desborde horizontal en 1440, 1024, 390 y 360 px.
+- **Hero:** las cuatro empresas llegan en el orden y las posiciones de siempre; el texto aparece al final del vuelo. Al terminar, la cúpula queda quieta (sin cambios de posición) y el botón dice «Repetir animación»; al pulsarlo, la secuencia vuelve a empezar. Pantallas del anillo inferior delante de la persona durante la secuencia: hasta 3 en PC y hasta 1 en el teléfono, a los lados, sin tapar el rostro.
+- **«Conoce nuestras empresas»:** el título queda a 36 px del borde superior en PC y a 24 px en el teléfono; la dirección cambia a `#empresas` y el foco pasa al título. Con Enter funciona igual, y el siguiente Tab va al primer botón del ecosistema. Con movimiento reducido, el salto es inmediato.
+- **Entrada al bajar:** la flecha pasa de 0,35 a 1 de opacidad y el recuadro de 0,82 a 1, ambos desde 10 px más abajo, en unos 280 ms y una sola vez. Con movimiento reducido no se aplica.
+- **Menú del teléfono:** a los 60 ms va por 0,66 de opacidad y −2,8 px; abierto queda en 1. Se cierra con Escape (el foco vuelve a «Menú»), al tocar «Menú» otra vez y al elegir una sección (lleva a `#innovacion`). Cerrado, no recibe el foco. Con movimiento reducido abre sin animación.
+- **Formulario:** «Enviando…» con el botón bloqueado (un segundo clic no repite el envío). Después, confirmación en verde y campos vacíos. Con `?demostracion=error`: mensaje de error en rojo y datos conservados; el reintento confirma.
+- **Teclado:** el orden de tabulación sigue el de la página (menú, botón del hero, pausa, enlace de Quiénes somos y botones del ecosistema).
+- **Pendiente:** prueba en el iPhone de Jenny (Safari).
+
 ## 23 nov 2026: efecto 3D del ecosistema
 
 Chrome local a 1440×900 con mouse: la tarjeta se inclina al mover el puntero, sin reflejo ni borde turquesa, y vuelve a su lugar al salir; la línea de luz recorre el borde del botón al pasar el mouse y se apaga al salir, sin dejar marcas en reposo; sin errores. En el teléfono (táctil) no se activa la inclinación. Con movimiento reducido no hay inclinación. Falta que Jenny lo pruebe con su mouse.

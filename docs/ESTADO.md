@@ -1,10 +1,27 @@
 # Estado del proyecto
 
-Última actualización: 23 de noviembre de 2026, cierre de sesión.
+Última actualización: 3 de diciembre de 2026.
 
 **Resumen para retomar:** estamos en la **Etapa A** y la maqueta de la homepage está en revisión del comité. No hay sitio definitivo, no hay cuentas ni servicios creados y no se tocó el DNS. El hero vigente es el "mar de soluciones": la cúpula de pantallas genéricas, la bajada de las cuatro empresas y la persona realista. El 23 nov se trabajó toda la homepage: tarjetas del hero (imagen arriba, texto abajo sobre fondo claro, textos nuevos), trayectoria en Quiénes somos, logos oficiales y textos y botones propios en el ecosistema con efecto 3D, nueva sección Innovación (longevidad) y formulario de contacto en blanco. El enlace del comité es https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/. Los commits del 23 nov son `0f6afee` (homepage) y `8ce98ba` (destino del botón de innovación); este cierre va en un commit aparte. Los pendientes, en orden, están en `PENDIENTES.md`.
 
-**Al retomar:** Jenny revisa la maqueta en su iPhone y la pasa al comité. No hay trabajo de código abierto ni cambios sin guardar.
+**Al retomar (3 dic):** los seis cambios de animación aprobados por Jenny están integrados en la copia local, sin commit (ver la entrada del 3 dic). Jenny los revisa y hace el commit con GitHub Desktop; después, prueba en su iPhone.
+
+## 3 dic 2026: seis cambios de animación (aprobados por Jenny)
+
+Se integraron desde los archivos de referencia que preparó Jenny con ChatGPT (`Documents/Codex/2026-12-03/new-chat-2/entrega-claude/diseno/maqueta/`), hechos sobre la versión del 23 nov. El repositorio no tenía ediciones posteriores. Cambian `diseno/maqueta/index.html` y `hero-ecosistema.js`; `hero-ecosistema.css` no necesitó cambios.
+1. **Profundidad del hero:** las pantallas lejanas se ven más (opacidad mínima de 0,62) y conservan su contenido detrás de la silueta. Algunas del anillo inferior bajan un poco y pasan por delante de la persona solo a los lados, sin tapar el rostro. Al terminar la secuencia, la cúpula queda quieta y atenuada, y el botón de pausa pasa a decir «Repetir animación».
+2. **Llegada de las empresas:** la secuencia es algo más rápida (empieza a los 2,4 s y sale una cada 1,9 s, con un vuelo de 1,35 s). Cada tarjeta desacelera al llegar y su texto aparece en el último tercio del vuelo. Se mantienen el orden y las posiciones.
+3. **«Conoce nuestras empresas»:** desplaza en 360 ms hasta el título «Conoce nuestro ecosistema», cambia la dirección a `#empresas` y le pasa el foco al título. Con movimiento reducido, el salto es inmediato.
+4. **Entrada al bajar:** la flecha del enlace de Quiénes somos y el recuadro «Una mirada hacia la longevidad» suben 10 px y ganan opacidad en 280 ms, una sola vez.
+5. **Menú del teléfono:** abre en 200 ms bajando un poco y cierra en 150 ms al elegir una sección, al tocar «Menú» otra vez o con Escape (el foco vuelve al botón). Cerrado, no recibe el foco del teclado. Con movimiento reducido, sin animación.
+6. **Formulario:** estados simulados «Enviando…», error y confirmación. Bloquea la doble activación; en caso de error conserva los datos. El error se ve abriendo la maqueta con `?demostracion=error`. La nota dice ahora «Demostración. Los datos se quedan en este navegador.».
+
+Ajustes de Claude al integrar, sin cambiar el comportamiento aprobado:
+- Los estilos nuevos van en el bloque de estilos principal, con su fecha, en lugar de dos bloques sueltos.
+- El desplazamiento del punto 3 ya no depende de `behavior:'instant'`, que algunas versiones de Safari no aceptan.
+- La entrada del punto 4 no se anima si el elemento ya estaba a la vista al cargar la página, para evitar un parpadeo.
+
+Pruebas: ver PRUEBAS. Falta la prueba en el iPhone de Jenny.
 
 ## 23 nov 2026: efecto 3D en Conoce nuestro ecosistema (Jenny)
 

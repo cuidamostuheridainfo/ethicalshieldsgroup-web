@@ -142,6 +142,17 @@ button.boton{font-family:inherit}
 }
 @media (max-width:560px){.tarjetas{grid-template-columns:minmax(0,1fr)}section.bloque{padding:80px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pantalla{will-change:auto}}
+/* 3 dic 2026 (Jenny): entrada al bajar por la página. La flecha de Quiénes somos y el recuadro de Innovación suben 10 px y ganan opacidad en 280 ms, una sola vez. */
+@media(prefers-reduced-motion:no-preference){
+[data-entrada-pendiente]{translate:0 10px}
+[data-entrada-seccion="flecha"][data-entrada-pendiente]{opacity:.35}
+[data-entrada-seccion="recuadro"][data-entrada-pendiente]{opacity:.82}
+}
+/* 3 dic 2026 (Jenny): estados simulados del formulario (enviando, error y confirmación). */
+#form-contacto button[aria-disabled="true"]{opacity:.73;cursor:wait}
+#aviso-form{min-height:1.5em;line-height:1.5}
+#aviso-form[data-estado="error"]{color:#a2233d!important}
+#aviso-form[data-estado="exito"]{color:#176045!important}
 </style>
 <link rel="stylesheet" href="./hero-ecosistema.css">
 </head>
@@ -160,7 +171,7 @@ button.boton{font-family:inherit}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú
     </button>
   </div>
-  <nav class="menu-movil" id="menu-movil" aria-label="Principal, teléfono">
+  <nav class="menu-movil" id="menu-movil" inert aria-label="Principal, teléfono">
     <a href="#quienes-somos">Quiénes somos</a>
     <a href="#empresas">Nuestras empresas</a>
     <a href="#innovacion">Innovación</a>
@@ -199,7 +210,7 @@ button.boton{font-family:inherit}
       <p class="texto-grande">En Ethical Shields Group integramos salud, tecnología e innovación para ofrecer soluciones que conectan personas, profesionales y organizaciones.</p>
       <p class="texto-grande" style="color:var(--marino);font-weight:700">Cuatro empresas especializadas. Una visión compartida. Más posibilidades.</p>
       <p style="margin:0;font-size:17px;line-height:1.7;color:var(--texto2)">Hace más de seis años comenzamos acercando soluciones médicas internacionales a Venezuela. Hoy impulsamos la atención especializada, el intercambio científico y la innovación tecnológica: desde soluciones orientadas a vivir más años con salud y autonomía hasta aplicaciones con IA que ayudan a las empresas a automatizar procesos y gestionar mejor sus operaciones.</p>
-      <div><a class="enlace-flecha" href="#empresas">Descubre cómo nuestras empresas pueden conectar contigo <span aria-hidden="true">→</span></a></div>
+      <div><a class="enlace-flecha" href="#empresas">Descubre cómo nuestras empresas pueden conectar contigo <span aria-hidden="true" data-entrada-seccion="flecha">→</span></a></div>
     </div>
   </div>
 </section>
@@ -208,7 +219,7 @@ button.boton{font-family:inherit}
   <div class="contenedor">
     <div style="text-align:center;margin-bottom:56px">
       <p class="etiqueta">Nuestras empresas</p>
-      <h2 id="titulo-empresas">Conoce nuestro ecosistema</h2>
+      <h2 id="titulo-empresas" tabindex="-1">Conoce nuestro ecosistema</h2>
       <p style="margin:18px auto 0;max-width:620px;font-size:18px;line-height:1.6;color:var(--claro-osc)">Cuatro empresas especializadas. Una visión compartida.</p>
     </div>
     <div class="tarjetas" id="tarjetas"></div>
@@ -222,7 +233,7 @@ button.boton{font-family:inherit}
       <h2 id="titulo-innovacion">Más años de vida.<br>Más vida en esos años.</h2>
       <p class="texto-grande">Conectamos innovación tecnológica y avances científicos con una visión: impulsar la prevención y explorar nuevas posibilidades para vivir con salud, autonomía y bienestar.</p>
     </div>
-    <div class="destacado">
+    <div class="destacado" data-entrada-seccion="recuadro">
       <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--texto2)">Ciencia, tecnología y futuro</p>
       <h3>Una mirada hacia la longevidad</h3>
       <p style="margin:0;font-size:17px;line-height:1.65;color:var(--texto2)">Exploramos cómo el conocimiento científico y las nuevas tecnologías pueden transformar la prevención, el cuidado y la calidad de vida.</p>
@@ -239,7 +250,7 @@ button.boton{font-family:inherit}
       <h2 id="titulo-contacto">Conectemos nuevas oportunidades.</h2>
       <p style="margin:0;font-size:19px;line-height:1.6;color:var(--claro-osc)">¿Buscas información, soluciones o una alianza estratégica? Hablemos.</p>
     </div>
-    <form aria-label="Formulario de contacto" onsubmit="event.preventDefault();alertaMaqueta()">
+    <form id="form-contacto" aria-label="Formulario de contacto">
       <div class="campo"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" autocomplete="name" required></div>
       <div class="campo"><label for="f-correo">Correo electrónico</label><input id="f-correo" type="email" autocomplete="email" required></div>
       <div class="campo"><label for="f-empresa">Empresa u organización <span class="nota">(opcional)</span></label><input id="f-empresa" autocomplete="organization"></div>
@@ -252,7 +263,7 @@ button.boton{font-family:inherit}
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
         <button class="boton" type="submit" style="background:var(--turquesa);color:#0A0F33">Solicitar información</button>
-        <span class="nota" style="font-size:12px">Maqueta: el formulario no envía nada</span>
+        <span class="nota" style="font-size:12px">Demostración. Los datos se quedan en este navegador.</span>
       </div>
       <p id="aviso-form" role="status" style="margin:0;font-size:14px;color:var(--azul)"></p>
     </form>
@@ -278,10 +289,54 @@ button.boton{font-family:inherit}
 <script src="./hero-ecosistema.js"></script>
 <script>
 (function(){
-  // Menú del teléfono
+  // Menú del teléfono (3 dic 2026, Jenny): abre en 200 ms bajando un poco y cierra en 150 ms; con movimiento reducido, sin animación.
   var bm = document.querySelector('.boton-menu'), mm = document.getElementById('menu-movil');
-  bm.addEventListener('click', function(){ var ab = mm.classList.toggle('abierto'); bm.setAttribute('aria-expanded', ab); });
-  mm.addEventListener('click', function(e){ if (e.target.tagName === 'A') { mm.classList.remove('abierto'); bm.setAttribute('aria-expanded', 'false'); } });
+  var animacionMenu = null;
+  var movimientoReducidoMenu = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function estadoMenu(abierto) {
+    var visible = mm.classList.contains('abierto');
+    var opacidad = visible ? getComputedStyle(mm).opacity : '0';
+    var transformacion = visible ? getComputedStyle(mm).transform : 'translateY(-8px)';
+    if (animacionMenu) {
+      animacionMenu.cancel();
+      animacionMenu = null;
+    }
+    bm.setAttribute('aria-expanded', String(abierto));
+    mm.inert = !abierto;
+    if (movimientoReducidoMenu.matches || !mm.animate || !bm.getClientRects().length) {
+      mm.classList.toggle('abierto', abierto);
+      return;
+    }
+    if (abierto) mm.classList.add('abierto');
+    if (!mm.classList.contains('abierto')) return;
+    animacionMenu = mm.animate([
+      {opacity: opacidad, transform: transformacion},
+      {opacity: abierto ? 1 : 0, transform: abierto ? 'translateY(0)' : 'translateY(-8px)'}
+    ], {
+      duration: abierto ? 200 : 150,
+      easing: abierto ? 'cubic-bezier(.2,.65,.3,1)' : 'ease-in',
+      fill: 'forwards'
+    });
+    animacionMenu.onfinish = function() {
+      if (!abierto) mm.classList.remove('abierto');
+      animacionMenu.cancel();
+      animacionMenu = null;
+    };
+  }
+  bm.addEventListener('click', function() {
+    estadoMenu(bm.getAttribute('aria-expanded') !== 'true');
+  });
+  mm.addEventListener('click', function(evento) {
+    if (evento.target.closest('a')) estadoMenu(false);
+  });
+  document.addEventListener('keydown', function(evento) {
+    if (evento.key !== 'Escape' || bm.getAttribute('aria-expanded') !== 'true') return;
+    bm.focus({preventScroll:true});
+    estadoMenu(false);
+  });
+  window.addEventListener('resize', function() {
+    if (!bm.getClientRects().length && mm.classList.contains('abierto')) estadoMenu(false);
+  });
 
   // Empresas: tarjetas y pie
   // Ecosistema (23 nov, Jenny): nombre, texto, enlace, logo, clase del logo y texto del botón.
@@ -315,7 +370,146 @@ button.boton{font-family:inherit}
       t.addEventListener('pointerleave', function(){ if (cuadro) cancelAnimationFrame(cuadro); t.classList.remove('activa'); t.style.transform = ''; });
     });
   }
-  window.alertaMaqueta = function(){ document.getElementById('aviso-form').textContent = 'Maqueta: aquí aparecerá la confirmación del envío.'; };
+
+})();
+</script>
+<script>
+// 3 dic 2026 (Jenny): "Conoce nuestras empresas" desplaza en 360 ms hasta el título del ecosistema y le pasa el foco.
+(function(){
+  var enlace=document.querySelector('.hero a[href="#empresas"]');
+  var titulo=document.getElementById('titulo-empresas');
+  if(!enlace||!titulo)return;
+
+  var cuadro=null;
+  function cancelar(){
+    if(cuadro!==null)cancelAnimationFrame(cuadro);
+    cuadro=null;
+  }
+  window.addEventListener('wheel',cancelar,{passive:true});
+  window.addEventListener('touchstart',cancelar,{passive:true});
+  window.addEventListener('popstate',cancelar);
+  window.addEventListener('keydown',function(event){
+    if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Escape'].includes(event.key))cancelar();
+  });
+
+  enlace.addEventListener('click',function(event){
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    cancelar();
+
+    var origen=window.scrollY;
+    var margen=window.innerWidth<=560?24:36;
+    var destino=Math.max(0,Math.min(document.documentElement.scrollHeight-window.innerHeight,origen+titulo.getBoundingClientRect().top-margen));
+    function ir(y){
+      // Sin desplazamiento suave de CSS mientras se anima, para que cada paso sea exacto (también en Safari).
+      var raiz=document.documentElement, previo=raiz.style.scrollBehavior;
+      raiz.style.scrollBehavior='auto';window.scrollTo(0,y);raiz.style.scrollBehavior=previo;
+    }
+    function terminar(){
+      ir(destino);
+      if(location.hash!=='#empresas')history.pushState(null,'','#empresas');
+      titulo.focus({preventScroll:true});
+    }
+
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs(destino-origen)<2){
+      terminar();
+      return;
+    }
+    var inicio;
+    function animar(ahora){
+      if(inicio===undefined)inicio=ahora;
+      var avance=Math.min(1,(ahora-inicio)/360);
+      if(avance===1){
+        cuadro=null;
+        terminar();
+        return;
+      }
+      var ritmo=avance<.5?4*avance*avance*avance:1-Math.pow(-2*avance+2,3)/2;
+      ir(origen+(destino-origen)*ritmo);
+      cuadro=requestAnimationFrame(animar);
+    }
+    cuadro=requestAnimationFrame(animar);
+  });
+})();
+
+</script>
+<script>
+(function(){
+  var movimientoReducido=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(!('IntersectionObserver' in window)||!Element.prototype.animate||movimientoReducido.matches)return;
+  var elementos=document.querySelectorAll('[data-entrada-seccion]');
+  var animaciones=new Set();
+  var observador=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(entrada){
+      if(!entrada.isIntersecting||entrada.intersectionRatio<.22)return;
+      var elemento=entrada.target;
+      observador.unobserve(elemento);
+      if(!elemento.hasAttribute('data-entrada-pendiente'))return;
+      var opacidad=elemento.dataset.entradaSeccion==='recuadro'?.82:.35;
+      elemento.removeAttribute('data-entrada-pendiente');
+      var animacion=elemento.animate(
+        [{opacity:opacidad,translate:'0 10px'},{opacity:1,translate:'0 0'}],
+        {duration:280,easing:'cubic-bezier(.2,.65,.3,1)'}
+      );
+      animaciones.add(animacion);
+      animacion.finished.then(function(){animaciones.delete(animacion);},function(){animaciones.delete(animacion);});
+    });
+  },{threshold:.22});
+  elementos.forEach(function(elemento){
+    if(elemento.getBoundingClientRect().top>=window.innerHeight)elemento.setAttribute('data-entrada-pendiente','');
+    observador.observe(elemento);
+  });
+  if(movimientoReducido.addEventListener)movimientoReducido.addEventListener('change',function(evento){
+    if(!evento.matches)return;
+    observador.disconnect();
+    animaciones.forEach(function(animacion){animacion.cancel();});
+    elementos.forEach(function(elemento){elemento.removeAttribute('data-entrada-pendiente');});
+  });
+})();</script>
+<script>
+// 3 dic 2026 (Jenny): estados simulados del formulario. En producción, la confirmación y la limpieza de los campos dependerán de una respuesta exitosa del servidor.
+// Para ver el error en la maqueta: abrir la página con ?demostracion=error.
+(function(){
+  var formulario=document.getElementById('form-contacto');
+  var boton=formulario.querySelector('button[type="submit"]');
+  var aviso=document.getElementById('aviso-form');
+  var movimientoReducido=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var textoInicial=boton.textContent;
+  var enCurso=false;
+  var falloDePrueba=new URLSearchParams(window.location.search).get('demostracion')==='error';
+  var animacion=null;
+
+  function mostrar(estado,texto){
+    aviso.dataset.estado=estado;
+    aviso.textContent=texto;
+    if(animacion)animacion.cancel();
+    if(estado!=='enviando'&&!movimientoReducido.matches&&aviso.animate){
+      animacion=aviso.animate([{opacity:.55},{opacity:1}],{duration:180,easing:'ease-out'});
+    }
+  }
+
+  formulario.addEventListener('submit',function(evento){
+    evento.preventDefault();
+    if(enCurso)return;
+    enCurso=true;
+    boton.setAttribute('aria-disabled','true');
+    boton.textContent='Enviando…';
+    mostrar('enviando','Enviando tu solicitud…');
+
+    // Respuesta local de la maqueta: los campos nunca salen del navegador.
+    window.setTimeout(function(){
+      enCurso=false;
+      boton.removeAttribute('aria-disabled');
+      boton.textContent=textoInicial;
+      if(falloDePrueba){
+        falloDePrueba=false;
+        mostrar('error','No pudimos enviar tu solicitud. Puedes intentarlo de nuevo.');
+        return;
+      }
+      formulario.reset();
+      mostrar('exito','Recibimos tu solicitud. Gracias por contactarnos.');
+    },1100);
+  });
 })();
 </script>
 </body>

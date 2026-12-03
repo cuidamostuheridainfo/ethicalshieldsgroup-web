@@ -1,5 +1,11 @@
 # Decisiones vigentes
 
+## 3 dic 2026: seis cambios de animación (Jenny)
+
+- Aprobados por Jenny y descritos en ESTADO (3 dic): profundidad del hero con cúpula quieta al final y «Repetir animación», llegada con desaceleración, desplazamiento de 360 ms a Nuestras empresas, entrada de 280 ms al bajar, menú del teléfono animado y estados simulados del formulario.
+- Se descartaron dos propuestas: cambiar la interacción de las tarjetas de empresa y cambiar los enlaces de privacidad. Ambos se mantienen como estaban.
+- Producción: la confirmación del formulario y la limpieza de los campos dependerán de una respuesta exitosa del servidor, cuando el formulario se conecte (D-05).
+
 ## 23 nov 2026: efecto 3D del ecosistema (Jenny)
 
 - Las tarjetas del ecosistema se inclinan con el puntero. Los botones tienen una línea de luz nítida que recorre su borde al pasar el mouse, sin sombra ni difuminado. Es sutil (sin neones agresivos, según el brief) y respeta el movimiento reducido.
