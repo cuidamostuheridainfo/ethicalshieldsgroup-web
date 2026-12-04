@@ -4,7 +4,7 @@
 
 - **iPhone (Jenny):** los seis cambios de animación se ven bien. El formulario aceptó un correo terminado en ".con". Para eso se agregó el aviso.
 - **Aviso, Chrome local en 1440×900, 390×844 y 360×740:** sin errores ni desborde. Sugiere bien en ejemplo.con, gmial.com, hotmial.con, gmail.co, empresa.con.ve, outlok.ner y yahooo.com. No avisa en hotmail.es, empresa.co ni gmail.com. Con «Sí, corregir» el correo se corrige y el envío confirma. Si se insiste sin cambiarlo, se envía. Al editar el campo, el aviso se oculta. En el teléfono, el correo sugerido pasa entero a su propia línea.
-- **Pendiente:** ver el aviso en el iPhone.
+- **iPhone (Jenny, 4 dic, sobre GitHub Pages):** el aviso aparece cuando el correo está mal escrito.
 
 ## 3 dic 2026: seis cambios de animación
 

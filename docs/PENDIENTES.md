@@ -4,7 +4,7 @@
 
 ## Siguiente paso, en este orden
 
-0. **Commit del aviso de errores en el correo (4 dic).** Está en la copia local. Mensaje propuesto: «Maqueta: aviso de errores de escritura en el correo del formulario». Los seis cambios de animación ya están en GitHub (`0db977f`) y probados en el iPhone.
+0. ~~Commit del aviso de errores en el correo~~ **Hecho el 4 dic** (`f39672b`) y probado por Jenny en su iPhone.
 1. **Respuesta del comité** sobre la maqueta con los cambios del 23 nov: la portada ("mar de soluciones"), las tarjetas, los textos nuevos de todas las secciones y el orden. Enlace: https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/ (GitHub Pages; se actualiza con cada push). El mensaje para el comité está en el chat del 18 nov.
 2. ~~Prueba en el iPhone de Jenny~~ **Hecha el 4 dic:** todo se ve bien. Lo único que encontró fue el correo con ".con", ya resuelto con el aviso (paso 0).
 3. **Opcional: imagen nueva de Medical Shields.** El recorte actual (406×254) se ve bien en PC, pero puede verse algo menos nítido en pantallas de alta densidad. Si se quiere una imagen nueva sin personas en primer plano, Jenny la genera en Canva o ChatGPT (Claude prepara el texto para pedirla) o autoriza el uso de Canva desde Claude.

@@ -4,7 +4,7 @@
 
 **Resumen para retomar:** estamos en la **Etapa A** y la maqueta de la homepage está en revisión del comité. No hay sitio definitivo, no hay cuentas ni servicios creados y no se tocó el DNS. El hero vigente es el "mar de soluciones": la cúpula de pantallas genéricas, la bajada de las cuatro empresas y la persona realista. El 23 nov se trabajó toda la homepage: tarjetas del hero (imagen arriba, texto abajo sobre fondo claro, textos nuevos), trayectoria en Quiénes somos, logos oficiales y textos y botones propios en el ecosistema con efecto 3D, nueva sección Innovación (longevidad) y formulario de contacto en blanco. El enlace del comité es https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/. Los commits del 23 nov son `0f6afee` (homepage) y `8ce98ba` (destino del botón de innovación); este cierre va en un commit aparte. Los pendientes, en orden, están en `PENDIENTES.md`.
 
-**Al retomar (4 dic):** los seis cambios de animación están en GitHub (commit `0db977f`) y Jenny los revisó en su iPhone, con buen resultado. El aviso de errores de escritura en el correo está en la copia local, sin commit (ver la entrada del 4 dic). La maqueta sigue pendiente de la respuesta del comité.
+**Al retomar (4 dic):** los seis cambios de animación están en GitHub (commit `0db977f`) y Jenny los revisó en su iPhone, con buen resultado. El aviso de errores de escritura en el correo está en GitHub (`f39672b`) y Jenny lo probó en su iPhone (ver la entrada del 4 dic). La maqueta sigue pendiente de la respuesta del comité.
 
 ## 4 dic 2026: aviso de errores de escritura en el correo (Jenny)
 
