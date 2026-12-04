@@ -4,6 +4,8 @@
 
 ## Siguiente paso, en este orden
 
+- **Correo del grupo (4 dic):** el buzón ya funciona. Queda que gane reputación: los primeros correos que envía caen en spam en Gmail, aunque la autenticación da PASS. Cuando el dominio pase a Cloudflare, hay que copiar todos los registros de correo (MX, SPF, DMARC, DKIM, autodescubrimiento y verificación de Microsoft).
+- **Tarjeta de pago de GoDaddy (4 dic):** el acceso de delegada de Jenny no permite cambiar los métodos de pago de la cuenta de Daniel. Lo hace Daniel desde su sesión, o se confirma con el soporte de GoDaddy si existe un nivel de delegada con pagos. Renovación más próxima: `cumbrechp.org`, el 6 feb 2027.
 - **Hoy, 4 dic, al final de la tarde: volver privado el repositorio** (decisión de Jenny, ver DECISIONES-VIGENTES). Lo hace Jenny en GitHub: Settings → General → Danger Zone → Change visibility. En el plan gratuito, GitHub Pages se apaga y el enlace del comité deja de funcionar: antes, recoger las observaciones finales del comité. Desde ese momento, la maqueta se revisa abriéndola desde la carpeta. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
 0. ~~Commit del aviso de errores en el correo~~ **Hecho el 4 dic** (`f39672b`) y probado por Jenny en su iPhone.
 1. **Respuesta del comité** sobre la maqueta con los cambios del 23 nov: la portada ("mar de soluciones"), las tarjetas, los textos nuevos de todas las secciones y el orden. Enlace: https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/ (GitHub Pages; se actualiza con cada push). El mensaje para el comité está en el chat del 18 nov.
@@ -12,7 +14,7 @@
 4. **Fecha de inicio para la trayectoria:** Jenny confirma que la actividad de importación empezó en 2019 (base de "hace más de seis años" en Quiénes somos). Si es otra, se ajusta el texto.
 5. **Versión plana del logo de Ethical Shields AI** (sin sombras, o en blanco), para usarlo sobre fondos oscuros, como el pie. El archivo actual solo funciona sobre fondo blanco.
 6. **Dirección final de la web de péptidos** (decidido el 23 nov: el botón "Conoce nuestra visión de innovación" lleva a la web de péptidos, que pasará a alojarse en Ethical Shields Group). Falta definir si será un subdominio (por ejemplo, peptidos.ethicalshieldsgroup.com) o una ruta dentro de este sitio (ethicalshieldsgroup.com/peptidos). Mientras tanto, el enlace sigue en peptidos.medical-shields.com. La migración de esa web es otro proyecto: aquí solo se actualiza el enlace.
-7. Jenny responde las decisiones D-02, D-05 y D-09 a D-11 y autoriza (o no) la Etapa B. Hasta entonces no se escribe el sitio definitivo ni se crea ninguna cuenta o servicio.
+7. Jenny responde las decisiones D-05 y D-09 a D-11 (D-02 decidida el 4 dic) y autoriza (o no) la Etapa B. Hasta entonces no se escribe el sitio definitivo ni se crea ninguna cuenta o servicio.
 
 ## Limpieza (cuando Jenny lo decida)
 
@@ -27,7 +29,7 @@ Cada decisión trae la recomendación de Claude. El detalle de cada una está en
 | # | Decisión | Opciones | Recomendación |
 | --- | --- | --- | --- |
 | ~~D-01~~ | ~~Nombre visible del grupo.~~ **Decidido el 18 nov: Ethical Shields Group.** | | |
-| D-02 | **Stack.** | Astro + CSS propio · Astro + Tailwind (como la Cumbre) · React + Vite | Astro + CSS propio. |
+| ~~D-02~~ | **Decidido el 4 dic: Astro estático + CSS propio** (Jenny). La seguridad de la versión exacta de Astro se revisa al instalarla en la Etapa B. | | |
 | ~~D-03~~ | **Decidido en la maqueta (18 nov):** animación propia en JS y CSS, sin librerías ni video. | | |
 | ~~D-04~~ | **Decidido el 18 nov:** foto realista generada en Canva (opción 3, sin pantallas), con el recorte de la persona. | | |
 | D-05 | **Formulario.** Mecanismo, buzón de destino y proveedor de correo. | Función de Cloudflare + Turnstile + Brevo, sin guardar datos · solo WhatsApp por ahora | Construirlo en modo simulado ya. Activarlo cuando existan el buzón y el proveedor. |
@@ -49,7 +51,7 @@ Cada decisión trae la recomendación de Claude. El detalle de cada una está en
 | P-05 | **Hecho el 23 nov:** texto de trayectoria de Jenny en Quiénes somos. Solo falta confirmar la fecha de inicio (paso 4). | Jenny | No bloquea |
 | P-06 | Razón social, RIF y domicilio de la matriz, si difieren del nombre comercial. | Jenny o administración | Política de privacidad y pie legal |
 | P-07 | Lista de motivos de contacto. Propuesta para aprobar: Información general · Alianzas estratégicas · Prensa y medios · Proveedores · Otro. | Jenny | Formulario |
-| P-08 | Buzón institucional que recibirá el formulario. Hoy no existe correo en `ethicalshieldsgroup.com`. | Jenny | Activar el formulario |
+| ~~P-08~~ | **Hecho el 4 dic:** `info@ethicalshieldsgroup.com` (Microsoft 365 de GoDaddy, con SPF, DKIM y DMARC). Ver ESTADO. | | |
 | P-09 | Responsable del tratamiento de datos y plazo de conservación de los correos recibidos, para la política de privacidad. | Jenny | Política de privacidad |
 | P-10 | Imagen para redes (1200×630). El favicon ya está hecho (18 nov). | Claude, en la Etapa C | SEO final |
 | P-11 | **Ya no aplica (23 nov):** la sección Innovación no describe el Vademécum de Péptidos. | | |

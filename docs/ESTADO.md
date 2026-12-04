@@ -6,6 +6,15 @@
 
 **Al retomar (4 dic):** los seis cambios de animación están en GitHub (commit `0db977f`) y Jenny los revisó en su iPhone, con buen resultado. El aviso de errores de escritura en el correo está en GitHub (`f39672b`) y Jenny lo probó en su iPhone (ver la entrada del 4 dic). La maqueta sigue pendiente de la respuesta del comité. La revisión de seguridad del repositorio no encontró secretos, pero la documentación interna es pública: Jenny volverá privado el repositorio al final de la tarde del 4 dic, después de recibir las observaciones del comité.
 
+## 4 dic 2026: buzón info@ethicalshieldsgroup.com (Jenny)
+
+- **Dónde:** en la cuenta de GoDaddy de Daniel (Jenny entra como delegada), con una licencia libre de Microsoft 365 Email Essentials que ya estaba pagada en su plan (renovación: 18 nov 2027). Sin costo nuevo.
+- **Separado de Ethical Shields AI:** en «Link domains» se eligió «Do not share» (decisión de Jenny). El grupo tiene su propio espacio de Microsoft 365 (NETORGFT21364427.onmicrosoft.com), y `info@ethicalshieldsgroup.com` es su administradora. El inicio de sesión pasa por GoDaddy.
+- **Contrato:** Jenny aceptó el Microsoft Customer Agreement en nombre de la cuenta de Daniel.
+- **DNS de `ethicalshieldsgroup.com`:** GoDaddy creó los registros de correo: MX a Microsoft, SPF, autodescubrimiento, verificación de Microsoft, DMARC en cuarentena y los dos CNAME de DKIM (`selector1` y `selector2._domainkey`). La web no se tocó: el registro A sigue en «Parked».
+- **DKIM:** activado por Claude en Microsoft Defender, con estado «Valid».
+- **Prueba de envío a Gmail:** SPF, DKIM y DMARC dan PASS, pero el correo llega a spam. La causa es la falta de historial del dominio nuevo, no la configuración. Se recomendó agregar el contacto, mantener conversaciones de ida y vuelta y usar el buzón de forma real y gradual.
+
 ## 4 dic 2026: aviso de errores de escritura en el correo (Jenny)
 
 En la prueba del iPhone, Jenny escribió un correo terminado en ".con" y el formulario lo aceptó: el navegador solo revisa que el correo tenga la forma algo@algo.algo. Ahora, al enviar, si el correo trae un error frecuente, el formulario se detiene y muestra bajo el campo «¿Quisiste decir …?» con el botón «Sí, corregir». Si la persona vuelve a enviar sin cambiar el correo, se acepta, porque hay dominios reales parecidos, como .co.

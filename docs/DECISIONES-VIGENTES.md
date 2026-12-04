@@ -1,5 +1,10 @@
 # Decisiones vigentes
 
+## 4 dic 2026: correo del grupo (Jenny)
+
+- El correo institucional es `info@ethicalshieldsgroup.com`, en Microsoft 365 contratado en GoDaddy, en un espacio propio del grupo, separado del de Ethical Shields AI («Do not share»). Así la matriz no depende de una de sus empresas, y ese espacio puede ser más adelante el centro de los servicios compartidos del grupo.
+- Es el buzón de destino del formulario (P-08). D-05 sigue pendiente en lo demás: el mecanismo de envío, el proveedor y el modo simulado.
+
 ## 4 dic 2026: el repositorio vuelve a ser privado (Jenny)
 
 - La revisión de seguridad encontró que la documentación interna es pública en GitHub y en GitHub Pages (ver PRUEBAS, 4 dic). Jenny decidió dejar el repositorio abierto hasta el final de la tarde del 4 dic, para recibir las observaciones finales del comité, y después volverlo privado. Al hacerlo, se reemplaza la decisión "repositorio público con GitHub Pages" del 18 nov.
@@ -139,6 +144,7 @@ Lo que está aquí ya se decidió. No se reabre salvo que Jenny lo pida o aparez
 
 - **Proyecto independiente:** repositorio y configuración propios. No se tocan los repositorios, sitios, configuraciones ni bases de datos de la Cumbre, CTH, Medical Shields, Ethical Shields AI, GesPro ni IRIS.
 - **Hosting:** Cloudflare Pages Free, en la cuenta corporativa del grupo, con un proyecto propio. Decisión del grupo del 17 y 18 nov.
+- **Stack (D-02, Jenny, 4 dic):** Astro en modo estático, con TypeScript y CSS propio. Los estilos y la animación de la maqueta se trasladan casi tal cual. Antes de escribir código, en la Etapa B, se revisan las fallas de seguridad publicadas de la versión exacta que se instale. Las dependencias se mantienen al mínimo, con `package-lock.json` y `npm audit` antes de publicar.
 - **Sin CMS, backend, Supabase, bases de datos ni servicios externos** sin una justificación concreta y la aprobación de Jenny.
 - **SEO técnico desde el inicio.** El entorno de prueba no se indexa.
 - **Publicación:** primero un entorno de prueba protegido. La producción y el dominio requieren aprobación expresa.
@@ -150,7 +156,7 @@ Lo que está aquí ya se decidió. No se reabre salvo que Jenny lo pida o aparez
 
 Pasan a la sección de decisiones cuando Jenny las apruebe (ver `PENDIENTES.md`):
 
-- Astro estático con TypeScript y CSS propio (D-02).
+- ~~Astro estático con TypeScript y CSS propio (D-02).~~ Aprobada el 4 dic: ver «Tecnología y organización».
 - Hero con CSS 3D y una imagen fija como primer contenido (D-03), y figura en ilustración vectorial original (D-04).
 - Formulario: función de Cloudflare + Turnstile + proveedor de correo, sin guardar datos; modo simulado hasta tener destino (D-05).
 - Cloudflare Access en el entorno de prueba (D-09).
