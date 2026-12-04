@@ -1,5 +1,14 @@
 # Pruebas
 
+## 4 dic 2026: revisión de seguridad del repositorio público
+
+Revisión solo de lectura de los archivos actuales y de los 19 commits del historial (`fadc3e3`), más las direcciones que publica GitHub Pages.
+- **Secretos:** ninguno. No hay claves, tokens, contraseñas ni `.env` en ningún commit, y nunca se borró un archivo. El `.gitignore` ya excluye los secretos.
+- **Imágenes:** sin ubicación GPS, nombres ni autor en los metadatos. Algunas llevan una credencial de contenido (C2PA) que indica que se entregaron a través de Claude, sin datos personales.
+- **Maqueta:** `noindex` en `index.html` y `diseno/maqueta/index.html`. Los enlaces externos usan `rel="noopener"`. No se inserta texto del visitante en la página.
+- **Datos personales:** solo el WhatsApp de Medical Shields, que es público a propósito, y el correo de la cuenta (cuidamostuheridainfo@gmail.com) como autor de los commits.
+- **Hallazgo:** la documentación interna (`docs/`, `CLAUDE.md`) es pública en GitHub y GitHub Pages la sirve con dirección propia (por ejemplo, `/docs/PENDIENTES.md` responde 200), sin `noindex`. Contiene información interna, aunque no secretos: el estado de IRIS, el riesgo legal anotado sobre los péptidos, las decisiones pendientes, los datos legales que faltan y las cuentas donde están los dominios. Decisión de Jenny: ver DECISIONES-VIGENTES (4 dic).
+
 ## 4 dic 2026: prueba de Jenny en el iPhone y aviso de errores en el correo
 
 - **iPhone (Jenny):** los seis cambios de animación se ven bien. El formulario aceptó un correo terminado en ".con". Para eso se agregó el aviso.

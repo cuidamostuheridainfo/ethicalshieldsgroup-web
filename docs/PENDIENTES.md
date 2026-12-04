@@ -4,6 +4,7 @@
 
 ## Siguiente paso, en este orden
 
+- **Hoy, 4 dic, al final de la tarde: volver privado el repositorio** (decisión de Jenny, ver DECISIONES-VIGENTES). Lo hace Jenny en GitHub: Settings → General → Danger Zone → Change visibility. En el plan gratuito, GitHub Pages se apaga y el enlace del comité deja de funcionar: antes, recoger las observaciones finales del comité. Desde ese momento, la maqueta se revisa abriéndola desde la carpeta. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
 0. ~~Commit del aviso de errores en el correo~~ **Hecho el 4 dic** (`f39672b`) y probado por Jenny en su iPhone.
 1. **Respuesta del comité** sobre la maqueta con los cambios del 23 nov: la portada ("mar de soluciones"), las tarjetas, los textos nuevos de todas las secciones y el orden. Enlace: https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/ (GitHub Pages; se actualiza con cada push). El mensaje para el comité está en el chat del 18 nov.
 2. ~~Prueba en el iPhone de Jenny~~ **Hecha el 4 dic:** todo se ve bien. Lo único que encontró fue el correo con ".con", ya resuelto con el aviso (paso 0).

@@ -1,5 +1,10 @@
 # Decisiones vigentes
 
+## 4 dic 2026: el repositorio vuelve a ser privado (Jenny)
+
+- La revisión de seguridad encontró que la documentación interna es pública en GitHub y en GitHub Pages (ver PRUEBAS, 4 dic). Jenny decidió dejar el repositorio abierto hasta el final de la tarde del 4 dic, para recibir las observaciones finales del comité, y después volverlo privado. Al hacerlo, se reemplaza la decisión "repositorio público con GitHub Pages" del 18 nov.
+- Para revisiones posteriores, el comité usará el entorno de prueba de Cloudflare con acceso protegido, en la Etapa B (D-09).
+
 ## 3 dic 2026: seis cambios de animación (Jenny)
 
 - Aprobados por Jenny y descritos en ESTADO (3 dic): profundidad del hero con cúpula quieta al final y «Repetir animación», llegada con desaceleración, desplazamiento de 360 ms a Nuestras empresas, entrada de 280 ms al bajar, menú del teléfono animado y estados simulados del formulario.
