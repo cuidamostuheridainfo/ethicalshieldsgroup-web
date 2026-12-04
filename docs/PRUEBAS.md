@@ -1,5 +1,11 @@
 # Pruebas
 
+## 4 dic 2026: prueba de Jenny en el iPhone y aviso de errores en el correo
+
+- **iPhone (Jenny):** los seis cambios de animación se ven bien. El formulario aceptó un correo terminado en ".con". Para eso se agregó el aviso.
+- **Aviso, Chrome local en 1440×900, 390×844 y 360×740:** sin errores ni desborde. Sugiere bien en ejemplo.con, gmial.com, hotmial.con, gmail.co, empresa.con.ve, outlok.ner y yahooo.com. No avisa en hotmail.es, empresa.co ni gmail.com. Con «Sí, corregir» el correo se corrige y el envío confirma. Si se insiste sin cambiarlo, se envía. Al editar el campo, el aviso se oculta. En el teléfono, el correo sugerido pasa entero a su propia línea.
+- **Pendiente:** ver el aviso en el iPhone.
+
 ## 3 dic 2026: seis cambios de animación
 
 Chrome local (Playwright) sobre `diseno/maqueta/index.html`, servido por HTTP, en 1440×900 (mouse) y 390×844 (táctil), con la animación completa y con movimiento reducido. Sin errores de consola y sin desborde horizontal en 1440, 1024, 390 y 360 px.

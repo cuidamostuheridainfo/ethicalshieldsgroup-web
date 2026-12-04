@@ -153,6 +153,13 @@ button.boton{font-family:inherit}
 #aviso-form{min-height:1.5em;line-height:1.5}
 #aviso-form[data-estado="error"]{color:#a2233d!important}
 #aviso-form[data-estado="exito"]{color:#176045!important}
+/* 4 dic 2026 (Jenny): aviso cuando el correo trae un error de escritura frecuente (.con, gmial, hotmial…). */
+.sugerencia-correo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;padding:10px 12px;border-radius:10px;background:#fff7e6;border:1px solid #f0c36d;color:#5c3a00;font-size:14px;line-height:1.45}
+.sugerencia-correo[hidden]{display:none}
+.sugerencia-correo p{margin:0;flex:1 1 220px}
+.sugerencia-correo strong{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.sugerencia-correo button{font:inherit;font-weight:700;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer}
+.sugerencia-correo button:focus-visible{outline:3px solid rgba(14,143,203,.35);outline-offset:2px}
 </style>
 <link rel="stylesheet" href="./hero-ecosistema.css">
 </head>
@@ -252,7 +259,8 @@ button.boton{font-family:inherit}
     </div>
     <form id="form-contacto" aria-label="Formulario de contacto">
       <div class="campo"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" autocomplete="name" required></div>
-      <div class="campo"><label for="f-correo">Correo electrónico</label><input id="f-correo" type="email" autocomplete="email" required></div>
+      <div class="campo"><label for="f-correo">Correo electrónico</label><input id="f-correo" type="email" autocomplete="email" required>
+        <div class="sugerencia-correo" id="sugerencia-correo" hidden aria-live="polite"></div></div>
       <div class="campo"><label for="f-empresa">Empresa u organización <span class="nota">(opcional)</span></label><input id="f-empresa" autocomplete="organization"></div>
       <div class="campo"><label for="f-motivo">Motivo de contacto</label>
         <select id="f-motivo" required><option value="">Selecciona una opción</option><option>Información general</option><option>Alianzas estratégicas</option><option>Prensa y medios</option><option>Proveedores</option><option>Otro</option></select></div>
@@ -479,6 +487,46 @@ button.boton{font-family:inherit}
   var falloDePrueba=new URLSearchParams(window.location.search).get('demostracion')==='error';
   var animacion=null;
 
+  // 4 dic 2026 (Jenny): errores de escritura frecuentes en el correo. Solo se sugiere: si la persona vuelve a enviar sin cambiarlo, se acepta.
+  var correo=document.getElementById('f-correo');
+  var cajaSugerencia=document.getElementById('sugerencia-correo');
+  var correoRevisado=null;
+  var TERMINACIONES={con:'com',cpm:'com',ocm:'com',cmo:'com',comm:'com',coom:'com',vom:'com',xom:'com',clm:'com',
+                     ner:'net',nte:'net',nett:'net',nwt:'net',
+                     ogr:'org',orgg:'org',prg:'org',irg:'org'};
+  var PROVEEDORES={gmial:'gmail',gmal:'gmail',gmai:'gmail',gamil:'gmail',gnail:'gmail',gmali:'gmail',gmaill:'gmail',gmil:'gmail',gemail:'gmail',
+                   hotmial:'hotmail',hotmal:'hotmail',hotmai:'hotmail',hotmil:'hotmail',hotmaill:'hotmail',homail:'hotmail',hotamil:'hotmail',hormail:'hotmail',
+                   yahooo:'yahoo',yaho:'yahoo',yhoo:'yahoo',yahho:'yahoo',
+                   outlok:'outlook',outllok:'outlook',otlook:'outlook',outloo:'outlook',outlool:'outlook',
+                   iclud:'icloud',icoud:'icloud',iclod:'icloud'};
+  var CONOCIDOS=['gmail','hotmail','yahoo','outlook','icloud'];
+  function sugerir(valor){
+    var v=valor.trim(), arroba=v.lastIndexOf('@');
+    if(arroba<1)return null;
+    var partes=v.slice(arroba+1).toLowerCase().split('.');
+    if(partes.length<2)return null;
+    var cambio=false;
+    if(PROVEEDORES[partes[0]]){partes[0]=PROVEEDORES[partes[0]];cambio=true;}
+    for(var i=1;i<partes.length;i++){if(TERMINACIONES[partes[i]]){partes[i]=TERMINACIONES[partes[i]];cambio=true;}}
+    // gmail.co, hotmail.cm…: a los proveedores conocidos les falta una letra de .com.
+    if(partes.length===2&&CONOCIDOS.indexOf(partes[0])>-1&&['co','cm','om','cpm'].indexOf(partes[1])>-1){partes[1]='com';cambio=true;}
+    return cambio?v.slice(0,arroba+1)+partes.join('.'):null;
+  }
+  function ocultarSugerencia(){
+    cajaSugerencia.hidden=true;cajaSugerencia.textContent='';correo.removeAttribute('aria-describedby');
+  }
+  function mostrarSugerencia(propuesta){
+    cajaSugerencia.textContent='';
+    var p=document.createElement('p'), b=document.createElement('strong');
+    p.appendChild(document.createTextNode('¿Quisiste decir '));b.textContent=propuesta;p.appendChild(b);
+    p.appendChild(document.createTextNode('? Si tu correo está bien escrito, vuelve a pulsar «Solicitar información».'));
+    var corregir=document.createElement('button');corregir.type='button';corregir.textContent='Sí, corregir';
+    corregir.addEventListener('click',function(){correo.value=propuesta;correoRevisado=null;ocultarSugerencia();correo.focus();});
+    cajaSugerencia.appendChild(p);cajaSugerencia.appendChild(corregir);
+    cajaSugerencia.hidden=false;correo.setAttribute('aria-describedby','sugerencia-correo');
+  }
+  correo.addEventListener('input',function(){if(!cajaSugerencia.hidden)ocultarSugerencia();correoRevisado=null;});
+
   function mostrar(estado,texto){
     aviso.dataset.estado=estado;
     aviso.textContent=texto;
@@ -491,6 +539,14 @@ button.boton{font-family:inherit}
   formulario.addEventListener('submit',function(evento){
     evento.preventDefault();
     if(enCurso)return;
+    var propuesta=sugerir(correo.value);
+    if(propuesta&&correoRevisado!==correo.value){
+      correoRevisado=correo.value;
+      mostrarSugerencia(propuesta);
+      var corregir=cajaSugerencia.querySelector('button');if(corregir)corregir.focus();
+      return;
+    }
+    ocultarSugerencia();
     enCurso=true;
     boton.setAttribute('aria-disabled','true');
     boton.textContent='Enviando…';
@@ -507,6 +563,7 @@ button.boton{font-family:inherit}
         return;
       }
       formulario.reset();
+      correoRevisado=null;
       mostrar('exito','Recibimos tu solicitud. Gracias por contactarnos.');
     },1100);
   });

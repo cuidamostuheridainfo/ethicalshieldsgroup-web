@@ -1,10 +1,18 @@
 # Estado del proyecto
 
-Última actualización: 3 de diciembre de 2026.
+Última actualización: 4 de diciembre de 2026.
 
 **Resumen para retomar:** estamos en la **Etapa A** y la maqueta de la homepage está en revisión del comité. No hay sitio definitivo, no hay cuentas ni servicios creados y no se tocó el DNS. El hero vigente es el "mar de soluciones": la cúpula de pantallas genéricas, la bajada de las cuatro empresas y la persona realista. El 23 nov se trabajó toda la homepage: tarjetas del hero (imagen arriba, texto abajo sobre fondo claro, textos nuevos), trayectoria en Quiénes somos, logos oficiales y textos y botones propios en el ecosistema con efecto 3D, nueva sección Innovación (longevidad) y formulario de contacto en blanco. El enlace del comité es https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/. Los commits del 23 nov son `0f6afee` (homepage) y `8ce98ba` (destino del botón de innovación); este cierre va en un commit aparte. Los pendientes, en orden, están en `PENDIENTES.md`.
 
-**Al retomar (3 dic):** los seis cambios de animación aprobados por Jenny están integrados en la copia local, sin commit (ver la entrada del 3 dic). Jenny los revisa y hace el commit con GitHub Desktop; después, prueba en su iPhone.
+**Al retomar (4 dic):** los seis cambios de animación están en GitHub (commit `0db977f`) y Jenny los revisó en su iPhone, con buen resultado. El aviso de errores de escritura en el correo está en la copia local, sin commit (ver la entrada del 4 dic). La maqueta sigue pendiente de la respuesta del comité.
+
+## 4 dic 2026: aviso de errores de escritura en el correo (Jenny)
+
+En la prueba del iPhone, Jenny escribió un correo terminado en ".con" y el formulario lo aceptó: el navegador solo revisa que el correo tenga la forma algo@algo.algo. Ahora, al enviar, si el correo trae un error frecuente, el formulario se detiene y muestra bajo el campo «¿Quisiste decir …?» con el botón «Sí, corregir». Si la persona vuelve a enviar sin cambiar el correo, se acepta, porque hay dominios reales parecidos, como .co.
+- **Terminaciones:** .con, .cpm, .ocm, .cmo, .comm, .coom, .vom, .xom y .clm pasan a .com; .ner, .nte, .nett y .nwt a .net; .ogr, .orgg, .prg e .irg a .org. Esto también vale para terminaciones como .con.ve.
+- **Proveedores:** errores frecuentes de gmail, hotmail, yahoo, outlook e icloud (por ejemplo, gmial, hotmial, yahooo, outlok), y gmail.co o hotmail.cm, que pasan a .com.
+- No se tocan .es, .co ni los demás dominios reales.
+- Al escribir en el campo, el aviso desaparece. El foco pasa al botón «Sí, corregir» y, al corregir, vuelve al campo.
 
 ## 3 dic 2026: seis cambios de animación (aprobados por Jenny)
 
