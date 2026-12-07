@@ -70,14 +70,17 @@ Después de leer, decir en dos o tres líneas en qué punto estamos y cuál es e
 | Ruta | Qué es |
 | --- | --- |
 | `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `.nvmrc` | Proyecto Astro. Versiones fijas. Sin incrustar recursos como data: ni estilos en línea, para una CSP estricta. |
-| `src/pages/` | `index.astro` (en la Etapa B, solo un marcador) y `404.astro`. |
+| `src/pages/` | `index.astro` (homepage, Etapa C) y `404.astro`. |
 | `src/layouts/Base.astro` | `<head>` común. `noindex` mientras el sitio no esté aprobado. |
 | `src/estilos/` | `tokens.css` (colores, tipografía y espacios de la maqueta) y `global.css`. |
-| `src/datos/` | `sitio.ts` (WhatsApp, destino del formulario) y `empresas.ts` (URL POR CONFIRMAR, P-04). |
-| `src/contenido/es.ts` | Textos aprobados; se llenan en la Etapa C desde `docs/CONTENIDOS.md`. |
-| `src/components/`, `src/scripts/`, `src/assets/` | Se llenan en la Etapa C (ver su `LEEME.md`). |
+| `src/datos/` | `sitio.ts` (WhatsApp, destino del formulario, datos legales pendientes) y `empresas.ts` (textos, logos, datos del hero; URL POR CONFIRMAR, P-04). |
+| `src/contenido/es.ts` | Textos aprobados de la maqueta y de `docs/CONTENIDOS.md`. |
+| `src/components/` | Una sección por componente (ver su `LEEME.md`). |
+| `src/scripts/` | Scripts de la maqueta trasladados tal cual (ver su `LEEME.md`). |
+| `src/estilos/` | `tokens.css`, `global.css`, `hero.css` (solo reglas vigentes del hero) y `secciones.css`. |
+| `public/imagenes/` | Imágenes aprobadas: hero (WebP), escenas, pantallas de la cúpula, logos del grupo y de las empresas. Los originales siguen en `diseno/`. |
 | `public/` | `_headers` (noindex y cabeceras de seguridad, CSP en Report-Only), `robots.txt` de prueba y favicons. |
 | `functions/api/` | Función del formulario, en la Etapa D. |
-| `pruebas/base.test.mjs` | Pruebas base: `npm run verificar`. |
+| `pruebas/` | `base.test.mjs` (Etapa B) y `sitio.test.mjs` (Etapa C): `npm run verificar`. |
 
 `node_modules/`, `dist/` y `.astro/` no se suben (`.gitignore`).

@@ -4,9 +4,30 @@
 
 **Resumen para retomar:** estamos en la **Etapa A** y la maqueta de la homepage está en revisión del comité. No hay sitio definitivo, no hay cuentas ni servicios creados y no se tocó el DNS. El hero vigente es el "mar de soluciones": la cúpula de pantallas genéricas, la bajada de las cuatro empresas y la persona realista. El 23 nov se trabajó toda la homepage: tarjetas del hero (imagen arriba, texto abajo sobre fondo claro, textos nuevos), trayectoria en Quiénes somos, logos oficiales y textos y botones propios en el ecosistema con efecto 3D, nueva sección Innovación (longevidad) y formulario de contacto en blanco. El enlace del comité es https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/. Los commits del 23 nov son `0f6afee` (homepage) y `8ce98ba` (destino del botón de innovación); este cierre va en un commit aparte. Los pendientes, en orden, están en `PENDIENTES.md`.
 
-**Al retomar (7 dic):** empezó la Etapa B, solo en local (ver la entrada del 7 dic). Hay un proyecto Astro con su estructura y pruebas base, sin commit. No hay cuentas, servicios ni Cloudflare. El repositorio sigue público.
+**Al retomar (7 dic, tarde):** la Etapa C está hecha en local, sin commit (ver la entrada «Etapa C»). El sitio en Astro reproduce la maqueta aprobada en PC, tableta y teléfono. Falta la revisión de Jenny en Windows y en su iPhone. No hay cuentas, servicios ni Cloudflare. El repositorio sigue público. La Etapa B está en el commit `2d10345`.
 
 **Antes (4 dic):** los seis cambios de animación están en GitHub (commit `0db977f`) y Jenny los revisó en su iPhone, con buen resultado. El aviso de errores de escritura en el correo está en GitHub (`f39672b`) y Jenny lo probó en su iPhone (ver la entrada del 4 dic). La maqueta sigue pendiente de la respuesta del comité. La revisión de seguridad del repositorio no encontró secretos, pero la documentación interna es pública: Jenny volverá privado el repositorio al final de la tarde del 4 dic, después de recibir las observaciones del comité.
+
+## 7 dic 2026: Etapa C, sitio en Astro a partir de la maqueta (autorizada por Jenny, solo en local)
+
+- **Origen:** la maqueta aprobada del 3 y 4 dic (`diseno/maqueta/`), que no se modificó. Solo se trasladaron las reglas vigentes; las órbitas, las ventanas y las escenas reemplazadas no se recuperaron.
+- **Componentes:** Encabezado, Hero, QuienesSomos, Ecosistema y TarjetaEmpresa, Innovacion, Contacto y FormularioContacto, Pie y BotonWhatsApp (`src/components/`). Textos en `src/contenido/es.ts`; empresas y enlaces en `src/datos/`.
+- **Scripts** (`src/scripts/`): hero, desplazamiento, menú, inclinación del ecosistema, entrada al bajar y formulario. Se trasladaron tal cual; solo cambian el origen de los datos y las rutas de las imágenes. Astro los publica como archivos aparte.
+- **Estilos** (`src/estilos/`): los atributos `style=""` de la maqueta pasaron a clases. Así la CSP no tiene que permitir estilos en línea.
+- **Cambios internos que no se ven:**
+  - las tarjetas del ecosistema y los enlaces del pie ya vienen en el HTML; antes se creaban con JavaScript, así que ahora los buscadores los leen;
+  - la tipografía se aloja en el propio sitio, sin Google Fonts;
+  - las fotos del hero pasaron de PNG (1,3 MB y 207 KB) a WebP (50 y 34 KB), con la misma resolución. La diferencia media es menor que 1 en una escala de 0 a 255;
+  - los logos de las empresas y del pie cargan al acercarse a la pantalla.
+- **Pendientes marcados en el código:**
+  - URL de las empresas y de la web de péptidos: `data-url-confirmada="false"` (P-04);
+  - «[Razón social]» en el pie (P-06);
+  - el enlace de la política de privacidad sigue en «#» (P-06, P-09; la página se escribe en la Etapa D);
+  - los motivos de contacto son la propuesta de P-07;
+  - el título de la pestaña y la descripción son la propuesta de CONTENIDOS (SEO);
+  - el formulario está en modo simulado (D-05) y conserva la nota «Demostración…».
+- **Diferencia de texto encontrada:** el mensaje de WhatsApp de la maqueta no lleva punto final y CONTENIDOS sí lo lleva. Se conservó el de la maqueta; falta que Jenny lo confirme.
+- **Pruebas:** ver PRUEBAS (7 dic, Etapa C).
 
 ## 7 dic 2026: Etapa B, parte local (autorizada por Jenny)
 

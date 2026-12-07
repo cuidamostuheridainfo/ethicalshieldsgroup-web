@@ -1,5 +1,37 @@
 # Pruebas
 
+## 7 dic 2026: Etapa C, comparación con la maqueta
+
+Entorno de Claude (Linux, Chrome 158, Node.js 22.23.5). Se compararon la maqueta servida tal cual y el sitio compilado, este con la CSP aplicada de verdad (no solo en Report-Only).
+- **Diseño, con movimiento reducido para tener un estado fijo,** a 1440×900, 820×1180, 390×844 y 360×740:
+  - las 15 cajas medidas (encabezado, h1, botones, secciones, tarjetas, formulario, pie y WhatsApp) tienen la misma posición y el mismo tamaño, sin un solo píxel de diferencia;
+  - el alto de la página es igual;
+  - la diferencia de color en la página completa no supera 27 en una escala de 0 a 255, y en promedio es menor que 0,1.
+- **Animación del hero en PC y teléfono:**
+  - la secuencia se ve igual a 1,5 s, 4,2 s y 6,5 s;
+  - el estado final es igual píxel a píxel (diferencia máxima de 17);
+  - el botón termina en «Repetir animación».
+- **Comportamiento:** los mismos resultados que la maqueta en las pruebas del 3 y 4 dic:
+  - **Hero:** la cúpula queda quieta al final; «Repetir animación» vuelve a empezar; las pantallas pasan delante solo a los lados (hasta 3 en PC y 1 en el teléfono).
+  - **«Conoce nuestras empresas»:** el título queda a 36 px (PC) o 24 px (teléfono) del borde, cambia a `#empresas` y recibe el foco.
+  - **Entrada al bajar:** 280 ms, una sola vez.
+  - **Menú:** 200 ms al abrir, cierre con Escape, con «Menú» y al elegir una sección; sin animación con movimiento reducido.
+  - **Formulario:** enviando, éxito, error con `?demostracion=error`, datos conservados y reintento; los 10 casos del aviso del correo dan el mismo resultado.
+  - **Ecosistema:** la tarjeta se inclina igual (rotateX 3°, rotateY 3,6°) y la línea de luz del botón se enciende y se apaga igual.
+  - **Teclado:** el mismo orden de tabulación.
+  - **Desbordes y errores:** ningún desborde horizontal en 1440, 1024, 390 y 360 px; ningún error de consola ni violación de la CSP.
+- **Peso en el teléfono (carga inicial):** 427 KB, frente a 2,4 MB de la maqueta. La imagen más pesada es de 51 KB. CLS 0.
+- **Pruebas automáticas:** `npm run verificar` pasa **15 de 15**, también con una instalación limpia desde `package-lock.json` (`npm ci`). `npm audit`: 0 vulnerabilidades.
+- **Archivos en la carpeta de Jenny:** el código es idéntico al probado (huellas SHA-256). Las dos imágenes WebP del hero recibieron al copiarse una credencial de contenido (C2PA); sus píxeles son idénticos.
+- **No se pudo correr:** Lighthouse. El entorno no permitió ejecutarlo; se corre en la revisión de Jenny o en la Etapa D.
+- **Windows, PC de Jenny (7 dic):**
+  - Node.js 24.18.0;
+  - `npm install`: 186 paquetes (en Linux son 193 porque algunos solo se instalan allí), 0 vulnerabilidades, sin cambios en `package-lock.json`;
+  - `npm run verificar`: 15 de 15;
+  - `npm run dev`: Jenny revisó el sitio en Chrome y se ve igual que la maqueta.
+  - `node_modules/`, `dist/` y `.astro/` quedan fuera de Git.
+- **Pendiente:** la revisión en el iPhone de Jenny. Se puede hacer con la red local (`npm run dev -- --host`) o con el entorno de prueba de Cloudflare.
+
 ## 7 dic 2026: Etapa B, parte local
 
 Entorno de Claude (Linux, Node.js 22.23.5, npm 10.9.9), con una copia del proyecto. En la carpeta de Jenny no se instaló nada.

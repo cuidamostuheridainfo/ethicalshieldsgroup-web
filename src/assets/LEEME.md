@@ -1,1 +1,1 @@
-Imágenes que Astro optimiza al compilar (Etapa C): logo del grupo, logos de las empresas, fondo y recorte del hero, escenas de las empresas y pantallas de la cúpula. Los originales siguen en `diseno/`.
+Por ahora las imágenes van en `public/imagenes/` y se publican tal cual, para conservar exactamente las aprobadas (las del hero se pasaron a WebP con la misma resolución). Los originales siguen en `diseno/`.

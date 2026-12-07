@@ -1,0 +1,11 @@
+---
+import type { Empresa } from '../datos/empresas';
+interface Props { empresa: Empresa }
+const { empresa: e } = Astro.props;
+---
+<article class="tarjeta" data-url-confirmada={String(e.urlConfirmada)}>
+  <div class="logo"><img src={e.logo} alt={`Logo de ${e.nombre}`} class={e.logoEmblema ? 'emblema' : undefined} decoding="async" loading="lazy"></div>
+  <h3 class="solo-lectores">{e.nombre}</h3>
+  <p>{e.texto}</p>
+  <a class="boton" href={e.url} target="_blank" rel="noopener" aria-label={`${e.boton}: sitio web de ${e.nombre} (se abre en otra pestaña)`}>{e.boton} <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="linea-luz" aria-hidden="true"><rect rx="24" pathLength="100"/></svg></a>
+</article>

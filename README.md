@@ -2,7 +2,7 @@
 
 Página web corporativa de **Ethical Shields Group** (Salud · Tecnología · Innovación), en `https://ethicalshieldsgroup.com`.
 
-Estado: **Etapa B, parte local (7 dic 2026).** Hay un proyecto Astro vacío con su estructura y pruebas base. La maqueta aprobada sigue en `diseno/maqueta/` como referencia. El sitio todavía no está publicado.
+Estado: **Etapa C en local (7 dic 2026).** El sitio en Astro reproduce la maqueta aprobada, que sigue en `diseno/maqueta/` como referencia. El formulario está en modo simulado. El sitio todavía no está publicado.
 
 Para trabajar con el sitio hace falta Node.js 22.23.4 o superior:
 

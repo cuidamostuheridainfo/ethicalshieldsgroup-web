@@ -1,10 +1,14 @@
 # Pendientes
 
-Última actualización: 7 de diciembre de 2026.
+Última actualización: 7 de diciembre de 2026 (tarde).
 
 ## Siguiente paso, en este orden
 
-- **Etapa B, parte local: hecha el 7 dic, sin commit** (ver ESTADO). Jenny revisa los archivos y hace el commit con GitHub Desktop. Para correr el sitio en su PC hace falta Node.js 22.23.4 o superior. Para continuar en Cloudflare hacen falta: la cuenta de Cloudflare del grupo (confirmar si existe y con qué correo se administra), la lista de correos autorizados para Access y la autorización específica de Jenny.
+- **Etapa B, parte local:** hecha y en el commit `2d10345` (7 dic).
+- **Etapa C, en local: hecha el 7 dic, sin commit** (ver ESTADO y PRUEBAS). Jenny la revisó en Windows (15 de 15 pruebas, igual a la maqueta). Falta el commit y la revisión en el iPhone. Para confirmar:
+  - el mensaje de WhatsApp, con o sin punto final;
+  - el título de la pestaña y la descripción (propuesta SEO);
+  - los motivos de contacto (P-07). Para continuar en Cloudflare hacen falta: la cuenta de Cloudflare del grupo (confirmar si existe y con qué correo se administra), la lista de correos autorizados para Access y la autorización específica de Jenny.
 - **Repositorio:** sigue público al 7 dic. Jenny decide cuándo volverlo privado; no se cambia sin su indicación.
 - **Correo del grupo (4 dic):** el buzón ya funciona. Queda que gane reputación: los primeros correos que envía caen en spam en Gmail, aunque la autenticación da PASS. Cuando el dominio pase a Cloudflare, hay que copiar todos los registros de correo (MX, SPF, DMARC, DKIM, autodescubrimiento y verificación de Microsoft).
 - **Tarjeta de pago de GoDaddy (4 dic):** el acceso de delegada de Jenny no permite cambiar los métodos de pago de la cuenta de Daniel. Lo hace Daniel desde su sesión, o se confirma con el soporte de GoDaddy si existe un nivel de delegada con pagos. Renovación más próxima: `cumbrechp.org`, el 6 feb 2027.

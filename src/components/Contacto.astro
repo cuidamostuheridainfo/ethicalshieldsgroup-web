@@ -1,0 +1,15 @@
+---
+import { es } from '../contenido/es';
+import FormularioContacto from './FormularioContacto.astro';
+const t = es.contacto;
+---
+<section class="bloque contacto" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="contenedor dos-columnas">
+    <div class="columna-titulo">
+      <p class="etiqueta sin-margen">{t.etiqueta}</p>
+      <h2 id="titulo-contacto">{t.titulo}</h2>
+      <p class="contacto-texto">{t.texto}</p>
+    </div>
+    <FormularioContacto />
+  </div>
+</section>

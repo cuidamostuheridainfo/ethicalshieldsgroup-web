@@ -1,4 +1,4 @@
-// Datos generales del sitio. Solo valores aprobados (ver docs/DECISIONES-VIGENTES.md y docs/CONTENIDOS.md).
+// Datos generales del sitio. Solo valores aprobados (docs/DECISIONES-VIGENTES.md y docs/CONTENIDOS.md).
 // Lo que falta va como `null` con su código de pendiente; no se inventan datos.
 export const sitio = {
   nombre: 'Ethical Shields Group',
@@ -8,9 +8,11 @@ export const sitio = {
   whatsapp: {
     numero: '+58 412-2853958', // Medical Shields
     enlace: 'https://wa.me/584122853958',
-    mensaje: 'Hola, estoy visitando la página de Ethical Shields Group y quisiera recibir más información.',
+    // Igual que en la maqueta. CONTENIDOS lo escribe con punto final; se unifica cuando Jenny lo confirme.
+    mensaje: 'Hola, estoy visitando la página de Ethical Shields Group y quisiera recibir más información',
   },
   correoFormulario: 'info@ethicalshieldsgroup.com', // destino del formulario (D-05); el envío real se activa en la Etapa D
   razonSocial: null as string | null, // P-06
   rif: null as string | null, // P-06
+  politicaPrivacidad: null as string | null, // P-06 y P-09: la página se escribe en la Etapa D
 } as const;

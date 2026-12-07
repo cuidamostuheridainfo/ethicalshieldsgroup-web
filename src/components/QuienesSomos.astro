@@ -1,0 +1,18 @@
+---
+import { es } from '../contenido/es';
+const t = es.quienes;
+---
+<section class="bloque" id="quienes-somos" aria-labelledby="titulo-quienes">
+  <div class="contenedor dos-columnas">
+    <div>
+      <p class="etiqueta">{t.etiqueta}</p>
+      <h2 id="titulo-quienes">{t.tituloLinea1}<br>{t.tituloLinea2}</h2>
+    </div>
+    <div class="columna-texto">
+      <p class="texto-grande">{t.texto}</p>
+      <p class="texto-grande texto-fuerte">{t.cierre}</p>
+      <p class="texto-trayectoria">{t.trayectoria}</p>
+      <div><a class="enlace-flecha" href="#empresas">{t.enlace} <span aria-hidden="true" data-entrada-seccion="flecha">→</span></a></div>
+    </div>
+  </div>
+</section>

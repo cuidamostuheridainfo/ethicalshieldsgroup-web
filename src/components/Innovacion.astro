@@ -1,0 +1,24 @@
+---
+import { es } from '../contenido/es';
+import { enlaceInnovacion } from '../datos/empresas';
+const t = es.innovacion;
+---
+<section class="bloque innovacion" id="innovacion" aria-labelledby="titulo-innovacion">
+  <div class="contenedor dos-columnas centradas">
+    <div class="columna-titulo">
+      <p class="etiqueta sin-margen">{t.etiqueta}</p>
+      <h2 id="titulo-innovacion">{t.tituloLinea1}<br>{t.tituloLinea2}</h2>
+      <p class="texto-grande">{t.texto}</p>
+    </div>
+    <div class="destacado" data-entrada-seccion="recuadro">
+      <p class="destacado-etiqueta">{t.recuadroEtiqueta}</p>
+      <h3>{t.recuadroTitulo}</h3>
+      <p class="destacado-texto">{t.recuadroTexto}</p>
+      <div><a class="boton boton-marino" href={enlaceInnovacion.url} target="_blank" rel="noopener" data-url-confirmada={String(enlaceInnovacion.urlConfirmada)}>{t.boton}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/entrada';
+</script>

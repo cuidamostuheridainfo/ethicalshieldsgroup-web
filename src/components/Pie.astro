@@ -1,0 +1,19 @@
+---
+import { es } from '../contenido/es';
+import { empresas } from '../datos/empresas';
+import { sitio } from '../datos/sitio';
+const t = es.pie;
+const privacidad = sitio.politicaPrivacidad ?? '#'; // POR CONFIRMAR (P-06, P-09)
+---
+<footer class="pie">
+  <div class="contenedor">
+    <div class="fila">
+      <img class="pie-logo" src="/imagenes/logo/logo-esg-horizontal-claro.svg" alt={t.logoAlt} width="687" height="140" loading="lazy">
+      <nav aria-label="Empresas del grupo" id="pie-empresas"><span>{t.empresas}</span>
+        {empresas.map((e) => <a href={e.url} target="_blank" rel="noopener" data-url-confirmada={String(e.urlConfirmada)}>{e.nombre}</a>)}
+      </nav>
+      <nav aria-label="Institucional"><span>{t.institucional}</span><a href={privacidad}>{t.privacidad}</a><a href="#contacto">{t.contacto}</a></nav>
+    </div>
+    <p class="pie-derechos" data-pendiente={sitio.razonSocial ? undefined : 'P-06'}>{t.derechos(new Date().getFullYear(), sitio.razonSocial)}</p>
+  </div>
+</footer>

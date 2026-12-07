@@ -1,0 +1,32 @@
+---
+// Formulario en MODO SIMULADO (D-05): no envía nada; los datos no salen del navegador.
+// El envío real (función de Cloudflare + Turnstile + proveedor) se activa en la Etapa D.
+import { es } from '../contenido/es';
+import { sitio } from '../datos/sitio';
+const t = es.contacto;
+const c = t.campos;
+const privacidad = sitio.politicaPrivacidad ?? '#'; // POR CONFIRMAR (P-06, P-09): página de la Etapa D
+---
+<form id="form-contacto" aria-label="Formulario de contacto" data-modo="simulado"
+  data-texto-enviando={t.enviando} data-aviso-enviando={t.avisoEnviando} data-exito={t.exito} data-error={t.error}
+  data-sugerencia-antes={t.sugerenciaAntes} data-sugerencia-despues={t.sugerenciaDespues} data-sugerencia-boton={t.sugerenciaBoton}>
+  <div class="campo"><label for="f-nombre">{c.nombre}</label><input id="f-nombre" autocomplete="name" required></div>
+  <div class="campo"><label for="f-correo">{c.correo}</label><input id="f-correo" type="email" autocomplete="email" required>
+    <div class="sugerencia-correo" id="sugerencia-correo" hidden aria-live="polite"></div></div>
+  <div class="campo"><label for="f-empresa">{c.empresa} <span class="nota">{c.opcional}</span></label><input id="f-empresa" autocomplete="organization"></div>
+  <div class="campo"><label for="f-motivo">{c.motivo}</label>
+    <select id="f-motivo" required><option value="">{c.motivoVacio}</option>{t.motivos.map((m) => <option>{m}</option>)}</select></div>
+  <div class="campo"><label for="f-mensaje">{c.mensaje}</label><textarea id="f-mensaje" rows="4" required></textarea></div>
+  <div class="fila-privacidad">
+    <input id="f-privacidad" type="checkbox" required>
+    <label for="f-privacidad">{c.privacidadAntes}<a href={privacidad}>{c.privacidadEnlace}</a>.</label>
+  </div>
+  <div class="fila-envio">
+    <button class="boton boton-turquesa" type="submit">{t.boton}</button>
+    <span class="nota nota-demostracion">{t.notaDemostracion}</span>
+  </div>
+  <p id="aviso-form" role="status"></p>
+</form>
+<script>
+  import '../scripts/formulario';
+</script>

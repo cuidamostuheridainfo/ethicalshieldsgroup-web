@@ -1,0 +1,21 @@
+---
+import { es } from '../contenido/es';
+import { empresas } from '../datos/empresas';
+import TarjetaEmpresa from './TarjetaEmpresa.astro';
+const t = es.ecosistema;
+---
+<section class="bloque oscuro" id="empresas" aria-labelledby="titulo-empresas">
+  <div class="contenedor">
+    <div class="cabecera-centrada">
+      <p class="etiqueta">{t.etiqueta}</p>
+      <h2 id="titulo-empresas" tabindex="-1">{t.titulo}</h2>
+      <p class="subtitulo-ecosistema">{t.subtitulo}</p>
+    </div>
+    <div class="tarjetas" id="tarjetas">
+      {empresas.map((e) => <TarjetaEmpresa empresa={e} />)}
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/ecosistema';
+</script>

@@ -1,13 +1,27 @@
 ---
-// Homepage. ETAPA B: solo la estructura. La homepage completa se construye en la Etapa C
-// a partir de la maqueta aprobada (diseno/maqueta/), sin cambiar su diseño ni sus textos.
+// Homepage de Ethical Shields Group (Etapa C, 7 dic 2026).
+// Construida a partir de la maqueta aprobada (diseno/maqueta/, versión del 3 y 4 dic), sin cambiar su diseño ni sus textos.
+// Orden de secciones (D-11): hero oscuro → Quiénes somos claro → Ecosistema oscuro → Innovación claro → Contacto oscuro → pie claro.
 import Base from '../layouts/Base.astro';
-import { sitio } from '../datos/sitio';
+import Encabezado from '../components/Encabezado.astro';
+import Hero from '../components/Hero.astro';
+import QuienesSomos from '../components/QuienesSomos.astro';
+import Ecosistema from '../components/Ecosistema.astro';
+import Innovacion from '../components/Innovacion.astro';
+import Contacto from '../components/Contacto.astro';
+import Pie from '../components/Pie.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import { es } from '../contenido/es';
 ---
-<Base titulo={`${sitio.nombre} · Sitio en preparación`}>
-  <main class="contenedor pagina-simple">
-    <h1>{sitio.nombre}</h1>
-    <p>{sitio.descriptor}</p>
-    <p>Sitio en preparación. El diseño aprobado está en la maqueta del repositorio.</p>
+<Base titulo={es.seo.titulo} descripcion={es.seo.descripcion}>
+  <Encabezado />
+  <main>
+    <Hero />
+    <QuienesSomos />
+    <Ecosistema />
+    <Innovacion />
+    <Contacto />
   </main>
+  <Pie />
+  <BotonWhatsApp />
 </Base>

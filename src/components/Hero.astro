@@ -1,0 +1,33 @@
+---
+// Hero «mar de soluciones». La cúpula y las tarjetas de las empresas las crea src/scripts/hero.ts;
+// los datos de las tarjetas viajan en data-empresas para no usar scripts en línea (CSP).
+import { es } from '../contenido/es';
+import { empresas } from '../datos/empresas';
+const t = es.hero;
+const datosHero = JSON.stringify(empresas.map((e) => ({
+  id: e.id, nombre: e.nombre, linea: e.heroLinea, corta: e.heroCorta, imagen: e.heroImagen, lado: e.heroLado, fila: e.heroFila,
+})));
+---
+<section class="hero" id="inicio" aria-labelledby="titulo-hero">
+  <div class="hero-fondo"><img class="foto" src="/imagenes/hero/fondo-persona.webp" alt="" width="1680" height="944" fetchpriority="high"></div>
+  <div class="escena" aria-hidden="true">
+    <div class="mundo" id="mundo" data-empresas={datosHero}>
+      <div class="capa-persona"><img class="foto" src="/imagenes/hero/persona-recorte.webp" alt="" width="1680" height="944"></div>
+    </div>
+  </div>
+  <div class="hero-velo"></div>
+  <div class="hero-texto contenedor">
+    <p class="descriptor">{t.descriptor}</p>
+    <h1 id="titulo-hero"><span class="linea-h blanca">{t.tituloLinea1}</span><br><span class="linea-h">{t.tituloLinea2}</span></h1>
+    <a class="boton" href="#empresas">{t.boton}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+  </div>
+  <p class="hero-resumen">{t.resumen}</p>
+  <button class="pausa" type="button" id="pausa">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path id="icono-pausa" d="M9 5v14M15 5v14"/></svg><span>{t.pausa}</span>
+  </button>
+</section>
+<script>
+  import '../scripts/hero';
+  import '../scripts/desplazamiento';
+</script>
