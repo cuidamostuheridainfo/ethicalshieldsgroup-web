@@ -1,0 +1,26 @@
+/* Tokens del sistema visual de Ethical Shields Group.
+   Valores tomados de la maqueta aprobada (diseno/maqueta/index.html) y de diseno/logo/LEEME.md.
+   Los colores son provisionales hasta tener el archivo original del logo (P-02). */
+:root {
+  /* Colores de marca */
+  --marino: #141B4D;
+  --noche: #070B26;
+  --turquesa: #19E6DF;
+  --azul: #0E8FCB;
+  --gris: #F4F6FA;
+  --texto2: #4A5280;
+  --claro-osc: #C9D2F0;
+  --fondo-contacto: #0A0F33;
+  --borde-claro: #E3E7F2;
+
+  /* Tipografía: Plus Jakarta Sans (SIL OFL 1.1), alojada en el sitio */
+  --fuente: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  /* Espacios y medidas */
+  --ancho-max: 1220px;
+  --margen-lateral: 24px;
+  --espacio-seccion: 110px;
+  --espacio-seccion-movil: 80px;
+  --radio-boton: 999px;
+  --radio-tarjeta: 24px;
+}

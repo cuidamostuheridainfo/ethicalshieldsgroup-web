@@ -1,5 +1,23 @@
 # Pruebas
 
+## 7 dic 2026: Etapa B, parte local
+
+Entorno de Claude (Linux, Node.js 22.23.5, npm 10.9.9), con una copia del proyecto. En la carpeta de Jenny no se instaló nada.
+- `npm install`: 193 paquetes. `npm audit`: 0 vulnerabilidades.
+- `npm run build`: compila sin errores (2 páginas: inicio y 404).
+- `npm test`: **8 de 8 pruebas pasan.**
+  - Existen la homepage y la 404.
+  - La homepage tiene `lang="es"`, un solo h1 y `noindex`.
+  - No se cargan recursos de terceros.
+  - No hay estilos ni scripts en línea.
+  - Las hojas de estilo no incrustan recursos como data:.
+  - `_headers` y `robots.txt` tienen `noindex` y las cabeceras de seguridad.
+  - No hay secretos ni archivos `.env`.
+  - La maqueta sigue en su lugar.
+- **Chrome con la CSP aplicada (no solo Report-Only)**, a 1440×900 y 390×844: sin violaciones de la CSP, la tipografía Plus Jakarta Sans carga desde el propio sitio y no hay desborde horizontal. Una primera versión incrustaba un tramo pequeño de la fuente como data: y la CSP lo bloqueaba; se corrigió en la configuración y se agregó una prueba para que no vuelva a pasar.
+- **Página 404** (con `astro preview`): una dirección inexistente responde 404 con la página propia.
+- **Pendiente:** correr `npm install` y `npm run verificar` en la PC de Jenny (Windows). Hace falta Node.js 22.23.4 o superior.
+
 ## 4 dic 2026: revisión de seguridad del repositorio público
 
 Revisión solo de lectura de los archivos actuales y de los 19 commits del historial (`fadc3e3`), más las direcciones que publica GitHub Pages.

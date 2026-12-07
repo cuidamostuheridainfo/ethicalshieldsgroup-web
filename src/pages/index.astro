@@ -1,0 +1,13 @@
+---
+// Homepage. ETAPA B: solo la estructura. La homepage completa se construye en la Etapa C
+// a partir de la maqueta aprobada (diseno/maqueta/), sin cambiar su diseño ni sus textos.
+import Base from '../layouts/Base.astro';
+import { sitio } from '../datos/sitio';
+---
+<Base titulo={`${sitio.nombre} · Sitio en preparación`}>
+  <main class="contenedor pagina-simple">
+    <h1>{sitio.nombre}</h1>
+    <p>{sitio.descriptor}</p>
+    <p>Sitio en preparación. El diseño aprobado está en la maqueta del repositorio.</p>
+  </main>
+</Base>

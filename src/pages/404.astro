@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio } from '../datos/sitio';
+---
+<Base titulo={`Página no encontrada · ${sitio.nombre}`}>
+  <main class="contenedor pagina-simple">
+    <h1>Página no encontrada</h1>
+    <p><a href="/">Volver al inicio</a></p>
+  </main>
+</Base>

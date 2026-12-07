@@ -1,0 +1,21 @@
+{
+  "name": "ethicalshieldsgroup-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sitio corporativo de Ethical Shields Group (ethicalshieldsgroup.com). Astro estático con CSS propio.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test \"pruebas/**/*.test.mjs\"",
+    "verificar": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "astro": "7.4.14"
+  }
+}

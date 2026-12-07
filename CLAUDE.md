@@ -65,4 +65,19 @@ Después de leer, decir en dos o tres líneas en qué punto estamos y cuál es e
 | `herramientas/generar_logo.py` | Genera los SVG del logo. Los ajustes se hacen aquí, no editando los SVG a mano. |
 | `herramientas/generar_mercado.py`, `herramientas/generar_pantallas.py` | Generan las pantallas de la cúpula y las ilustraciones anteriores. |
 
-La estructura del código (`src/`, `public/`, `functions/`, `pruebas/`) está propuesta en `docs/ESTRUCTURA.md` y se crea en la Etapa B, cuando Jenny la autorice.
+**Sitio en Astro (Etapa B, 7 dic 2026).** Astro 7.4.14 estático con CSS propio; Node.js 22.23.4 o superior (`.nvmrc`). Estructura según `docs/ESTRUCTURA.md`, sección 9:
+
+| Ruta | Qué es |
+| --- | --- |
+| `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `.nvmrc` | Proyecto Astro. Versiones fijas. Sin incrustar recursos como data: ni estilos en línea, para una CSP estricta. |
+| `src/pages/` | `index.astro` (en la Etapa B, solo un marcador) y `404.astro`. |
+| `src/layouts/Base.astro` | `<head>` común. `noindex` mientras el sitio no esté aprobado. |
+| `src/estilos/` | `tokens.css` (colores, tipografía y espacios de la maqueta) y `global.css`. |
+| `src/datos/` | `sitio.ts` (WhatsApp, destino del formulario) y `empresas.ts` (URL POR CONFIRMAR, P-04). |
+| `src/contenido/es.ts` | Textos aprobados; se llenan en la Etapa C desde `docs/CONTENIDOS.md`. |
+| `src/components/`, `src/scripts/`, `src/assets/` | Se llenan en la Etapa C (ver su `LEEME.md`). |
+| `public/` | `_headers` (noindex y cabeceras de seguridad, CSP en Report-Only), `robots.txt` de prueba y favicons. |
+| `functions/api/` | Función del formulario, en la Etapa D. |
+| `pruebas/base.test.mjs` | Pruebas base: `npm run verificar`. |
+
+`node_modules/`, `dist/` y `.astro/` no se suben (`.gitignore`).

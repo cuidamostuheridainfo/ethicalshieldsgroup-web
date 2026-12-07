@@ -1,0 +1,10 @@
+# Cabeceras de Cloudflare Pages (docs/ESTRUCTURA.md, sección 7).
+# ETAPA B: todo el sitio va con noindex. Se cambia solo en la Etapa E, con autorización de Jenny.
+# La CSP va primero en modo Report-Only; se activa después de probarla (Etapa D).
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy-Report-Only: default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'

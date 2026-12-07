@@ -1,11 +1,22 @@
 # Decisiones vigentes
 
+## 7 dic 2026: decisiones para iniciar la Etapa B (Jenny)
+
+- **D-05, formulario.** Aprobado el 4 dic: el mecanismo (función de Cloudflare que vuelve a validar, comprueba Turnstile, limita la frecuencia y envía al buzón sin guardar datos), el destino `info@ethicalshieldsgroup.com`, las claves como secretos de Cloudflare y el modo simulado durante la construcción, con WhatsApp como canal activo. **Queda para la Etapa D:** el proveedor de envío y la dirección remitente. Los registros SPF y DKIM del proveedor en el DNS de GoDaddy necesitan una autorización específica aparte. Los textos de los estados del formulario son los de la maqueta del 3 dic (ver CONTENIDOS).
+- **D-09, entorno de prueba.** Se protegerá con Cloudflare Access: solo entran los correos autorizados, con un código que les llega por correo. Antes de configurarlo se verifican las condiciones vigentes del plan y los requisitos de la cuenta. **Pendiente de confirmar:** la cuenta de Cloudflare del grupo y la lista de correos autorizados.
+- **D-10, analítica.** El sitio se lanza sin analítica. Se decide más adelante; la opción prevista es Cloudflare Web Analytics, que no usa cookies.
+- **D-11, alternancia.** Queda confirmada la secuencia que ya aplica la maqueta: hero oscuro → Quiénes somos claro → Ecosistema oscuro → Innovación claro (gris) → Contacto oscuro → pie claro.
+- **Etapa B, parte local.** Autorizada: preparar Astro y la estructura del proyecto, con la maqueta como referencia. No incluye crear cuentas, configurar Cloudflare, publicar, cambiar la visibilidad del repositorio ni hacer commits o push. GoDaddy, el DNS, el dominio y el correo no se tocan sin una autorización específica.
+
 ## 4 dic 2026: correo del grupo (Jenny)
 
 - El correo institucional es `info@ethicalshieldsgroup.com`, en Microsoft 365 contratado en GoDaddy, en un espacio propio del grupo, separado del de Ethical Shields AI («Do not share»). Así la matriz no depende de una de sus empresas, y ese espacio puede ser más adelante el centro de los servicios compartidos del grupo.
-- Es el buzón de destino del formulario (P-08). D-05 sigue pendiente en lo demás: el mecanismo de envío, el proveedor y el modo simulado.
+- Es el buzón de destino del formulario (P-08).
+- **Formulario (D-05, Jenny, 4 dic):** aprobado el mecanismo; el proveedor y el remitente quedan para la Etapa D. Ver la entrada del 7 dic.
 
 ## 4 dic 2026: el repositorio vuelve a ser privado (Jenny)
+
+- **Estado al 7 dic:** el repositorio sigue público (verificado en la información pública de GitHub, `"private": false`). Jenny pidió no cambiar la visibilidad todavía.
 
 - La revisión de seguridad encontró que la documentación interna es pública en GitHub y en GitHub Pages (ver PRUEBAS, 4 dic). Jenny decidió dejar el repositorio abierto hasta el final de la tarde del 4 dic, para recibir las observaciones finales del comité, y después volverlo privado. Al hacerlo, se reemplaza la decisión "repositorio público con GitHub Pages" del 18 nov.
 - Para revisiones posteriores, el comité usará el entorno de prueba de Cloudflare con acceso protegido, en la Etapa B (D-09).
@@ -50,17 +61,23 @@
 - **WhatsApp:** en el teléfono aparece al salir del hero.
 
 
-## 18 nov 2026: órbita única y ordenada
+## 18 nov 2026: órbita única y ordenada — REEMPLAZADA
+
+*Reemplazada por el hero «mar de soluciones» (18 nov, noche) y las tarjetas del 23 nov. Se conserva como historial.*
 
 Jenny solicita una vuelta ordenada alrededor del hombre. Se adopta una sola elipse con 16 ángulos equidistantes, velocidad común y un solo sentido; se reemplazan las dos bandas contrapuestas y los movimientos independientes. Sin líneas de conexión. Se conservan las 16 escenas y los nombres.
 
 
-## 18 nov 2026: todas las pantallas en órbita
+## 18 nov 2026: todas las pantallas en órbita — REEMPLAZADA
+
+*Reemplazada por el hero «mar de soluciones» (18 nov, noche) y las tarjetas del 23 nov. Se conserva como historial.*
 
 Jenny pidió eliminar las cuatro ventanas grandes fijas e integrar sus imágenes y nombres en las que giran. Se conserva un total de 16 pantallas compactas en movimiento, con los mismos contenidos y estados de apertura/desarrollo. Esta decisión reemplaza la distribución de cuatro protagonistas fijas y doce satélites.
 
 
-## Hero narrativo autorizado por Jenny (18 nov 2026)
+## Hero narrativo autorizado por Jenny (18 nov 2026) — REEMPLAZADA
+
+*Reemplazada por el hero «mar de soluciones» (18 nov, noche) y las tarjetas del 23 nov. Se conserva como historial.*
 
 - Se reemplaza la representación genérica por 16 escenas: cuatro protagonistas y doce de actividades concretas, con conexiones y movimiento interno. La persona y el mensaje se conservan.
 - CTH: atención especializada y a domicilio; apertura B2B para seguros, empresas y organizaciones; organizadora de la Cumbre y participante en adiestramientos para farmaceutas.
@@ -71,7 +88,9 @@ Jenny pidió eliminar las cuatro ventanas grandes fijas e integrar sus imágenes
 - Se permiten las nuevas ilustraciones conceptuales originales y rótulos de empresa/actividad en las ventanas, para reconocerlas; reemplaza en este hero la restricción anterior a dibujos lineales sin texto. No son registros reales de equipos, pacientes, eventos o alianzas.
 
 
-## Ajuste autorizado del hero local (18 nov 2026)
+## Ajuste autorizado del hero local (18 nov 2026) — REEMPLAZADA
+
+*Reemplazada por el hero «mar de soluciones» (18 nov, noche) y las tarjetas del 23 nov. Se conserva como historial.*
 
 - Jenny aprobó mayor profundidad, escenas más creativas y corrección de reversos vacíos, conservando persona y mensaje aprobado.
 - Solicitó más de diez pantallas: se implementan 16, con tres distancias y dos caras ilustradas. Se mantienen las 16 en móvil, con dimensiones y órbitas adaptadas.
@@ -107,12 +126,12 @@ Lo que está aquí ya se decidió. No se reabre salvo que Jenny lo pida o aparez
 - **Una homepage con navegación por secciones:** Hero, Quiénes somos, Nuestro ecosistema, Innovación aplicada y Contacto. Sin páginas internas extensas por empresa. Sin una sección de historia independiente: la trayectoria va breve dentro de Quiénes somos.
 - **Tarjetas de empresa:**
   - cuatro, con igual jerarquía visual;
-  - cada una con logo oficial, nombre, descripción breve y el botón "Visitar sitio web";
+  - ~~cada una con logo oficial, nombre, descripción breve y el botón "Visitar sitio web";~~ Reemplazado el 23 nov: logo oficial (el nombre queda oculto para lectores de pantalla), descripción y un botón propio por empresa.
   - son el elemento principal de navegación.
 - **Mensajes aprobados:** son los del brief, copiados en `CONTENIDOS.md`. No se sustituyen sin autorización.
 - **Innovación (D-06 y D-07, Jenny, 18 nov):**
   - GesPro e IRIS **no se muestran en la sección Innovación**: se presentan dentro de la web de Ethical Shields AI, a la que se llega desde su tarjeta. ~~No se muestran en la página del grupo~~ (19 nov: en el hero actual tampoco aparece; solo están las cuatro empresas).
-  - La sección muestra el título, los dos textos aprobados y una sola iniciativa: el Vademécum de Investigación en Péptidos, con el botón "Descubre nuestra innovación", que lleva a peptidos.medical-shields.com.
+  - ~~La sección muestra el título, los dos textos aprobados y una sola iniciativa: el Vademécum de Investigación en Péptidos, con el botón "Descubre nuestra innovación", que lleva a peptidos.medical-shields.com.~~ Reemplazado el 23 nov: la sección presenta la visión de longevidad, y el botón «Conoce nuestra visión de innovación» lleva a la web de péptidos.
 - **Innovación, reglas generales:** solo iniciativas verificadas. GesPro e IRIS pertenecen a Ethical Shields AI. El Vademécum de Investigación en Péptidos es una iniciativa de Medical Shields, no una empresa. No se presentan compuestos de investigación como tratamientos aprobados.
 - **WhatsApp flotante:**
   - número de Medical Shields, +58 412-2853958;
@@ -123,20 +142,20 @@ Lo que está aquí ya se decidió. No se reabre salvo que Jenny lo pida o aparez
 
 ## Dirección visual (brief, secciones 4 y 5)
 
-- **Opción C aprobada:** alternancia equilibrada de secciones claras y oscuras.
+- **Opción C aprobada:** alternancia equilibrada de secciones claras y oscuras. Secuencia confirmada el 7 dic (D-11): hero oscuro → Quiénes somos claro → Ecosistema oscuro → Innovación claro (gris) → Contacto oscuro → pie claro.
 - **Hero:**
   - azul marino oscuro con iluminación turquesa y tipografía blanca;
   - concepto: una persona contempla un universo de pantallas pequeñas que giran despacio;
-  - las pantallas representan las nueve áreas del ecosistema, no solo IA;
+  - ~~las pantallas representan las nueve áreas del ecosistema, no solo IA;~~ Reemplazado por el hero «mar de soluciones»: pantallas genéricas del mercado y las cuatro empresas;
   - debe transmitir orden y no caos;
   - incluye una versión estática para movimiento reducido.
 - ~~**Textos de las tarjetas del hero (19 nov, Jenny):** Ethical Shields AI se describe como "Inteligencia artificial para empresas", sin la etiqueta "En desarrollo".~~ Reemplazado el 23 nov: ver CONTENIDOS.
 - **Hero "mar de soluciones" (18 nov, noche, Jenny; reemplaza la órbita de ventanas):** arriba, una cúpula de pantallas genéricas del mercado, todas distintas. La persona "elige" y bajan las cuatro empresas del grupo, que quedan dos a cada lado de ella. Mensaje: en un mar de opciones, la solución está en el grupo.
 - ~~Órbita del hero~~ (reemplazada el mismo día): una sola órbita, separación y velocidad iguales para todas las ventanas, sin amontonamientos. Son 8 ventanas en PC y tableta y 6 en teléfono, alternadas por empresa. Cada ventana lleva empresa, título corto y estado.
-- **Hero (18 nov, Jenny):**
+- **Hero (18 nov, Jenny), en parte reemplazado:**
   - fondo con la foto realista de la persona de espaldas (opción 3 de Canva, sin pantallas);
-  - encima, pantallas que giran en 3D alrededor de la persona;
-  - las pantallas llevan **ilustraciones propias de un solo estilo, sin fotos reales y sin texto**.
+  - ~~encima, pantallas que giran en 3D alrededor de la persona;~~ Reemplazado por la cúpula de pantallas y la llegada de las cuatro empresas;
+  - ~~las pantallas llevan **ilustraciones propias de un solo estilo, sin fotos reales y sin texto**.~~ Reemplazado: la cúpula usa pantallas genéricas sin texto, y las tarjetas de las empresas llevan nombre y una línea.
 - **Se evita:** saturación, exceso de efectos, neones agresivos y estética de videojuego.
 - **Referencia (Aperture, de Scrolltide):** solo conceptual. No se copian su código, su diseño exacto, sus imágenes ni sus animaciones.
 
@@ -157,11 +176,18 @@ Lo que está aquí ya se decidió. No se reabre salvo que Jenny lo pida o aparez
 Pasan a la sección de decisiones cuando Jenny las apruebe (ver `PENDIENTES.md`):
 
 - ~~Astro estático con TypeScript y CSS propio (D-02).~~ Aprobada el 4 dic: ver «Tecnología y organización».
-- Hero con CSS 3D y una imagen fija como primer contenido (D-03), y figura en ilustración vectorial original (D-04).
-- Formulario: función de Cloudflare + Turnstile + proveedor de correo, sin guardar datos; modo simulado hasta tener destino (D-05).
-- Cloudflare Access en el entorno de prueba (D-09).
-- Sin analítica en la primera versión (D-10).
+- ~~Hero con CSS 3D y una imagen fija como primer contenido (D-03), y figura en ilustración vectorial original (D-04).~~ Reemplazadas el 18 nov: ver «Decisiones reemplazadas».
+- ~~Formulario: función de Cloudflare + Turnstile + proveedor de correo, sin guardar datos; modo simulado hasta tener destino (D-05).~~ Aprobada el 4 dic.
+- ~~Cloudflare Access en el entorno de prueba (D-09).~~ Aprobada el 7 dic.
+- ~~Sin analítica en la primera versión (D-10).~~ Aprobada el 7 dic.
 
 ## Decisiones reemplazadas
 
-Ninguna todavía.
+| Decisión anterior | Reemplazada por | Fecha |
+| --- | --- | --- |
+| D-03: hero con CSS 3D y una imagen fija | Animación propia en JavaScript y CSS, sin librerías ni video | 18 nov |
+| D-04: figura en ilustración vectorial original | Foto realista generada en Canva (opción 3, sin pantallas), con el recorte de la persona | 18 nov |
+| Pantallas en órbita alrededor de la persona (16 escenas, luego 8 ventanas) | Hero «mar de soluciones»: cúpula de pantallas genéricas y llegada de las cuatro empresas | 18 nov, noche |
+| Botón "Visitar sitio web" en las tarjetas del ecosistema | Un botón propio por empresa | 23 nov |
+| D-07: Innovación con el Vademécum de Péptidos como única iniciativa | Visión de longevidad; el botón sigue llevando a la web de péptidos | 23 nov |
+| Mensajes de éxito y error del formulario (propuesta de la Etapa A) | Textos de la maqueta del 3 dic | 7 dic |

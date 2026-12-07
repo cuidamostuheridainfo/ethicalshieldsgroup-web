@@ -1,9 +1,11 @@
 # Pendientes
 
-Última actualización: 4 de diciembre de 2026.
+Última actualización: 7 de diciembre de 2026.
 
 ## Siguiente paso, en este orden
 
+- **Etapa B, parte local: hecha el 7 dic, sin commit** (ver ESTADO). Jenny revisa los archivos y hace el commit con GitHub Desktop. Para correr el sitio en su PC hace falta Node.js 22.23.4 o superior. Para continuar en Cloudflare hacen falta: la cuenta de Cloudflare del grupo (confirmar si existe y con qué correo se administra), la lista de correos autorizados para Access y la autorización específica de Jenny.
+- **Repositorio:** sigue público al 7 dic. Jenny decide cuándo volverlo privado; no se cambia sin su indicación.
 - **Correo del grupo (4 dic):** el buzón ya funciona. Queda que gane reputación: los primeros correos que envía caen en spam en Gmail, aunque la autenticación da PASS. Cuando el dominio pase a Cloudflare, hay que copiar todos los registros de correo (MX, SPF, DMARC, DKIM, autodescubrimiento y verificación de Microsoft).
 - **Tarjeta de pago de GoDaddy (4 dic):** el acceso de delegada de Jenny no permite cambiar los métodos de pago de la cuenta de Daniel. Lo hace Daniel desde su sesión, o se confirma con el soporte de GoDaddy si existe un nivel de delegada con pagos. Renovación más próxima: `cumbrechp.org`, el 6 feb 2027.
 - **Hoy, 4 dic, al final de la tarde: volver privado el repositorio** (decisión de Jenny, ver DECISIONES-VIGENTES). Lo hace Jenny en GitHub: Settings → General → Danger Zone → Change visibility. En el plan gratuito, GitHub Pages se apaga y el enlace del comité deja de funcionar: antes, recoger las observaciones finales del comité. Desde ese momento, la maqueta se revisa abriéndola desde la carpeta. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
@@ -14,7 +16,7 @@
 4. **Fecha de inicio para la trayectoria:** Jenny confirma que la actividad de importación empezó en 2019 (base de "hace más de seis años" en Quiénes somos). Si es otra, se ajusta el texto.
 5. **Versión plana del logo de Ethical Shields AI** (sin sombras, o en blanco), para usarlo sobre fondos oscuros, como el pie. El archivo actual solo funciona sobre fondo blanco.
 6. **Dirección final de la web de péptidos** (decidido el 23 nov: el botón "Conoce nuestra visión de innovación" lleva a la web de péptidos, que pasará a alojarse en Ethical Shields Group). Falta definir si será un subdominio (por ejemplo, peptidos.ethicalshieldsgroup.com) o una ruta dentro de este sitio (ethicalshieldsgroup.com/peptidos). Mientras tanto, el enlace sigue en peptidos.medical-shields.com. La migración de esa web es otro proyecto: aquí solo se actualiza el enlace.
-7. Jenny responde las decisiones D-05 y D-09 a D-11 (D-02 decidida el 4 dic) y autoriza (o no) la Etapa B. Hasta entonces no se escribe el sitio definitivo ni se crea ninguna cuenta o servicio.
+7. ~~Jenny responde las decisiones D-09 a D-11 y autoriza la Etapa B.~~ **Hecho el 7 dic:** D-09, D-10 y D-11 decididas; la parte local de la Etapa B está autorizada.
 
 ## Limpieza (cuando Jenny lo decida)
 
@@ -32,13 +34,13 @@ Cada decisión trae la recomendación de Claude. El detalle de cada una está en
 | ~~D-02~~ | **Decidido el 4 dic: Astro estático + CSS propio** (Jenny). La seguridad de la versión exacta de Astro se revisa al instalarla en la Etapa B. | | |
 | ~~D-03~~ | **Decidido en la maqueta (18 nov):** animación propia en JS y CSS, sin librerías ni video. | | |
 | ~~D-04~~ | **Decidido el 18 nov:** foto realista generada en Canva (opción 3, sin pantallas), con el recorte de la persona. | | |
-| D-05 | **Formulario.** Mecanismo, buzón de destino y proveedor de correo. | Función de Cloudflare + Turnstile + Brevo, sin guardar datos · solo WhatsApp por ahora | Construirlo en modo simulado ya. Activarlo cuando existan el buzón y el proveedor. |
+| D-05 | **Mecanismo aprobado el 4 dic:** función de Cloudflare + Turnstile, sin guardar datos, destino `info@ethicalshieldsgroup.com`, modo simulado durante la construcción y WhatsApp como canal activo. Textos de los estados: los de la maqueta del 3 dic (7 dic). **Pendiente para la Etapa D:** proveedor de envío y remitente; sus registros en GoDaddy necesitan autorización específica. | Se comparan proveedores en la Etapa D | Decidir en la Etapa D, con la política de privacidad lista (P-06, P-09). |
 | ~~D-06~~ | **Decidido el 18 nov y ajustado después:** GesPro e IRIS no aparecen en la sección Innovación (van en ethicalshields.ai); en el hero actual tampoco aparece: solo están las cuatro empresas (19 nov). Antes: **Innovación aplicada: qué se muestra y con qué estado.** IRIS todavía no está lista para comercializar; GesPro va primero; el Vademécum es investigación. | Mostrar IRIS como "en desarrollo" · omitir IRIS hasta que esté lista | GesPro y el Vademécum con enlace; IRIS solo si Jenny confirma cómo describir su estado. |
 | ~~D-07~~ | **Decidido el 18 nov:** el botón lleva al Vademécum de Péptidos, que es la única iniciativa de la sección. Antes: **Destino del botón "Descubre nuestra innovación".** El brief no lo define. | Web de Ethical Shields AI · quitar el botón y dejar enlaces por iniciativa | Quitarlo y dejar un enlace en cada iniciativa: es un paso menos y no favorece a una sola empresa. |
 | ~~D-08~~ | ~~Cuenta de GitHub.~~ **Decidido el 18 nov:** cuidamostuheridainfo; repositorio **público** con GitHub Pages desde el 18 nov, noche (antes privado). | | |
-| D-09 | **Protección del entorno de prueba.** | Cloudflare Access (como la Cumbre) · solo `noindex` | Access, con la misma decisión del 18 nov. |
-| D-10 | **Analítica.** | Ninguna en la primera versión · Cloudflare Web Analytics (sin cookies) | Ninguna al inicio; se decide antes del lanzamiento. |
-| D-11 | **Orden de la alternancia claro/oscuro** (opción C). | Hero oscuro → Quiénes somos claro → Ecosistema oscuro → Innovación claro → Contacto oscuro → pie claro | Esa secuencia. El brief sugiere oscuro también para Innovación; si lo prefieres, Quiénes somos y Ecosistema se ajustan para que no queden dos bloques oscuros seguidos. |
+| ~~D-09~~ | **Decidido el 7 dic: Cloudflare Access.** Antes de configurarlo se verifican las condiciones vigentes del plan y los requisitos de la cuenta. **Pendiente:** cuenta de Cloudflare del grupo y correos autorizados. | | |
+| ~~D-10~~ | **Decidido el 7 dic: sin analítica al lanzar.** Se decide más adelante (opción prevista: Cloudflare Web Analytics, sin cookies). | | |
+| ~~D-11~~ | **Decidido el 7 dic:** hero oscuro → Quiénes somos claro → Ecosistema oscuro → Innovación claro (gris) → Contacto oscuro → pie claro. Es la secuencia que ya aplica la maqueta. | | |
 
 ## Recursos y datos
 

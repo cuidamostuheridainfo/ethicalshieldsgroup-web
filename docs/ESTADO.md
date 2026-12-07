@@ -1,10 +1,23 @@
 # Estado del proyecto
 
-Última actualización: 4 de diciembre de 2026.
+Última actualización: 7 de diciembre de 2026.
 
 **Resumen para retomar:** estamos en la **Etapa A** y la maqueta de la homepage está en revisión del comité. No hay sitio definitivo, no hay cuentas ni servicios creados y no se tocó el DNS. El hero vigente es el "mar de soluciones": la cúpula de pantallas genéricas, la bajada de las cuatro empresas y la persona realista. El 23 nov se trabajó toda la homepage: tarjetas del hero (imagen arriba, texto abajo sobre fondo claro, textos nuevos), trayectoria en Quiénes somos, logos oficiales y textos y botones propios en el ecosistema con efecto 3D, nueva sección Innovación (longevidad) y formulario de contacto en blanco. El enlace del comité es https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/. Los commits del 23 nov son `0f6afee` (homepage) y `8ce98ba` (destino del botón de innovación); este cierre va en un commit aparte. Los pendientes, en orden, están en `PENDIENTES.md`.
 
-**Al retomar (4 dic):** los seis cambios de animación están en GitHub (commit `0db977f`) y Jenny los revisó en su iPhone, con buen resultado. El aviso de errores de escritura en el correo está en GitHub (`f39672b`) y Jenny lo probó en su iPhone (ver la entrada del 4 dic). La maqueta sigue pendiente de la respuesta del comité. La revisión de seguridad del repositorio no encontró secretos, pero la documentación interna es pública: Jenny volverá privado el repositorio al final de la tarde del 4 dic, después de recibir las observaciones del comité.
+**Al retomar (7 dic):** empezó la Etapa B, solo en local (ver la entrada del 7 dic). Hay un proyecto Astro con su estructura y pruebas base, sin commit. No hay cuentas, servicios ni Cloudflare. El repositorio sigue público.
+
+**Antes (4 dic):** los seis cambios de animación están en GitHub (commit `0db977f`) y Jenny los revisó en su iPhone, con buen resultado. El aviso de errores de escritura en el correo está en GitHub (`f39672b`) y Jenny lo probó en su iPhone (ver la entrada del 4 dic). La maqueta sigue pendiente de la respuesta del comité. La revisión de seguridad del repositorio no encontró secretos, pero la documentación interna es pública: Jenny volverá privado el repositorio al final de la tarde del 4 dic, después de recibir las observaciones del comité.
+
+## 7 dic 2026: Etapa B, parte local (autorizada por Jenny)
+
+- **Decisiones del día:** D-09 (Cloudflare Access), D-10 (sin analítica), D-11 (alternancia confirmada) y la corrección de D-05 (mecanismo aprobado; proveedor y remitente en la Etapa D). Ver DECISIONES-VIGENTES.
+- **Documentación:** se registraron las decisiones reemplazadas (D-03, D-04, órbitas del hero, botón "Visitar sitio web", Innovación con el Vademécum) y se pasaron a CONTENIDOS los textos de los estados del formulario de la maqueta del 3 dic.
+- **Versión de Astro:** 7.4.14, la estable más reciente (publicada el 1 dic 2026). La falla más reciente que se encontró publicada afecta a versiones anteriores a la 7.4.5 (13 nov 2026), así que esta versión ya tiene la corrección. Las fallas recientes de Astro afectan sobre todo al modo con servidor, que este sitio no usa. `npm audit`: 0 vulnerabilidades. Astro 7.4.14 pide Node.js 22.23.4 o superior.
+- **Proyecto creado** según ESTRUCTURA, sección 9: configuración de Astro, `src/` (páginas, plantilla base, tokens de la maqueta, datos, contenidos), `public/` (`_headers`, `robots.txt` de prueba, favicons del logo aprobado), `functions/api/` y `pruebas/`. Dependencias: solo `astro` y la tipografía Plus Jakarta Sans alojada en el sitio (`@fontsource-variable/plus-jakarta-sans`, licencia OFL), ya sin Google Fonts.
+- **Homepage:** por ahora es un marcador de "sitio en preparación". La maqueta aprobada no se tocó y sigue siendo la referencia para la Etapa C.
+- **Datos sin confirmar:** las URL de las empresas y de la web de péptidos se copiaron de la maqueta y llevan `urlConfirmada: false` (P-04). La razón social y el RIF quedan en `null` (P-06).
+- **Seguridad:** todo el sitio lleva `noindex` (meta y `X-Robots-Tag`), `robots.txt` bloquea todo y la CSP va en Report-Only con `default-src 'self'`. El proyecto evita estilos en línea y recursos incrustados como data:, para no tener que relajar la CSP.
+- **Pruebas:** ver PRUEBAS (7 dic).
 
 ## 4 dic 2026: buzón info@ethicalshieldsgroup.com (Jenny)
 

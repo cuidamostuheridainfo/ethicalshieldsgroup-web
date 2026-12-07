@@ -1,0 +1,4 @@
+# ETAPA B (entorno de prueba): no se indexa nada.
+# El robots.txt de producción, con el sitemap, se prepara en la Etapa E.
+User-agent: *
+Disallow: /

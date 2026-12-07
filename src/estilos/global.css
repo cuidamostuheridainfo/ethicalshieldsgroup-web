@@ -1,0 +1,24 @@
+/* Estilos globales base. Los de cada sección se agregan con sus componentes en la Etapa C. */
+@import '@fontsource-variable/plus-jakarta-sans';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--marino);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--azul); }
+:focus-visible { outline: 3px solid var(--turquesa); outline-offset: 3px; }
+.contenedor { max-width: var(--ancho-max); margin: 0 auto; padding: 0 var(--margen-lateral); }
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.pagina-simple { padding-block: 96px; }

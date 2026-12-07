@@ -1,0 +1,1 @@
+Componentes de la homepage (Etapa C): Encabezado, Hero, QuienesSomos, Ecosistema, TarjetaEmpresa, Innovacion, Contacto, FormularioContacto, Pie, BotonWhatsApp y DatosEstructurados. Ver `docs/ESTRUCTURA.md`, sección 9.

@@ -1,0 +1,31 @@
+---
+// Plantilla base: <head>, idioma y metadatos comunes.
+// En la Etapa C se agregan el encabezado, el pie y el botón de WhatsApp como componentes.
+import '../estilos/global.css';
+import { sitio } from '../datos/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  indexar?: boolean; // false mientras el sitio no esté aprobado para producción
+}
+const { titulo, descripcion, indexar = false } = Astro.props;
+const canonica = new URL(Astro.url.pathname, sitio.url).href;
+---
+<!doctype html>
+<html lang={sitio.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    {descripcion && <meta name="description" content={descripcion} />}
+    <meta name="robots" content={indexar ? 'index, follow' : 'noindex, nofollow'} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon-180.png" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

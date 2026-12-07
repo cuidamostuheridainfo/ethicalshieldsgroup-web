@@ -121,7 +121,7 @@ Así, cambiar un texto o un enlace no obliga a tocar los componentes.
 - Contacto oscuro;
 - pie claro.
 
-Es una propuesta: el brief pide fondo oscuro para "ecosistema e innovación, donde aporten jerarquía". Ver la decisión D-11 en `PENDIENTES.md`.
+Confirmada por Jenny el 7 dic (D-11). Innovación va en claro (gris), aunque el brief sugería oscuro, para que no queden dos bloques oscuros seguidos.
 
 **Punto por resolver:** el brief nombra el botón "Descubre nuestra innovación", pero no dice a dónde lleva. La página no tiene páginas internas, así que hay dos opciones: dirigirlo a la web de Ethical Shields AI o quitarlo y dejar los enlaces en cada iniciativa. Es la decisión D-07.
 
