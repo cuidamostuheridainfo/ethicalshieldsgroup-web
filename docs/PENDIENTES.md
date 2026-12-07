@@ -1,26 +1,40 @@
 # Pendientes
 
-Última actualización: 7 de diciembre de 2026 (tarde).
+Última actualización: 7 de diciembre de 2026, cierre del día.
 
 ## Siguiente paso, en este orden
 
-- **Etapa B, parte local:** hecha y en el commit `2d10345` (7 dic).
-- **Etapa C, en local: hecha el 7 dic, sin commit** (ver ESTADO y PRUEBAS). Jenny la revisó en Windows (15 de 15 pruebas, igual a la maqueta). Falta el commit y la revisión en el iPhone. Para confirmar:
-  - el mensaje de WhatsApp, con o sin punto final;
-  - el título de la pestaña y la descripción (propuesta SEO);
-  - los motivos de contacto (P-07). Para continuar en Cloudflare hacen falta: la cuenta de Cloudflare del grupo (confirmar si existe y con qué correo se administra), la lista de correos autorizados para Access y la autorización específica de Jenny.
-- **Repositorio:** sigue público al 7 dic. Jenny decide cuándo volverlo privado; no se cambia sin su indicación.
-- **Correo del grupo (4 dic):** el buzón ya funciona. Queda que gane reputación: los primeros correos que envía caen en spam en Gmail, aunque la autenticación da PASS. Cuando el dominio pase a Cloudflare, hay que copiar todos los registros de correo (MX, SPF, DMARC, DKIM, autodescubrimiento y verificación de Microsoft).
-- **Tarjeta de pago de GoDaddy (4 dic):** el acceso de delegada de Jenny no permite cambiar los métodos de pago de la cuenta de Daniel. Lo hace Daniel desde su sesión, o se confirma con el soporte de GoDaddy si existe un nivel de delegada con pagos. Renovación más próxima: `cumbrechp.org`, el 6 feb 2027.
-- **Hoy, 4 dic, al final de la tarde: volver privado el repositorio** (decisión de Jenny, ver DECISIONES-VIGENTES). Lo hace Jenny en GitHub: Settings → General → Danger Zone → Change visibility. En el plan gratuito, GitHub Pages se apaga y el enlace del comité deja de funcionar: antes, recoger las observaciones finales del comité. Desde ese momento, la maqueta se revisa abriéndola desde la carpeta. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
-0. ~~Commit del aviso de errores en el correo~~ **Hecho el 4 dic** (`f39672b`) y probado por Jenny en su iPhone.
-1. **Respuesta del comité** sobre la maqueta con los cambios del 23 nov: la portada ("mar de soluciones"), las tarjetas, los textos nuevos de todas las secciones y el orden. Enlace: https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/ (GitHub Pages; se actualiza con cada push). El mensaje para el comité está en el chat del 18 nov.
-2. ~~Prueba en el iPhone de Jenny~~ **Hecha el 4 dic:** todo se ve bien. Lo único que encontró fue el correo con ".con", ya resuelto con el aviso (paso 0).
-3. **Opcional: imagen nueva de Medical Shields.** El recorte actual (406×254) se ve bien en PC, pero puede verse algo menos nítido en pantallas de alta densidad. Si se quiere una imagen nueva sin personas en primer plano, Jenny la genera en Canva o ChatGPT (Claude prepara el texto para pedirla) o autoriza el uso de Canva desde Claude.
-4. **Fecha de inicio para la trayectoria:** Jenny confirma que la actividad de importación empezó en 2019 (base de "hace más de seis años" en Quiénes somos). Si es otra, se ajusta el texto.
-5. **Versión plana del logo de Ethical Shields AI** (sin sombras, o en blanco), para usarlo sobre fondos oscuros, como el pie. El archivo actual solo funciona sobre fondo blanco.
-6. **Dirección final de la web de péptidos** (decidido el 23 nov: el botón "Conoce nuestra visión de innovación" lleva a la web de péptidos, que pasará a alojarse en Ethical Shields Group). Falta definir si será un subdominio (por ejemplo, peptidos.ethicalshieldsgroup.com) o una ruta dentro de este sitio (ethicalshieldsgroup.com/peptidos). Mientras tanto, el enlace sigue en peptidos.medical-shields.com. La migración de esa web es otro proyecto: aquí solo se actualiza el enlace.
-7. ~~Jenny responde las decisiones D-09 a D-11 y autoriza la Etapa B.~~ **Hecho el 7 dic:** D-09, D-10 y D-11 decididas; la parte local de la Etapa B está autorizada.
+**Dónde estamos (cierre del 7 dic):** las Etapas B y C están hechas en local y en GitHub (commits `2d10345` y `95f69d2`). El sitio en Astro reproduce la maqueta aprobada y Jenny lo probó en Windows y en su iPhone. No hay cuentas ni servicios creados, no se tocó Cloudflare, GoDaddy, el DNS, el dominio ni el correo, y el repositorio sigue público.
+
+1. **Cloudflare, parte de la Etapa B que falta (necesita la autorización específica de Jenny).** Antes, Jenny confirma:
+   - si existe la cuenta de Cloudflare del grupo y con qué correo se administra;
+   - la lista de correos que tendrán acceso al entorno de prueba (D-09: Jenny, Daniel, el comité).
+
+   Con eso, Claude verifica las condiciones vigentes del plan (Zero Trust y Access) y prepara el proyecto de Cloudflare Pages con el entorno protegido.
+2. **Repositorio privado.** Jenny decide cuándo cambiarlo, en GitHub: Settings → General → Danger Zone → Change visibility. Cloudflare Pages funciona con repositorios privados. En el plan gratuito, GitHub Pages se apaga y el enlace de la maqueta deja de funcionar. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
+3. **Textos por confirmar (Jenny):**
+   - el mensaje de WhatsApp, con o sin punto final;
+   - el título de la pestaña y la descripción (propuesta SEO de CONTENIDOS);
+   - los motivos de contacto (P-07).
+4. **Datos que administración reúne en paralelo** (no bloquean Cloudflare, sí la Etapa D):
+   - razón social, RIF y domicilio (P-06);
+   - responsable de los datos del formulario y plazo de conservación (P-09);
+   - direcciones definitivas de las empresas (P-04);
+   - el año de inicio (2019);
+   - las observaciones del comité, si llegan más.
+5. **Etapa D (necesita autorización):** política de privacidad, datos estructurados (JSON-LD), SEO final, imagen para redes (P-10), formulario real (proveedor y remitente; sus registros en GoDaddy necesitan una autorización aparte), activar la CSP, Lighthouse y las pruebas de seguridad.
+6. **Etapa E (necesita autorización aparte):** aprobación final, conexión del dominio y pruebas sobre el dominio real.
+
+**Opcionales y recursos:**
+- **Imagen nueva de Medical Shields:** el recorte actual (406×254) puede verse menos nítido en pantallas de alta densidad.
+- **Versión plana del logo de Ethical Shields AI,** para fondos oscuros.
+- **Dirección final de la web de péptidos:** subdominio o ruta del sitio. Mientras tanto, el enlace sigue en peptidos.medical-shields.com.
+
+**Otros asuntos abiertos (fuera de este repositorio):**
+- **Correo del grupo:** `info@ethicalshieldsgroup.com` funciona, con SPF, DKIM y DMARC; falta que gane reputación. Cuando el dominio pase a Cloudflare, hay que copiar todos los registros de correo.
+- **Tarjeta de pago de GoDaddy:** el acceso de delegada no permite cambiarla; lo hace Daniel. La próxima renovación es la de `cumbrechp.org`, el 6 feb 2027.
+
+**Historial de esta lista:** ya están hechos la prueba de la maqueta en el iPhone (4 dic), el aviso del correo (4 dic), las decisiones D-02, D-05, D-09, D-10 y D-11 (4 y 7 dic) y las Etapas B y C (7 dic). La maqueta sigue en `diseno/maqueta/` como referencia.
 
 ## Limpieza (cuando Jenny lo decida)
 

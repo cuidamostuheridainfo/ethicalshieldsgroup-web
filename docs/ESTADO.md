@@ -1,12 +1,10 @@
 # Estado del proyecto
 
-Última actualización: 7 de diciembre de 2026.
+Última actualización: 7 de diciembre de 2026, cierre del día.
 
-**Resumen para retomar:** estamos en la **Etapa A** y la maqueta de la homepage está en revisión del comité. No hay sitio definitivo, no hay cuentas ni servicios creados y no se tocó el DNS. El hero vigente es el "mar de soluciones": la cúpula de pantallas genéricas, la bajada de las cuatro empresas y la persona realista. El 23 nov se trabajó toda la homepage: tarjetas del hero (imagen arriba, texto abajo sobre fondo claro, textos nuevos), trayectoria en Quiénes somos, logos oficiales y textos y botones propios en el ecosistema con efecto 3D, nueva sección Innovación (longevidad) y formulario de contacto en blanco. El enlace del comité es https://cuidamostuheridainfo.github.io/ethicalshieldsgroup-web/. Los commits del 23 nov son `0f6afee` (homepage) y `8ce98ba` (destino del botón de innovación); este cierre va en un commit aparte. Los pendientes, en orden, están en `PENDIENTES.md`.
+**Resumen para retomar (cierre del 7 dic):** las **Etapas B y C están hechas en local** y en GitHub (commits `2d10345` y `95f69d2`). El sitio en Astro (`src/`) reproduce la maqueta aprobada (`diseno/maqueta/`) en PC, tableta y teléfono, con el formulario en modo simulado. Pasa 15 de 15 pruebas (`npm run verificar`), y Jenny lo revisó en Windows (Node.js 24.18.0) y en su iPhone. No hay cuentas ni servicios creados, y no se tocaron Cloudflare, GoDaddy, el DNS, el dominio ni el correo. El repositorio sigue público. El siguiente paso es la parte de la Etapa B en Cloudflare, que necesita la cuenta del grupo, los correos para Access y la autorización de Jenny (ver PENDIENTES).
 
-**Al retomar (7 dic, tarde):** la Etapa C está hecha en local, sin commit (ver la entrada «Etapa C»). El sitio en Astro reproduce la maqueta aprobada en PC, tableta y teléfono. Falta la revisión de Jenny en Windows y en su iPhone. No hay cuentas, servicios ni Cloudflare. El repositorio sigue público. La Etapa B está en el commit `2d10345`.
-
-**Antes (4 dic):** los seis cambios de animación están en GitHub (commit `0db977f`) y Jenny los revisó en su iPhone, con buen resultado. El aviso de errores de escritura en el correo está en GitHub (`f39672b`) y Jenny lo probó en su iPhone (ver la entrada del 4 dic). La maqueta sigue pendiente de la respuesta del comité. La revisión de seguridad del repositorio no encontró secretos, pero la documentación interna es pública: Jenny volverá privado el repositorio al final de la tarde del 4 dic, después de recibir las observaciones del comité.
+**Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
 
 ## 7 dic 2026: Etapa C, sitio en Astro a partir de la maqueta (autorizada por Jenny, solo en local)
 

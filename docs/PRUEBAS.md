@@ -30,7 +30,8 @@ Entorno de Claude (Linux, Chrome 158, Node.js 22.23.5). Se compararon la maqueta
   - `npm run verificar`: 15 de 15;
   - `npm run dev`: Jenny revisó el sitio en Chrome y se ve igual que la maqueta.
   - `node_modules/`, `dist/` y `.astro/` quedan fuera de Git.
-- **Pendiente:** la revisión en el iPhone de Jenny. Se puede hacer con la red local (`npm run dev -- --host`) o con el entorno de prueba de Cloudflare.
+- **iPhone de Jenny (7 dic), por la red local** (`npm run dev -- --host`): funciona.
+- **Pendiente:** Lighthouse, y repetir las pruebas en el entorno de prueba de Cloudflare cuando exista.
 
 ## 7 dic 2026: Etapa B, parte local
 
