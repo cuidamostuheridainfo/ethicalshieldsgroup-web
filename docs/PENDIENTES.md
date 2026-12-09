@@ -7,7 +7,7 @@
 **Dónde estamos (9 dic, mediodía):** la Etapa B está terminada. El sitio está en Cloudflare Workers, en https://ethicalshieldsgroup-web.ethicalshields.workers.dev, protegido con Access (solo entra Jenny, con su cuenta de Cloudflare) y probado en PC y en iPhone. Cada push a `main` lo vuelve a publicar. No se tocó GoDaddy, el DNS, el dominio ni el correo, y el repositorio sigue público.
 
 1. **Etapa D (autorizada el 9 dic).** Proveedor del formulario: Cloudflare Email Service (D-05). Bloques, en este orden:
-   1. **Inventario del DNS actual** de `ethicalshieldsgroup.com` en GoDaddy (Jenny exporta o captura la zona) y **procedimiento escrito del cambio a Cloudflare**, con la lista de registros de Microsoft 365 que hay que copiar y cómo comprobar el correo después.
+   1. ~~Inventario del DNS actual y procedimiento escrito.~~ **Hecho el 9 dic:** `docs/DNS-CLOUDFLARE.md` y respaldo en `docs/dns/`. Falta que Jenny lo revise y autorice el bloque 2.
    2. **Cambio de servidores de nombres a Cloudflare** (autorización específica de Jenny). Comprobación del correo de `info@` en los dos sentidos.
    3. **Prueba de Email Service:** registrar `info@` como destinatario verificado, alta del dominio para envío y un envío de prueba desde el Worker.
    4. **Formulario real:** Turnstile (Jenny crea el widget en el panel), script del Worker, secretos en Cloudflare y pruebas en el entorno protegido.

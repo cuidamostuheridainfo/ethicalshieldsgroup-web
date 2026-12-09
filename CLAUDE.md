@@ -53,6 +53,7 @@ Después de leer, decir en dos o tres líneas en qué punto estamos y cuál es e
 | `docs/DECISIONES-VIGENTES.md` | Decisiones tomadas, propuestas en espera de aprobación y decisiones reemplazadas. |
 | `docs/CONTENIDOS.md` | Textos aprobados y textos por confirmar, sección por sección. |
 | `docs/ESTRUCTURA.md` | Análisis de la Etapa A: arquitectura, componentes, hero, formulario, SEO, seguridad, riesgos y plan. |
+| `docs/DNS-CLOUDFLARE.md`, `docs/dns/` | Procedimiento del cambio del DNS a Cloudflare (Etapa D) y respaldo de la zona de GoDaddy. |
 | `docs/PRUEBAS.md` | Plan de pruebas por etapa, resultados, incidencias y licencias de los recursos. |
 | `diseno/maqueta/index.html` | Maqueta de diseño de la homepage. Se abre en el navegador directo desde la carpeta. No es el sitio final. |
 | `diseno/maqueta/hero-ecosistema.css` y `.js` | Hero vigente, el "mar de soluciones": la cúpula y las cuatro empresas. Los textos de las tarjetas están en `EMPRESAS`, al inicio del JS. |
