@@ -1,5 +1,10 @@
 # Pruebas
 
+## 9 dic 2026: envío de prueba con Cloudflare Email Service
+
+- Pruebas automáticas: 24 de 24 en Linux y en Windows (PC de Jenny). Wrangler en modo simulado reconoce los bindings `CORREO` (solo `info@`) y `ASSETS`.
+- En el entorno de prueba: respuesta `ok: true` y correo recibido en la bandeja de entrada de `info@`, con el remitente del subdominio `formulario`.
+
 ## 9 dic 2026: cambio del DNS a Cloudflare
 
 - **Antes del cambio:** los 13 registros consultados con `dig` directo a `tess`/`west.ns.cloudflare.com` coinciden con `ns19.domaincontrol.com`; los CNAME sin proxy; los 4 registros descartados no existen en Cloudflare.

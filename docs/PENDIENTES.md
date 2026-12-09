@@ -9,7 +9,7 @@
 1. **Etapa D (autorizada el 9 dic).** Proveedor del formulario: Cloudflare Email Service (D-05). Bloques, en este orden:
    1. ~~Inventario del DNS actual y procedimiento escrito.~~ **Hecho el 9 dic:** `docs/DNS-CLOUDFLARE.md` y respaldo en `docs/dns/`. Bloques 1 y 2 terminados el 9 dic: el DNS está en Cloudflare y el correo de `info@` funciona en los dos sentidos (SPF, DKIM y DMARC en PASS). Detalle en ese documento.
    2. ~~Cambio de servidores de nombres a Cloudflare.~~ **Hecho el 9 dic** (autorizado por Jenny).
-   3. **Prueba de Email Service:** ~~registrar `info@` como destinatario verificado~~ (hecho, «Verified») y ~~alta para envío~~ (hecho en el subdominio `formulario`, 9 dic). Falta el envío de prueba desde `/api/prueba-correo` (temporal; se quita después).
+   3. **Prueba de Email Service:** ~~registrar `info@` como destinatario verificado~~ (hecho, «Verified») y ~~alta para envío~~ (hecho en el subdominio `formulario`, 9 dic). Envío de prueba hecho el 9 dic: llegó a la bandeja de entrada de `info@`. **Bloque 3 terminado.** La ruta temporal `/api/prueba-correo` se quita en el bloque 4, al crear la del formulario.
    4. **Formulario real:** Turnstile (Jenny crea el widget en el panel), script del Worker, secretos en Cloudflare y pruebas en el entorno protegido.
    5. **Datos y textos** (en paralelo, no bloquean los pasos anteriores): ver el punto 4 y los textos del punto 3.
    6. **Política de privacidad:** borrador de Claude con los datos de P-06 y P-09. Conviene una revisión legal antes de publicar.

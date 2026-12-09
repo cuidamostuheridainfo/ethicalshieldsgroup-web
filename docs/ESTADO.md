@@ -14,6 +14,13 @@
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
 
+## 9 dic 2026, 16:28: envío de prueba con Email Service, correcto
+
+- Compilación del commit `39ecc3f` en Workers Builds, ya con el script del Worker.
+- `/api/prueba-correo?confirmar=si`, abierta por Jenny con sesión de Access, respondió `{"ok":true,"messageId":"<…@formulario.ethicalshieldsgroup.com>"}`.
+- El correo llegó a la **bandeja de entrada** de `info@` («Prioritarios», no spam), con el remitente «Formulario web · Ethical Shields Group» `<formulario@formulario.ethicalshieldsgroup.com>`. Llegaron dos copias porque la página se cargó dos veces.
+- **Queda confirmado** lo que la documentación de Cloudflare no aclaraba: el plan gratuito envía a un destinatario verificado y admite este remitente del subdominio. **Bloque 3 de la Etapa D terminado.**
+
 ## 9 dic 2026, tarde: incidencia, los push no compilaban en Cloudflare
 
 - **Síntoma:** después del primer deploy, ningún push generó compilación en Workers Builds; `/api/prueba-correo` mostraba la 404 del sitio. En el panel del Worker, Build decía «This project is disconnected from your Git account».
