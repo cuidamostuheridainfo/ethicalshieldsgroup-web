@@ -14,6 +14,12 @@
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
 
+## 9 dic 2026, tarde: Etapa D, bloque 3 (Email Service)
+
+- **Destinatario verificado:** `info@ethicalshieldsgroup.com`, en Email Service → Destination addresses (a nivel de cuenta). No se activó Email Routing en el dominio, así que el MX no cambió.
+- **Alta para envío en el subdominio `formulario.ethicalshieldsgroup.com`** (autorizada por Jenny). El alta en el dominio principal se canceló antes de activarla: proponía reemplazar nuestro `_dmarc` (`p=quarantine` con reportes) por `v=DMARC1; p=reject;`. En el subdominio, los 6 registros quedan en `cf-bounce.formulario` y `_dmarc.formulario`. Comprobado con `dig`: la raíz (MX, SPF, DMARC y DKIM de Microsoft 365) está intacta.
+- **Script del Worker** (`worker/index.js`): atiende solo `/api/*`. Tiene una ruta temporal, `/api/prueba-correo?confirmar=si`, que envía un correo fijo a `info@` desde `formulario@formulario.ethicalshieldsgroup.com`. El binding `CORREO` solo puede enviar a `info@`. Pruebas: 24 de 24; Wrangler en modo simulado reconoce los bindings `CORREO` y `ASSETS`.
+
 ## 9 dic 2026: Etapa B en Cloudflare, entorno de prueba (Jenny en el panel, Claude guiando y comprobando)
 
 - **Zero Trust Free activado** por Jenny (método de pago agregado por ella; $0). No pidió nombre de equipo: la cuenta ya tenía una organización, creada al proteger la Cumbre en Pages. Su dominio de inicio de sesión es `throbbing-shape-a766.cloudflareaccess.com`, generado por Cloudflare y compartido con la Cumbre; no se cambió.

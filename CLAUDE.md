@@ -71,7 +71,8 @@ Después de leer, decir en dos o tres líneas en qué punto estamos y cuál es e
 
 | Ruta | Qué es |
 | --- | --- |
-| `wrangler.jsonc` | Configuración de Cloudflare Workers (9 dic): publica solo `dist/`, sin script. Sin claves ni ID de la cuenta. |
+| `wrangler.jsonc` | Configuración de Cloudflare Workers (9 dic): publica `dist/`; el script solo atiende `/api/*`; envío de correo limitado a `info@`. Sin claves ni ID de la cuenta. |
+| `worker/index.js` | Script del Worker (Etapa D): rutas `/api/*`. Hoy solo la prueba temporal de correo. |
 | `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `.nvmrc` | Proyecto Astro. Versiones fijas. Sin incrustar recursos como data: ni estilos en línea, para una CSP estricta. |
 | `src/pages/` | `index.astro` (homepage, Etapa C) y `404.astro`. |
 | `src/layouts/Base.astro` | `<head>` común. `noindex` mientras el sitio no esté aprobado. |

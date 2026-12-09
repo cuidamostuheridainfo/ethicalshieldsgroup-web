@@ -8,6 +8,7 @@
   - El cambio necesita la **autorización específica de Jenny** y un procedimiento escrito antes, con el inventario completo de los registros actuales, para que el correo de Microsoft 365 no se interrumpa.
   - Mover el DNS no publica el sitio: la web sigue en el entorno protegido hasta la Etapa E.
 - **Por confirmar con una prueba real antes de construir el formulario:** qué remitente admite Email Service y que el envío llegue a la bandeja del buzón. El envío de Email Service está en beta.
+- **Remitente (9 dic, tarde):** el envío se dio de alta en el subdominio `formulario.ethicalshieldsgroup.com`, no en el dominio principal, para no reemplazar el DMARC de Microsoft 365 y para separar la reputación del formulario de la de `info@`. Remitente: `formulario@formulario.ethicalshieldsgroup.com`.
 - **La función del formulario** se escribe como script del Worker, no como función de Pages (decisión del 9 dic de usar Workers). `functions/api/` se traslada en ese momento.
 
 ## 9 dic 2026: Cloudflare Workers en lugar de Pages, y cuenta de Cloudflare (Jenny)

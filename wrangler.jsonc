@@ -1,16 +1,24 @@
-// Ethical Shields Group · configuración de Cloudflare Workers (Etapa B, 9 dic 2026).
-// Sitio estático: el Worker solo publica la carpeta dist/ que genera `npm run build`. No hay script ("main").
+// Ethical Shields Group · configuración de Cloudflare Workers (Etapa B, 9 dic 2026; script agregado en la Etapa D).
+// Los archivos estáticos de dist/ se sirven directamente. El script (worker/index.js) solo atiende /api/*.
 // Decisión del 9 dic (docs/DECISIONES-VIGENTES.md): Workers con recursos estáticos en lugar de Pages.
 // Aquí no van claves, ID de cuenta ni secretos. El acceso protegido (D-09) se configura en Cloudflare, no en este archivo.
 {
   "name": "ethicalshieldsgroup-web",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-09",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // El script solo corre en /api/*; el resto lo sirven los archivos estáticos.
+    "run_worker_first": ["/api/*"],
     // dist/404.html se muestra cuando una dirección no existe.
     "not_found_handling": "404-page"
   },
-  // Dirección de prueba en workers.dev, que se protegerá con Cloudflare Access.
+  // Envío con Cloudflare Email Service (D-05). Solo puede enviar a info@, aunque el código intentara otro destino.
+  "send_email": [
+    { "name": "CORREO", "destination_address": "info@ethicalshieldsgroup.com" }
+  ],
+  // Dirección de prueba en workers.dev, protegida con Cloudflare Access.
   "workers_dev": true,
   // Direcciones de vista previa por versión, también protegidas con Access.
   "preview_urls": true
