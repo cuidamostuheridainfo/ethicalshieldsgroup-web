@@ -7,8 +7,8 @@
 **Dónde estamos (9 dic, mediodía):** la Etapa B está terminada. El sitio está en Cloudflare Workers, en https://ethicalshieldsgroup-web.ethicalshields.workers.dev, protegido con Access (solo entra Jenny, con su cuenta de Cloudflare) y probado en PC y en iPhone. Cada push a `main` lo vuelve a publicar. No se tocó GoDaddy, el DNS, el dominio ni el correo, y el repositorio sigue público.
 
 1. **Etapa D (autorizada el 9 dic).** Proveedor del formulario: Cloudflare Email Service (D-05). Bloques, en este orden:
-   1. ~~Inventario del DNS actual y procedimiento escrito.~~ **Hecho el 9 dic:** `docs/DNS-CLOUDFLARE.md` y respaldo en `docs/dns/`. Falta que Jenny lo revise y autorice el bloque 2.
-   2. **Cambio de servidores de nombres a Cloudflare** (autorización específica de Jenny). Comprobación del correo de `info@` en los dos sentidos.
+   1. ~~Inventario del DNS actual y procedimiento escrito.~~ **Hecho el 9 dic:** `docs/DNS-CLOUDFLARE.md` y respaldo en `docs/dns/`. Bloques 1 y 2 terminados el 9 dic: el DNS está en Cloudflare y el correo de `info@` funciona en los dos sentidos (SPF, DKIM y DMARC en PASS). Detalle en ese documento.
+   2. ~~Cambio de servidores de nombres a Cloudflare.~~ **Hecho el 9 dic** (autorizado por Jenny).
    3. **Prueba de Email Service:** registrar `info@` como destinatario verificado, alta del dominio para envío y un envío de prueba desde el Worker.
    4. **Formulario real:** Turnstile (Jenny crea el widget en el panel), script del Worker, secretos en Cloudflare y pruebas en el entorno protegido.
    5. **Datos y textos** (en paralelo, no bloquean los pasos anteriores): ver el punto 4 y los textos del punto 3.
@@ -37,7 +37,7 @@
 - **Dirección final de la web de péptidos:** subdominio o ruta del sitio. Mientras tanto, el enlace sigue en peptidos.medical-shields.com.
 
 **Otros asuntos abiertos (fuera de este repositorio):**
-- **Correo del grupo:** `info@ethicalshieldsgroup.com` funciona, con SPF, DKIM y DMARC; falta que gane reputación. Cuando el dominio pase a Cloudflare, hay que copiar todos los registros de correo.
+- **Correo del grupo:** `info@ethicalshieldsgroup.com` funciona, con SPF, DKIM y DMARC; falta que gane reputación. Desde el 9 dic su DNS está en Cloudflare (registros copiados y comprobados).
 - **Tarjeta de pago de GoDaddy:** el acceso de delegada no permite cambiarla; lo hace Daniel. La próxima renovación es la de `cumbrechp.org`, el 6 feb 2027.
 
 **Historial de esta lista:** ya están hechos la prueba de la maqueta en el iPhone (4 dic), el aviso del correo (4 dic), las decisiones D-02, D-05, D-09, D-10 y D-11 (4 y 7 dic) y las Etapas B y C (7 dic). La maqueta sigue en `diseno/maqueta/` como referencia.

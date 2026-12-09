@@ -54,6 +54,14 @@ Todos los registros que se copian van en Cloudflare como **«DNS only» (nube gr
    - Jenny o Claude: DKIM en Microsoft Defender sigue en «Valid».
 7. **Registrar** en ESTADO y PRUEBAS.
 
+## Registro de la ejecución
+
+- **9 dic, pasos 1 y 2 (Jenny, guiada por Claude):** dominio agregado en Cloudflare, plan Free. El escaneo trajo 17 registros: se borraron los 4 que no se copian (los dos A del estacionamiento, `www` y `_domainconnect`) y los 7 CNAME, que venían en «Proxied», se pasaron a «DNS only». Quedaron los 13 de la tabla. Las reglas de bots de IA quedaron como venían (permitidas); se deciden en la Etapa E. Servidores asignados: `tess.ns.cloudflare.com` y `west.ns.cloudflare.com`.
+- **9 dic, paso 3 (Claude, con `dig` directo a `tess`, `west` y `ns19`):** los 13 registros responden en los dos servidores de Cloudflare con el mismo valor que en GoDaddy. Los CNAME responden como CNAME, lo que confirma que no tienen proxy. El A de la raíz, `www` y `_domainconnect` no existen en Cloudflare. **Resultado: listo para el paso 4.**
+- **9 dic, 11:49, paso 4 (Jenny, autorizado por ella):** servidores de nombres cambiados en GoDaddy a `tess` y `west.ns.cloudflare.com`. La zona de GoDaddy no se borró.
+- **9 dic, paso 6, parte de Claude (minutos después):** el registro de `.com` ya delega en Cloudflare, y Google (8.8.8.8) y Cloudflare (1.1.1.1) ya responden con los servidores nuevos. MX, SPF, verificación de Microsoft, DMARC, los dos DKIM (la cadena llega a la clave pública de Microsoft) y autodiscover responden igual que antes. La raíz ya no tiene A: el estacionamiento de GoDaddy desapareció, como se esperaba. La prueba de correo y el DKIM se registran en la línea siguiente.
+- **9 dic, 11:59, paso 6, parte de Jenny:** correo de prueba de Gmail a `info@` recibido, y respuesta de `info@` a Gmail entregada en 21 segundos. En Gmail, «Mostrar original»: **SPF PASS, DKIM PASS con el dominio `ethicalshieldsgroup.com` y DMARC PASS.** El DKIM firmado con el dominio propio sustituye la revisión en Microsoft Defender. **Cambio del DNS a Cloudflare terminado; el correo funciona en los dos sentidos.**
+
 ## Cómo volver atrás
 
 En GoDaddy, devolver los servidores de nombres a `ns19.domaincontrol.com` y `ns20.domaincontrol.com`. La zona de GoDaddy sigue intacta, así que todo vuelve a como estaba en cuanto se propaga el cambio.

@@ -2,7 +2,9 @@
 
 Última actualización: 9 de diciembre de 2026.
 
-**Resumen para retomar (9 dic, tarde):** Jenny autorizó la **Etapa D** y eligió **Cloudflare Email Service** para el formulario. Eso adelanta a la Etapa D el cambio del DNS de `ethicalshieldsgroup.com` a Cloudflare, con autorización específica y procedimiento escrito antes. Primer paso: el inventario del DNS actual en GoDaddy (ver PENDIENTES).
+**Resumen para retomar (9 dic, 12:00):** **el DNS de `ethicalshieldsgroup.com` está en Cloudflare** desde las 11:49, con los 13 registros de correo copiados y comprobados. El correo de `info@` funciona en los dos sentidos: SPF, DKIM y DMARC en PASS. El dominio sigue registrado en GoDaddy, y la zona de GoDaddy se conserva como respaldo. La raíz del dominio no tiene web hasta la Etapa E. Detalle en `docs/DNS-CLOUDFLARE.md`. Siguiente bloque de la Etapa D: prueba de Cloudflare Email Service (ver PENDIENTES).
+
+**Resumen de la tarde del 9 dic (antes del cambio):** Jenny autorizó la **Etapa D** y eligió **Cloudflare Email Service** para el formulario. Eso adelanta a la Etapa D el cambio del DNS de `ethicalshieldsgroup.com` a Cloudflare, con autorización específica y procedimiento escrito antes. Primer paso: el inventario del DNS actual en GoDaddy (ver PENDIENTES).
 
 **Resumen del mediodía del 9 dic:** **la parte de la Etapa B en Cloudflare está terminada.** El sitio está publicado en Cloudflare Workers, en https://ethicalshieldsgroup-web.ethicalshields.workers.dev, protegido con Access (solo entra Jenny) y probado por Jenny en PC y en iPhone. Cada push a `main` lo vuelve a publicar. El siguiente paso es la Etapa D, que necesita autorización (ver PENDIENTES).
 

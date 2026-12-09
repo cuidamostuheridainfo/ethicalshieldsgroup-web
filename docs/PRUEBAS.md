@@ -1,5 +1,12 @@
 # Pruebas
 
+## 9 dic 2026: cambio del DNS a Cloudflare
+
+- **Antes del cambio:** los 13 registros consultados con `dig` directo a `tess`/`west.ns.cloudflare.com` coinciden con `ns19.domaincontrol.com`; los CNAME sin proxy; los 4 registros descartados no existen en Cloudflare.
+- **Después del cambio:** delegación en `.com` y resolvedores 8.8.8.8 y 1.1.1.1 ya con Cloudflare; MX, SPF, DMARC, DKIM (hasta la clave de Microsoft), verificación y autodiscover iguales que antes.
+- **Correo real (Jenny):** entrada y salida de `info@` correctas; SPF, DKIM (`ethicalshieldsgroup.com`) y DMARC en PASS en Gmail.
+- Detalle en `docs/DNS-CLOUDFLARE.md`.
+
 ## 9 dic 2026: entorno de prueba en Cloudflare Workers
 
 - **Antes de Access** (comprobado por Claude con `curl`): la página principal responde 200 con todas las cabeceras de `_headers`, incluidas `x-robots-tag: noindex, nofollow` y la CSP en Report-Only; una dirección inexistente responde 404.
