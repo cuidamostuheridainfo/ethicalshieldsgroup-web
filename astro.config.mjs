@@ -1,5 +1,5 @@
 // Ethical Shields Group · configuración de Astro (Etapa B, 7 dic 2026).
-// Sitio estático: no hay servidor ni adaptador. Cloudflare Pages publicará la carpeta dist/.
+// Sitio estático: no hay servidor ni adaptador. Cloudflare Workers publica la carpeta dist/ (wrangler.jsonc; decisión del 9 dic).
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({

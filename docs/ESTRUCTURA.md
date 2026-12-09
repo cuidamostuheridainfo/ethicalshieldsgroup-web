@@ -71,8 +71,10 @@ El sitio es contenido estático con dos piezas interactivas pequeñas: la animac
 
 ### Publicación
 
-- **Cloudflare Pages Free**, en la cuenta corporativa del grupo, con un proyecto propio conectado solo a este repositorio.
-- **Entorno de prueba:** la dirección `*.pages.dev`, con dos protecciones:
+> **9 dic 2026:** se publica en Cloudflare Workers con recursos estáticos, no en Pages. Las menciones a Pages y a `*.pages.dev` de este análisis se leen como Workers y `*.workers.dev`. Ver DECISIONES-VIGENTES.
+
+- ~~**Cloudflare Pages Free**~~ Cloudflare Workers Free (9 dic), en la cuenta del grupo, con un Worker propio conectado solo a este repositorio.
+- **Entorno de prueba:** la dirección ~~`*.pages.dev`~~ `*.workers.dev` (9 dic), con dos protecciones:
   - `noindex` mediante cabeceras;
   - acceso restringido con Cloudflare Access, la misma decisión que se tomó para la Cumbre el 18 nov.
 - **El dominio sigue registrado en GoDaddy.** Conectarlo, por DNS o cambiando los servidores de nombres, es una decisión aparte que requiere la autorización de Jenny.

@@ -69,6 +69,7 @@ Después de leer, decir en dos o tres líneas en qué punto estamos y cuál es e
 
 | Ruta | Qué es |
 | --- | --- |
+| `wrangler.jsonc` | Configuración de Cloudflare Workers (9 dic): publica solo `dist/`, sin script. Sin claves ni ID de la cuenta. |
 | `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `.nvmrc` | Proyecto Astro. Versiones fijas. Sin incrustar recursos como data: ni estilos en línea, para una CSP estricta. |
 | `src/pages/` | `index.astro` (homepage, Etapa C) y `404.astro`. |
 | `src/layouts/Base.astro` | `<head>` común. `noindex` mientras el sitio no esté aprobado. |
@@ -80,7 +81,7 @@ Después de leer, decir en dos o tres líneas en qué punto estamos y cuál es e
 | `src/estilos/` | `tokens.css`, `global.css`, `hero.css` (solo reglas vigentes del hero) y `secciones.css`. |
 | `public/imagenes/` | Imágenes aprobadas: hero (WebP), escenas, pantallas de la cúpula, logos del grupo y de las empresas. Los originales siguen en `diseno/`. |
 | `public/` | `_headers` (noindex y cabeceras de seguridad, CSP en Report-Only), `robots.txt` de prueba y favicons. |
-| `functions/api/` | Función del formulario, en la Etapa D. |
-| `pruebas/` | `base.test.mjs` (Etapa B) y `sitio.test.mjs` (Etapa C): `npm run verificar`. |
+| `functions/api/` | Función del formulario, en la Etapa D. Con Workers puede trasladarse (ver su `LEEME.md`). |
+| `pruebas/` | `base.test.mjs` (Etapa B), `sitio.test.mjs` (Etapa C) y `cloudflare.test.mjs` (9 dic): `npm run verificar`. |
 
 `node_modules/`, `dist/` y `.astro/` no se suben (`.gitignore`).

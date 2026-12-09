@@ -1,4 +1,4 @@
-# Cabeceras de Cloudflare Pages (docs/ESTRUCTURA.md, sección 7).
+# Cabeceras del sitio (docs/ESTRUCTURA.md, sección 7). Cloudflare Workers las aplica desde dist/_headers (decisión del 9 dic).
 # ETAPA B: todo el sitio va con noindex. Se cambia solo en la Etapa E, con autorización de Jenny.
 # La CSP va primero en modo Report-Only; se activa después de probarla (Etapa D).
 /*

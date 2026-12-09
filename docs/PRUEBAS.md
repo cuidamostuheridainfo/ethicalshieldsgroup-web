@@ -1,5 +1,13 @@
 # Pruebas
 
+## 9 dic 2026: configuración de Cloudflare Workers (local)
+
+Entorno de Claude (Linux, Node.js 22.23.5), con una copia del proyecto instalada con `npm ci`. En la carpeta de Jenny no se instaló nada.
+- `npm run verificar`: **18 de 18**. Son las 15 anteriores más las 3 nuevas de `cloudflare.test.mjs`: publica solo `dist/` y no hay script; no hay datos de la cuenta ni secretos; `_headers` y `404.html` están en `dist/`.
+- **Wrangler 4.172.1 en modo simulado** (`wrangler deploy --dry-run`, sin conectarse a la cuenta): lee la configuración sin errores y encuentra 109 archivos en `dist/`, sin conexiones a otros servicios.
+- **Windows, PC de Jenny (9 dic):** `npm run verificar`, 18 de 18.
+- **Pendiente:** probar en PC y en el iPhone sobre el entorno de prueba de Cloudflare cuando exista (Access y cabeceras `noindex`).
+
 ## 7 dic 2026: Etapa C, comparación con la maqueta
 
 Entorno de Claude (Linux, Chrome 158, Node.js 22.23.5). Se compararon la maqueta servida tal cual y el sitio compilado, este con la CSP aplicada de verdad (no solo en Report-Only).

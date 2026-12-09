@@ -1,1 +1,1 @@
-Aquí irá `contacto.ts`, la función de Cloudflare del formulario (D-05). Se escribe en la Etapa D. Mientras tanto el formulario funciona en modo simulado y no envía nada.
+Aquí irá `contacto.ts`, la función de Cloudflare del formulario (D-05). Desde el 9 dic el sitio se publica en Cloudflare Workers, no en Pages: en la Etapa D se decide si la función se escribe como script del Worker (y esta carpeta se traslada) o se compila desde aquí. Se escribe en la Etapa D. Mientras tanto el formulario funciona en modo simulado y no envía nada.

@@ -1,10 +1,30 @@
 # Estado del proyecto
 
-Última actualización: 7 de diciembre de 2026, cierre del día.
+Última actualización: 9 de diciembre de 2026.
 
-**Resumen para retomar (cierre del 7 dic):** las **Etapas B y C están hechas en local** y en GitHub (commits `2d10345` y `95f69d2`). El sitio en Astro (`src/`) reproduce la maqueta aprobada (`diseno/maqueta/`) en PC, tableta y teléfono, con el formulario en modo simulado. Pasa 15 de 15 pruebas (`npm run verificar`), y Jenny lo revisó en Windows (Node.js 24.18.0) y en su iPhone. No hay cuentas ni servicios creados, y no se tocaron Cloudflare, GoDaddy, el DNS, el dominio ni el correo. El repositorio sigue público. El siguiente paso es la parte de la Etapa B en Cloudflare, que necesita la cuenta del grupo, los correos para Access y la autorización de Jenny (ver PENDIENTES).
+**Resumen para retomar (9 dic):** Jenny decidió publicar en **Cloudflare Workers** en lugar de Pages y usar la cuenta de Cloudflare donde está `cumbrechp.org` como cuenta del grupo (ver DECISIONES-VIGENTES). En el repositorio está lista la configuración de Workers (`wrangler.jsonc`), probada en local: 18 de 18 pruebas y validación de Wrangler sin conectarse a la cuenta. Falta el commit de Jenny y, después, los pasos en el panel de Cloudflare (ver PENDIENTES). En Cloudflare todavía no se configuró nada.
+
+**Resumen del 7 dic:** las **Etapas B y C están hechas en local** y en GitHub (commits `2d10345` y `95f69d2`). El sitio en Astro (`src/`) reproduce la maqueta aprobada (`diseno/maqueta/`) en PC, tableta y teléfono, con el formulario en modo simulado. Pasa 15 de 15 pruebas (`npm run verificar`), y Jenny lo revisó en Windows (Node.js 24.18.0) y en su iPhone. No hay cuentas ni servicios creados, y no se tocaron Cloudflare, GoDaddy, el DNS, el dominio ni el correo. El repositorio sigue público. El siguiente paso es la parte de la Etapa B en Cloudflare, que necesita la cuenta del grupo, los correos para Access y la autorización de Jenny (ver PENDIENTES).
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
+
+## 9 dic 2026: Etapa B en Cloudflare, preparación local (autorizada por Jenny)
+
+- **Condiciones verificadas en la documentación oficial de Cloudflare (9 dic):**
+  - Zero Trust Free: hasta 50 usuarios, y cada persona ocupa un puesto al autenticarse; 24 horas de registros; soporte solo por foros y Discord;
+  - al activar Zero Trust hay que elegir el plan y poner un método de pago, aunque el plan sea gratuito y no se cobre. Lo agrega Jenny o Daniel;
+  - la cuenta necesita la verificación en dos pasos;
+  - si se borra la organización de Zero Trust, su nombre de equipo queda reservado para siempre;
+  - Access con código por correo: cada código sirve una vez y vence a los 10 minutos;
+  - Workers Builds trae preinstalados Node.js 22.23.4 y 24.22.1 y respeta `.nvmrc`.
+- **Cuenta revisada por Jenny (captura del 9 dic):** Workers Free activo, zona `cumbrechp.org` en plan gratuito y sin método de pago.
+- **Cambios en el repositorio:**
+  - `wrangler.jsonc` nuevo: publica solo `dist/`, sin script, con la 404 propia, la dirección `workers.dev` y las vistas previas. No lleva claves ni el ID de la cuenta;
+  - `pruebas/cloudflare.test.mjs` nuevo: tres pruebas de esa configuración;
+  - comentarios de `astro.config.mjs`, `public/_headers` y `functions/api/LEEME.md`, que todavía nombraban Pages.
+- **Observación:** `.nvmrc` pide Node.js 22.23.5. Workers Builds trae la 22.23.4, así que al compilar descargará la 22.23.5. Cloudflare acepta cualquier versión por `.nvmrc`; no se cambió nada.
+- **No se tocó:** el panel de Cloudflare, GoDaddy, el DNS, el dominio, el correo ni la visibilidad del repositorio.
+- **Pruebas:** ver PRUEBAS (9 dic).
 
 ## 7 dic 2026: Etapa C, sitio en Astro a partir de la maqueta (autorizada por Jenny, solo en local)
 

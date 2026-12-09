@@ -1,5 +1,16 @@
 # Decisiones vigentes
 
+## 9 dic 2026: Cloudflare Workers en lugar de Pages, y cuenta de Cloudflare (Jenny)
+
+- **Hosting:** el sitio se publica en **Cloudflare Workers con recursos estáticos** (plan Workers Free), no en Cloudflare Pages. Reemplaza "Cloudflare Pages Free" (17 y 18 nov). Motivo nuevo:
+  - la guía oficial de Cloudflare recomienda Workers para los proyectos nuevos; Pages sigue funcionando, pero las mejoras se concentran en Workers;
+  - en Workers, Access protege el Worker completo con una sola política: la dirección `workers.dev`, las vistas previas y, más adelante, el dominio. En Pages, proteger la dirección principal `*.pages.dev` exigía un procedimiento manual.
+- **Cuenta (opción elegida por Jenny):** la cuenta de Cloudflare donde ya está la zona `cumbrechp.org` (Workers Free activo) se usa como cuenta del grupo. Reglas:
+  - Access se activa solo en el Worker `ethicalshieldsgroup-web`. La opción de proteger todos los Workers de la cuenta afecta a la Cumbre y necesita una autorización aparte;
+  - el nombre del equipo de Zero Trust es del grupo, porque se comparte en toda la cuenta;
+  - cambiar el nombre de la cuenta a «Ethical Shields Group» es opcional y lo hace Jenny.
+- **Sin cambios:** D-09 (Access con código por correo), el plan gratuito, `noindex` en el entorno de prueba y las demás reglas de publicación.
+
 ## 7 dic 2026: decisiones para iniciar la Etapa B (Jenny)
 
 - **D-05, formulario.** Aprobado el 4 dic: el mecanismo (función de Cloudflare que vuelve a validar, comprueba Turnstile, limita la frecuencia y envía al buzón sin guardar datos), el destino `info@ethicalshieldsgroup.com`, las claves como secretos de Cloudflare y el modo simulado durante la construcción, con WhatsApp como canal activo. **Queda para la Etapa D:** el proveedor de envío y la dirección remitente. Los registros SPF y DKIM del proveedor en el DNS de GoDaddy necesitan una autorización específica aparte. Los textos de los estados del formulario son los de la maqueta del 3 dic (ver CONTENIDOS).
@@ -162,7 +173,7 @@ Lo que está aquí ya se decidió. No se reabre salvo que Jenny lo pida o aparez
 ## Tecnología y organización
 
 - **Proyecto independiente:** repositorio y configuración propios. No se tocan los repositorios, sitios, configuraciones ni bases de datos de la Cumbre, CTH, Medical Shields, Ethical Shields AI, GesPro ni IRIS.
-- **Hosting:** Cloudflare Pages Free, en la cuenta corporativa del grupo, con un proyecto propio. Decisión del grupo del 17 y 18 nov.
+- **Hosting:** ~~Cloudflare Pages Free, en la cuenta corporativa del grupo, con un proyecto propio. Decisión del grupo del 17 y 18 nov.~~ Reemplazado el 9 dic: Cloudflare Workers con recursos estáticos (Workers Free), en la cuenta de Cloudflare elegida por Jenny, con un Worker propio (ver la entrada del 9 dic).
 - **Stack (D-02, Jenny, 4 dic):** Astro en modo estático, con TypeScript y CSS propio. Los estilos y la animación de la maqueta se trasladan casi tal cual. Antes de escribir código, en la Etapa B, se revisan las fallas de seguridad publicadas de la versión exacta que se instale. Las dependencias se mantienen al mínimo, con `package-lock.json` y `npm audit` antes de publicar.
 - **Sin CMS, backend, Supabase, bases de datos ni servicios externos** sin una justificación concreta y la aprobación de Jenny.
 - **SEO técnico desde el inicio.** El entorno de prueba no se indexa.
@@ -191,3 +202,4 @@ Pasan a la sección de decisiones cuando Jenny las apruebe (ver `PENDIENTES.md`)
 | Botón "Visitar sitio web" en las tarjetas del ecosistema | Un botón propio por empresa | 23 nov |
 | D-07: Innovación con el Vademécum de Péptidos como única iniciativa | Visión de longevidad; el botón sigue llevando a la web de péptidos | 23 nov |
 | Mensajes de éxito y error del formulario (propuesta de la Etapa A) | Textos de la maqueta del 3 dic | 7 dic |
+| Hosting en Cloudflare Pages Free | Cloudflare Workers con recursos estáticos (Workers Free) | 9 dic |

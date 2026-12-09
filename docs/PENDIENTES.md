@@ -1,17 +1,20 @@
 # Pendientes
 
-Última actualización: 7 de diciembre de 2026, cierre del día.
+Última actualización: 9 de diciembre de 2026.
 
 ## Siguiente paso, en este orden
 
-**Dónde estamos (cierre del 7 dic):** las Etapas B y C están hechas en local y en GitHub (commits `2d10345` y `95f69d2`). El sitio en Astro reproduce la maqueta aprobada y Jenny lo probó en Windows y en su iPhone. No hay cuentas ni servicios creados, no se tocó Cloudflare, GoDaddy, el DNS, el dominio ni el correo, y el repositorio sigue público.
+**Dónde estamos (9 dic):** Jenny decidió publicar en Cloudflare Workers en lugar de Pages, en la cuenta de Cloudflare donde está `cumbrechp.org` (ver DECISIONES-VIGENTES). La configuración de Workers está lista y probada en local. En Cloudflare todavía no se configuró nada. No se tocó GoDaddy, el DNS, el dominio ni el correo, y el repositorio sigue público.
 
-1. **Cloudflare, parte de la Etapa B que falta (necesita la autorización específica de Jenny).** Antes, Jenny confirma:
-   - si existe la cuenta de Cloudflare del grupo y con qué correo se administra;
-   - la lista de correos que tendrán acceso al entorno de prueba (D-09: Jenny, Daniel, el comité).
-
-   Con eso, Claude verifica las condiciones vigentes del plan (Zero Trust y Access) y prepara el proyecto de Cloudflare Pages con el entorno protegido.
-2. **Repositorio privado.** Jenny decide cuándo cambiarlo, en GitHub: Settings → General → Danger Zone → Change visibility. Cloudflare Pages funciona con repositorios privados. En el plan gratuito, GitHub Pages se apaga y el enlace de la maqueta deja de funcionar. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
+1. **Cloudflare, Etapa B. Cada paso en el panel necesita la autorización de Jenny.** En este orden:
+   - commit de los cambios del 9 dic (Jenny, con GitHub Desktop);
+   - lista de correos que podrán entrar al entorno de prueba (D-09: Jenny, Daniel y el comité);
+   - revisar el subdominio `workers.dev` de la cuenta: forma parte de la dirección de prueba (`ethicalshieldsgroup-web.<subdominio>.workers.dev`) y puede llevar un nombre de la Cumbre;
+   - crear el Worker conectado a este repositorio con Workers Builds. Jenny autoriza la app de Cloudflare en GitHub, solo para este repositorio;
+   - activar Zero Trust con el nombre de equipo propuesto, `ethicalshieldsgroup`. El método de pago lo agrega Jenny o Daniel; el plan gratuito no cobra;
+   - activar Access solo en este Worker, con «todo el tráfico» y código por correo;
+   - probar en PC y en el iPhone que solo entren los correos autorizados y que las cabeceras `noindex` lleguen.
+2. **Repositorio privado.** Jenny decide cuándo cambiarlo, en GitHub: Settings → General → Danger Zone → Change visibility. Workers Builds funciona con repositorios privados. En el plan gratuito, GitHub Pages se apaga y el enlace de la maqueta deja de funcionar. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
 3. **Textos por confirmar (Jenny):**
    - el mensaje de WhatsApp, con o sin punto final;
    - el título de la pestaña y la descripción (propuesta SEO de CONTENIDOS);
@@ -26,6 +29,7 @@
 6. **Etapa E (necesita autorización aparte):** aprobación final, conexión del dominio y pruebas sobre el dominio real.
 
 **Opcionales y recursos:**
+- **Access para todos los Workers de la cuenta, solo en vistas previas:** protegería también las pruebas de la Cumbre. Necesita una autorización aparte.
 - **Imagen nueva de Medical Shields:** el recorte actual (406×254) puede verse menos nítido en pantallas de alta densidad.
 - **Versión plana del logo de Ethical Shields AI,** para fondos oscuros.
 - **Dirección final de la web de péptidos:** subdominio o ruta del sitio. Mientras tanto, el enlace sigue en peptidos.medical-shields.com.
