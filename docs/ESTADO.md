@@ -14,6 +14,12 @@
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
 
+## 9 dic 2026, tarde: incidencia, los push no compilaban en Cloudflare
+
+- **Síntoma:** después del primer deploy, ningún push generó compilación en Workers Builds; `/api/prueba-correo` mostraba la 404 del sitio. En el panel del Worker, Build decía «This project is disconnected from your Git account».
+- **Causa:** la app de GitHub «Cloudflare Workers and Pages» de `cuidamostuheridainfo` tenía acceso solo a `cumbre-web`. La primera compilación funcionó porque el repositorio es público, pero GitHub no avisaba de los push.
+- **Corrección (Jenny, 9 dic):** en GitHub → Settings → Applications → Cloudflare Workers and Pages → Repository access, «Only select repositories» con `cumbre-web` y `ethicalshieldsgroup-web`. Esto también es necesario para cuando el repositorio pase a privado.
+
 ## 9 dic 2026, tarde: Etapa D, bloque 3 (Email Service)
 
 - **Destinatario verificado:** `info@ethicalshieldsgroup.com`, en Email Service → Destination addresses (a nivel de cuenta). No se activó Email Routing en el dominio, así que el MX no cambió.
