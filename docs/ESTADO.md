@@ -2,11 +2,23 @@
 
 Última actualización: 9 de diciembre de 2026.
 
-**Resumen para retomar (9 dic):** Jenny decidió publicar en **Cloudflare Workers** en lugar de Pages y usar la cuenta de Cloudflare donde está `cumbrechp.org` como cuenta del grupo (ver DECISIONES-VIGENTES). En el repositorio está lista la configuración de Workers (`wrangler.jsonc`), probada en local: 18 de 18 pruebas y validación de Wrangler sin conectarse a la cuenta. Falta el commit de Jenny y, después, los pasos en el panel de Cloudflare (ver PENDIENTES). En Cloudflare todavía no se configuró nada.
+**Resumen para retomar (9 dic, mediodía):** **la parte de la Etapa B en Cloudflare está terminada.** El sitio está publicado en Cloudflare Workers, en https://ethicalshieldsgroup-web.ethicalshields.workers.dev, protegido con Access (solo entra Jenny) y probado por Jenny en PC y en iPhone. Cada push a `main` lo vuelve a publicar. El siguiente paso es la Etapa D, que necesita autorización (ver PENDIENTES).
+
+**Resumen de la mañana del 9 dic:** Jenny decidió publicar en **Cloudflare Workers** en lugar de Pages y usar la cuenta de Cloudflare donde está `cumbrechp.org` como cuenta del grupo (ver DECISIONES-VIGENTES). En el repositorio está lista la configuración de Workers (`wrangler.jsonc`), probada en local: 18 de 18 pruebas y validación de Wrangler sin conectarse a la cuenta. Falta el commit de Jenny y, después, los pasos en el panel de Cloudflare (ver PENDIENTES). En Cloudflare todavía no se configuró nada.
 
 **Resumen del 7 dic:** las **Etapas B y C están hechas en local** y en GitHub (commits `2d10345` y `95f69d2`). El sitio en Astro (`src/`) reproduce la maqueta aprobada (`diseno/maqueta/`) en PC, tableta y teléfono, con el formulario en modo simulado. Pasa 15 de 15 pruebas (`npm run verificar`), y Jenny lo revisó en Windows (Node.js 24.18.0) y en su iPhone. No hay cuentas ni servicios creados, y no se tocaron Cloudflare, GoDaddy, el DNS, el dominio ni el correo. El repositorio sigue público. El siguiente paso es la parte de la Etapa B en Cloudflare, que necesita la cuenta del grupo, los correos para Access y la autorización de Jenny (ver PENDIENTES).
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
+
+## 9 dic 2026: Etapa B en Cloudflare, entorno de prueba (Jenny en el panel, Claude guiando y comprobando)
+
+- **Zero Trust Free activado** por Jenny (método de pago agregado por ella; $0). No pidió nombre de equipo: la cuenta ya tenía una organización, creada al proteger la Cumbre en Pages. Su dominio de inicio de sesión es `throbbing-shape-a766.cloudflareaccess.com`, generado por Cloudflare y compartido con la Cumbre; no se cambió.
+- **Worker `ethicalshieldsgroup-web`** creado por Jenny con Workers Builds, conectado a `cuidamostuheridainfo/ethicalshieldsgroup-web` (rama `main`): `npm run build` y `npx wrangler deploy`; vistas previas activadas. Subdominio de la cuenta: `ethicalshields.workers.dev`.
+- **Dirección de prueba:** https://ethicalshieldsgroup-web.ethicalshields.workers.dev.
+- **Access solo en este Worker** (pestaña Access del Worker, no el interruptor de toda la cuenta): «All traffic», política «Cloudflare account», sesión de 24 horas.
+- **Comprobaciones:** ver PRUEBAS (9 dic). Hubo unos minutos sin protección entre el deploy y la activación de Access; el sitio tiene `noindex` y el diseño ya era público en GitHub Pages.
+- **En la cuenta hay otros proyectos que no son de este repositorio:** `cumbrechp` (Pages, protegido) y `escudito-receptor-pruebas` (Worker). No se tocaron.
+- **No se tocó:** GoDaddy, el DNS, el dominio, el correo ni la visibilidad del repositorio.
 
 ## 9 dic 2026: Etapa B en Cloudflare, preparación local (autorizada por Jenny)
 

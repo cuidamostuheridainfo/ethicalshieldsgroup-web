@@ -23,6 +23,7 @@ Después de leer, decir en dos o tres líneas en qué punto estamos y cuál es e
 
 - **Etapas autorizadas:** A (análisis y arquitectura), B (preparación), C (implementación visual), D (funcionalidad y pruebas) y E (publicación). No se empieza una etapa sin la autorización expresa de Jenny.
 - **Idioma:** español neutro, entendible en Venezuela. Tuteo siempre, nunca voseo.
+- **Entorno de prueba (9 dic):** https://ethicalshieldsgroup-web.ethicalshields.workers.dev, en Cloudflare Workers, protegido con Access (solo Jenny). Cada push a `main` lo vuelve a publicar.
 - **Publicación de la maqueta:** cada push a `main` actualiza GitHub Pages en uno o dos minutos. Antes de proponer un commit, probar en Chrome a tamaño de PC y de teléfono.
 - **Commits:** los hace Jenny con GitHub Desktop. Claude prepara los archivos y propone el mensaje de commit, pero no hace push.
 - **Ejecución en vivo:** un paso a la vez. Claude lleva la lista de pendientes y no la repite completa en cada mensaje.

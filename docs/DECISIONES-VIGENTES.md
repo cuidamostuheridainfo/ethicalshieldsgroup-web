@@ -9,7 +9,11 @@
   - Access se activa solo en el Worker `ethicalshieldsgroup-web`. La opción de proteger todos los Workers de la cuenta afecta a la Cumbre y necesita una autorización aparte;
   - el nombre del equipo de Zero Trust es del grupo, porque se comparte en toda la cuenta;
   - cambiar el nombre de la cuenta a «Ethical Shields Group» es opcional y lo hace Jenny.
-- **Sin cambios:** D-09 (Access con código por correo), el plan gratuito, `noindex` en el entorno de prueba y las demás reglas de publicación.
+- **D-09, ajustada (Jenny, 9 dic):**
+  - por ahora solo entra Jenny (`ethicalshields@gmail.com`); el comité ya aprobó el diseño y no necesita acceso;
+  - la política es «Cloudflare account»: solo entran los miembros de la cuenta de Cloudflare, con su inicio de sesión de Cloudflare. Reemplaza, por ahora, el código por correo. Si más adelante debe entrar alguien que no es miembro de la cuenta, se agrega en Zero Trust una política por correo exacto con código (nunca «Email domain», que dejaría entrar a cualquier correo de ese dominio);
+  - alcance «All traffic»: dirección principal y vistas previas; sesión de 24 horas.
+- **Sin cambios:** el plan gratuito, `noindex` en el entorno de prueba y las demás reglas de publicación.
 
 ## 7 dic 2026: decisiones para iniciar la Etapa B (Jenny)
 
