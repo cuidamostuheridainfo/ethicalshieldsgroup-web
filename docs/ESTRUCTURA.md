@@ -210,7 +210,7 @@ Una luz turquesa sale de detrás de la figura. Las pantallas siguen un orden geo
 
 1. El navegador valida los campos y muestra los errores de forma accesible.
 2. Turnstile verifica que no sea un robot, sin cookies de seguimiento.
-3. Una función de Cloudflare Pages (`functions/api/contacto.ts`) hace lo siguiente:
+3. Una función de Cloudflare (9 dic: script del Worker, no función de Pages; envío con Cloudflare Email Service al destinatario verificado `info@`, ver DECISIONES-VIGENTES) hace lo siguiente:
    - vuelve a validar todo en el servidor (largo, formato y lista cerrada de motivos);
    - comprueba el token de Turnstile;
    - limita la frecuencia de envíos;

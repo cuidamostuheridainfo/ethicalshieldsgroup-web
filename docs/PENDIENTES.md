@@ -6,7 +6,14 @@
 
 **Dónde estamos (9 dic, mediodía):** la Etapa B está terminada. El sitio está en Cloudflare Workers, en https://ethicalshieldsgroup-web.ethicalshields.workers.dev, protegido con Access (solo entra Jenny, con su cuenta de Cloudflare) y probado en PC y en iPhone. Cada push a `main` lo vuelve a publicar. No se tocó GoDaddy, el DNS, el dominio ni el correo, y el repositorio sigue público.
 
-1. **Etapa D (necesita la autorización de Jenny):** datos legales, política de privacidad, formulario real y lo demás del punto 5. Se trabaja y se prueba en el entorno de Cloudflare.
+1. **Etapa D (autorizada el 9 dic).** Proveedor del formulario: Cloudflare Email Service (D-05). Bloques, en este orden:
+   1. **Inventario del DNS actual** de `ethicalshieldsgroup.com` en GoDaddy (Jenny exporta o captura la zona) y **procedimiento escrito del cambio a Cloudflare**, con la lista de registros de Microsoft 365 que hay que copiar y cómo comprobar el correo después.
+   2. **Cambio de servidores de nombres a Cloudflare** (autorización específica de Jenny). Comprobación del correo de `info@` en los dos sentidos.
+   3. **Prueba de Email Service:** registrar `info@` como destinatario verificado, alta del dominio para envío y un envío de prueba desde el Worker.
+   4. **Formulario real:** Turnstile (Jenny crea el widget en el panel), script del Worker, secretos en Cloudflare y pruebas en el entorno protegido.
+   5. **Datos y textos** (en paralelo, no bloquean los pasos anteriores): ver el punto 4 y los textos del punto 3.
+   6. **Política de privacidad:** borrador de Claude con los datos de P-06 y P-09. Conviene una revisión legal antes de publicar.
+   7. **SEO y seguridad:** JSON-LD, imagen para redes (P-10), CSP activa, Lighthouse, axe y prueba con teclado.
 2. **Repositorio privado.** Jenny decide cuándo cambiarlo, en GitHub: Settings → General → Danger Zone → Change visibility. Workers Builds funciona con repositorios privados y el entorno de Cloudflare ya reemplaza al enlace de GitHub Pages. En el plan gratuito, GitHub Pages se apaga y el enlace de la maqueta deja de funcionar. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
 3. **Textos por confirmar (Jenny):**
    - el mensaje de WhatsApp, con o sin punto final;
@@ -18,8 +25,8 @@
    - direcciones definitivas de las empresas (P-04);
    - el año de inicio (2019);
    - las observaciones del comité, si llegan más.
-5. **Etapa D (necesita autorización):** política de privacidad, datos estructurados (JSON-LD), SEO final, imagen para redes (P-10), formulario real (proveedor y remitente; sus registros en GoDaddy necesitan una autorización aparte), activar la CSP, Lighthouse y las pruebas de seguridad.
-6. **Etapa E (necesita autorización aparte):** aprobación final, conexión del dominio y pruebas sobre el dominio real.
+5. **Etapa D:** ver el punto 1.
+6. **Etapa E (necesita autorización aparte):** aprobación final, conexión del dominio al Worker (el DNS ya estará en Cloudflare desde la Etapa D), quitar `noindex` y pruebas sobre el dominio real.
 
 **Opcionales y recursos:**
 - **Access para todos los Workers de la cuenta, solo en vistas previas:** protegería también las pruebas de la Cumbre. Necesita una autorización aparte.
@@ -51,7 +58,7 @@ Cada decisión trae la recomendación de Claude. El detalle de cada una está en
 | ~~D-02~~ | **Decidido el 4 dic: Astro estático + CSS propio** (Jenny). La seguridad de la versión exacta de Astro se revisa al instalarla en la Etapa B. | | |
 | ~~D-03~~ | **Decidido en la maqueta (18 nov):** animación propia en JS y CSS, sin librerías ni video. | | |
 | ~~D-04~~ | **Decidido el 18 nov:** foto realista generada en Canva (opción 3, sin pantallas), con el recorte de la persona. | | |
-| D-05 | **Mecanismo aprobado el 4 dic:** función de Cloudflare + Turnstile, sin guardar datos, destino `info@ethicalshieldsgroup.com`, modo simulado durante la construcción y WhatsApp como canal activo. Textos de los estados: los de la maqueta del 3 dic (7 dic). **Pendiente para la Etapa D:** proveedor de envío y remitente; sus registros en GoDaddy necesitan autorización específica. | Se comparan proveedores en la Etapa D | Decidir en la Etapa D, con la política de privacidad lista (P-06, P-09). |
+| D-05 | **Proveedor decidido el 9 dic: Cloudflare Email Service**, con el DNS en Cloudflare (ver DECISIONES-VIGENTES). **Mecanismo aprobado el 4 dic:** función de Cloudflare + Turnstile, sin guardar datos, destino `info@ethicalshieldsgroup.com`, modo simulado durante la construcción y WhatsApp como canal activo. Textos de los estados: los de la maqueta del 3 dic (7 dic). **Pendiente para la Etapa D:** proveedor de envío y remitente; sus registros en GoDaddy necesitan autorización específica. | Se comparan proveedores en la Etapa D | Decidir en la Etapa D, con la política de privacidad lista (P-06, P-09). |
 | ~~D-06~~ | **Decidido el 18 nov y ajustado después:** GesPro e IRIS no aparecen en la sección Innovación (van en ethicalshields.ai); en el hero actual tampoco aparece: solo están las cuatro empresas (19 nov). Antes: **Innovación aplicada: qué se muestra y con qué estado.** IRIS todavía no está lista para comercializar; GesPro va primero; el Vademécum es investigación. | Mostrar IRIS como "en desarrollo" · omitir IRIS hasta que esté lista | GesPro y el Vademécum con enlace; IRIS solo si Jenny confirma cómo describir su estado. |
 | ~~D-07~~ | **Decidido el 18 nov:** el botón lleva al Vademécum de Péptidos, que es la única iniciativa de la sección. Antes: **Destino del botón "Descubre nuestra innovación".** El brief no lo define. | Web de Ethical Shields AI · quitar el botón y dejar enlaces por iniciativa | Quitarlo y dejar un enlace en cada iniciativa: es un paso menos y no favorece a una sola empresa. |
 | ~~D-08~~ | ~~Cuenta de GitHub.~~ **Decidido el 18 nov:** cuidamostuheridainfo; repositorio **público** con GitHub Pages desde el 18 nov, noche (antes privado). | | |

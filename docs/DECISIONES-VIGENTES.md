@@ -1,5 +1,15 @@
 # Decisiones vigentes
 
+## 9 dic 2026: Etapa D autorizada; envío del formulario con Cloudflare (Jenny)
+
+- **Etapa D autorizada** (9 dic, después de cerrar la Etapa B). Se trabaja y se prueba en el entorno protegido de Cloudflare.
+- **D-05, proveedor de envío: Cloudflare Email Service** (opción 1 elegida por Jenny; se descartó Resend). El formulario envía solo a `info@ethicalshieldsgroup.com`, registrado como destinatario verificado en Cloudflare. En el plan gratuito, Email Service solo envía a destinatarios verificados, que es justo este caso. Sin otro proveedor ni otra cuenta, y los datos no pasan por un tercero.
+- **Consecuencia: el DNS de `ethicalshieldsgroup.com` pasa a Cloudflare en la Etapa D**, antes de la publicación. Email Service lo exige, y la Etapa E también lo exigía: un dominio propio en Workers necesita una zona activa en Cloudflare. El dominio sigue registrado en GoDaddy; solo cambian los servidores de nombres.
+  - El cambio necesita la **autorización específica de Jenny** y un procedimiento escrito antes, con el inventario completo de los registros actuales, para que el correo de Microsoft 365 no se interrumpa.
+  - Mover el DNS no publica el sitio: la web sigue en el entorno protegido hasta la Etapa E.
+- **Por confirmar con una prueba real antes de construir el formulario:** qué remitente admite Email Service y que el envío llegue a la bandeja del buzón. El envío de Email Service está en beta.
+- **La función del formulario** se escribe como script del Worker, no como función de Pages (decisión del 9 dic de usar Workers). `functions/api/` se traslada en ese momento.
+
 ## 9 dic 2026: Cloudflare Workers en lugar de Pages, y cuenta de Cloudflare (Jenny)
 
 - **Hosting:** el sitio se publica en **Cloudflare Workers con recursos estáticos** (plan Workers Free), no en Cloudflare Pages. Reemplaza "Cloudflare Pages Free" (17 y 18 nov). Motivo nuevo:

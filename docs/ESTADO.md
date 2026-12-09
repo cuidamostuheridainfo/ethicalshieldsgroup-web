@@ -2,7 +2,9 @@
 
 Última actualización: 9 de diciembre de 2026.
 
-**Resumen para retomar (9 dic, mediodía):** **la parte de la Etapa B en Cloudflare está terminada.** El sitio está publicado en Cloudflare Workers, en https://ethicalshieldsgroup-web.ethicalshields.workers.dev, protegido con Access (solo entra Jenny) y probado por Jenny en PC y en iPhone. Cada push a `main` lo vuelve a publicar. El siguiente paso es la Etapa D, que necesita autorización (ver PENDIENTES).
+**Resumen para retomar (9 dic, tarde):** Jenny autorizó la **Etapa D** y eligió **Cloudflare Email Service** para el formulario. Eso adelanta a la Etapa D el cambio del DNS de `ethicalshieldsgroup.com` a Cloudflare, con autorización específica y procedimiento escrito antes. Primer paso: el inventario del DNS actual en GoDaddy (ver PENDIENTES).
+
+**Resumen del mediodía del 9 dic:** **la parte de la Etapa B en Cloudflare está terminada.** El sitio está publicado en Cloudflare Workers, en https://ethicalshieldsgroup-web.ethicalshields.workers.dev, protegido con Access (solo entra Jenny) y probado por Jenny en PC y en iPhone. Cada push a `main` lo vuelve a publicar. El siguiente paso es la Etapa D, que necesita autorización (ver PENDIENTES).
 
 **Resumen de la mañana del 9 dic:** Jenny decidió publicar en **Cloudflare Workers** en lugar de Pages y usar la cuenta de Cloudflare donde está `cumbrechp.org` como cuenta del grupo (ver DECISIONES-VIGENTES). En el repositorio está lista la configuración de Workers (`wrangler.jsonc`), probada en local: 18 de 18 pruebas y validación de Wrangler sin conectarse a la cuenta. Falta el commit de Jenny y, después, los pasos en el panel de Cloudflare (ver PENDIENTES). En Cloudflare todavía no se configuró nada.
 
