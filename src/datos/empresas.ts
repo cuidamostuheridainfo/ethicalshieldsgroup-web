@@ -13,6 +13,8 @@ export interface Empresa {
   texto: string;
   boton: string;
   logo: string;
+  /** Medidas naturales del logo (11 dic): solo para que el navegador reserve la proporción; el tamaño visible lo fija el CSS. */
+  logoMedidas: [number, number];
   logoEmblema?: boolean; // logo cuadrado: se muestra más alto (Ethical Shields AI)
   /** Tarjeta del hero: línea para PC y línea corta para tableta y teléfono */
   heroLinea: string;
@@ -28,7 +30,7 @@ export const empresas: Empresa[] = [
     url: 'https://medicalshields.com/', urlConfirmada: true,
     texto: 'Acercamos a Venezuela soluciones internacionales para el cuidado de la piel y la innovación farmacéutica, como representantes exclusivos de laboratorios especializados.',
     boton: 'Conoce nuestras soluciones',
-    logo: '/imagenes/empresas/medical-shields.svg',
+    logo: '/imagenes/empresas/medical-shields.svg', logoMedidas: [530, 142],
     heroLinea: 'Representación exclusiva de laboratorios internacionales y marcas en Venezuela',
     heroCorta: 'Representación exclusiva de Lab. internacionales y marcas en Vzla.',
     heroImagen: '/imagenes/escenas/medical-fondo.webp', heroLado: -1, heroFila: 0,
@@ -38,7 +40,7 @@ export const empresas: Empresa[] = [
     url: 'https://cuidamostuherida.com/', urlConfirmada: true,
     texto: 'Cuidado médico avanzado de la piel y las heridas, con enfoque en prevención y longevidad. Atención para pacientes y soluciones para empresas, organizaciones y seguros.',
     boton: 'Explora nuestros servicios',
-    logo: '/imagenes/empresas/cuidamos-tu-herida.png',
+    logo: '/imagenes/empresas/cuidamos-tu-herida.png', logoMedidas: [1000, 388],
     heroLinea: 'Atención médica especializada en heridas y piel',
     heroCorta: 'Atención médica especializada',
     heroImagen: '/imagenes/escenas/cth.webp', heroLado: 1, heroFila: 0,
@@ -48,7 +50,7 @@ export const empresas: Empresa[] = [
     url: 'https://cumbrechp.org/', urlConfirmada: true,
     texto: 'Conectamos profesionales de distintas disciplinas para compartir avances y explorar el futuro de la medicina. Próximo encuentro: medicina en desastres y tecnología para la longevidad.',
     boton: 'Descubre la próxima Cumbre',
-    logo: '/imagenes/empresas/cumbre-chp.png',
+    logo: '/imagenes/empresas/cumbre-chp.png', logoMedidas: [1000, 244],
     heroLinea: 'Encuentro interdisciplinario médico',
     heroCorta: 'Encuentro interdisciplinario médico',
     heroImagen: '/imagenes/escenas/cumbre.webp', heroLado: -1, heroFila: 1,
@@ -58,7 +60,7 @@ export const empresas: Empresa[] = [
     url: 'https://ethicalshields.ai/', urlConfirmada: true,
     texto: 'Transformamos procesos dispersos en una gestión conectada. Desarrollamos aplicaciones con IA para automatizar operaciones, desde la captación de clientes hasta la cobranza, los pagos y los bancos.',
     boton: 'Explora lo que desarrollamos',
-    logo: '/imagenes/empresas/ethical-shields-ai.png', logoEmblema: true,
+    logo: '/imagenes/empresas/ethical-shields-ai.png', logoMedidas: [1000, 533], logoEmblema: true,
     heroLinea: 'IA aplicada a empresas',
     heroCorta: 'IA aplicada a empresas',
     heroImagen: '/imagenes/escenas/ai.webp', heroLado: 1, heroFila: 1,

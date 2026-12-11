@@ -1,5 +1,10 @@
 # Decisiones vigentes
 
+## 11 dic 2026: azul para textos sobre fondo claro (Jenny)
+
+- Los textos en el azul de acento sobre fondo claro pasan de `#0E8FCB` a **`#0A76A8`** (token `--azul-texto`), porque `#0E8FCB` no cumple el contraste WCAG AA en tamaños pequeños. Se aplica a las etiquetas de sección, los enlaces sobre fondo claro (el de privacidad del formulario y el de la 404, entre otros), el aviso de estado del formulario y el botón «Sí, corregir». Estos dos últimos tenían el mismo problema y solo aparecen al usar el formulario.
+- **No cambian:** el logo, los bordes de los campos, la casilla, los detalles decorativos ni los colores de las secciones oscuras. `--azul` sigue siendo `#0E8FCB`.
+
 ## 9 dic 2026: Etapa D autorizada; envío del formulario con Cloudflare (Jenny)
 
 - **Etapa D autorizada** (9 dic, después de cerrar la Etapa B). Se trabaja y se prueba en el entorno protegido de Cloudflare.

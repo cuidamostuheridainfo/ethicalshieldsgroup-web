@@ -49,7 +49,8 @@ test('no hay estilos ni scripts en línea que obliguen a relajar la CSP', () => 
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
   assert.doesNotMatch(html, /<style[\s>]/, 'hay <style> en línea');
   assert.doesNotMatch(html, /\sstyle="/, 'hay atributos style en línea');
-  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>[^<]+<\/script>/, 'hay <script> en línea');
+  // Los datos estructurados (application/ld+json) no son código: la CSP no los ejecuta ni los bloquea.
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>[^<]+<\/script>/, 'hay <script> en línea');
 });
 
 test('las hojas de estilo no incrustan fuentes ni imágenes como data: URL', () => {
@@ -61,6 +62,8 @@ test('las hojas de estilo no incrustan fuentes ni imágenes como data: URL', () 
 test('_headers y robots.txt mantienen el sitio fuera de los buscadores', () => {
   const cab = readFileSync(join(dist, '_headers'), 'utf8');
   assert.match(cab, /X-Robots-Tag: noindex, nofollow/);
+  assert.match(cab, /^\s*Content-Security-Policy: default-src 'self'/m, 'la CSP debe estar activa, no en Report-Only (11 dic)');
+  assert.doesNotMatch(cab, /Content-Security-Policy-Report-Only/);
   assert.match(cab, /script-src 'self' https:\/\/challenges\.cloudflare\.com;/, 'la CSP debe permitir solo el script de Turnstile');
   assert.match(cab, /frame-src https:\/\/challenges\.cloudflare\.com;/, 'la CSP debe permitir el marco de Turnstile');
   for (const c of ['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Referrer-Policy:', 'Permissions-Policy:', 'Content-Security-Policy']) {

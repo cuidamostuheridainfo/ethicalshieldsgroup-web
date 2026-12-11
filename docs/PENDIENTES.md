@@ -16,12 +16,12 @@
       - ~~commit, compilación y prueba~~: **hecho el 11 dic.** Versión `14cf48bb`; el límite de frecuencia sí está disponible en el plan gratuito. Probado por Jenny en PC y en iPhone. **Bloque 4 terminado.**
    5. **Datos y textos** (en paralelo, no bloquean los pasos anteriores): ver el punto 4 y los textos del punto 3.
    6. **Política de privacidad:** borrador escrito el 11 dic en `/privacidad/` (`src/pages/privacidad.astro`), enlazado desde el formulario y el pie. Plazo de conservación aprobado (12 meses, 11 dic). Faltan la razón social (P-06), la fecha de aprobación y una revisión legal antes de publicar.
-   7. **SEO y seguridad:** JSON-LD, imagen para redes (P-10), CSP activa, Lighthouse, axe y prueba con teclado.
+   7. **SEO y seguridad.** Hecho el 11 dic: CSP activa, imagen para redes (P-10), Open Graph, JSON-LD, medidas de los logos, axe y Lighthouse (ver ESTADO). Contraste corregido con `#0A76A8`, aprobado por Jenny. **Pendiente:** la revisión de la CSP activa en el entorno publicado (con Turnstile real) y la prueba con teclado.
 2. **Repositorio privado.** Jenny decide cuándo cambiarlo, en GitHub: Settings → General → Danger Zone → Change visibility. Workers Builds funciona con repositorios privados y el entorno de Cloudflare ya reemplaza al enlace de GitHub Pages. En el plan gratuito, GitHub Pages se apaga y el enlace de la maqueta deja de funcionar. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
 3. ~~Textos por confirmar~~ **Resuelto el 11 dic (Jenny):** WhatsApp con punto final; título y descripción para Google aprobados; año de inicio 2019 confirmado; URL de las empresas: las actuales (P-04).
 4. **Datos legales (11 dic):** la empresa matriz todavía no está constituida, así que no hay razón social, RIF ni domicilio (P-06). El responsable de los datos del formulario y el plazo de conservación no están definidos; por ahora Jenny recibe los correos (P-09). **Pendiente de la gerencia:** a dónde lleva el botón de Innovación. Mientras tanto, cinta «Próximamente» (ver ESTADO, 11 dic).
 5. **Etapa D:** ver el punto 1.
-6. **Etapa E (necesita autorización aparte):** aprobación final, conexión del dominio al Worker (el DNS ya estará en Cloudflare desde la Etapa D), quitar `noindex` y pruebas sobre el dominio real.
+6. **Etapa E (necesita autorización aparte):** aprobación final, conexión del dominio al Worker (el DNS ya está en Cloudflare desde el 9 dic), apagar en la zona las funciones de Cloudflare que insertan código (Email Address Obfuscation, Rocket Loader y otras similares, por la CSP), quitar `noindex`, `sitemap.xml` y `robots.txt` de producción, y pruebas sobre el dominio real (Lighthouse incluido).
 
 **Opcionales y recursos:**
 - **Access para todos los Workers de la cuenta, solo en vistas previas:** protegería también las pruebas de la Cumbre. Necesita una autorización aparte.
@@ -74,7 +74,7 @@ Cada decisión trae la recomendación de Claude. El detalle de cada una está en
 | ~~P-07~~ | **Aprobado el 11 dic (Jenny):** Información general · Alianzas estratégicas · Prensa y medios · Proveedores · Otro. | | |
 | ~~P-08~~ | **Hecho el 4 dic:** `info@ethicalshieldsgroup.com` (Microsoft 365 de GoDaddy, con SPF, DKIM y DMARC). Ver ESTADO. | | |
 | P-09 | **Plazo aprobado el 11 dic:** hasta 12 meses después de atender la solicitud. Responsable del tratamiento: sin definir; por ahora Jenny recibe los correos. | Jenny | No bloquea el borrador |
-| P-10 | Imagen para redes (1200×630). El favicon ya está hecho (18 nov). | Claude, en la Etapa C | SEO final |
+| ~~P-10~~ | **Hecho el 11 dic:** `public/imagenes/compartir.jpg` (1200×630). | | |
 | P-11 | **Ya no aplica (23 nov):** la sección Innovación no describe el Vademécum de Péptidos. | | |
 
 ## Verificaciones que no pude hacer en esta sesión

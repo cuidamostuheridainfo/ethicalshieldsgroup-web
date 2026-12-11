@@ -1,5 +1,15 @@
 # Pruebas
 
+## 11 dic 2026: SEO y seguridad (Etapa D, bloque 7)
+
+- **CSP en el entorno publicado (Report-Only), Chrome de Jenny con sesión de Access:** `ReportingObserver` con reportes acumulados después de recorrer toda la página con Turnstile cargado: 0 infracciones.
+- **CSP activa en local** (servidor que aplica `_headers` tal cual, Chrome 158): `/`, `/privacidad/` y `/no-existe`, a 1440 y 390 px: 0 infracciones, sin errores de JavaScript (salvo Turnstile, que no reconoce `127.0.0.1`) y sin desborde horizontal.
+- **axe-core 4.11 (WCAG 2.0/2.1 A y AA):** `/privacidad/` sin fallas. `/` y la 404 solo fallan por `color-contrast`: `#0E8FCB` da 3,61:1 sobre blanco y 3,34:1 sobre `#F4F6FA`, y el mínimo es 4,5:1.
+- **Lighthouse 12 (local):** teléfono 93/96/96/69 y PC 100/96/96/69 (rendimiento, accesibilidad, buenas prácticas, SEO). En teléfono: LCP 3,1 s con la limitación simulada de Lighthouse, CLS 0, TBT 100 ms. El SEO baja solo por el `noindex`.
+- **Logos de las empresas:** el tamaño visible es igual antes y después de declarar `width` y `height` (209×56, 144×56, 225×55 y 135×72 en PC).
+- **Pruebas automáticas:** 31 de 31.
+- **Después del cambio a `#0A76A8`:** axe sin fallas en `/`, `/privacidad/` y la 404 (PC y teléfono), CSP activa sin infracciones y Lighthouse 100 en accesibilidad.
+
 ## 11 dic 2026: formulario real (Etapa D, bloque 4)
 
 - **Pruebas automáticas:** 29 de 29 en Linux y en Windows (PC de Jenny). Cubren la configuración, el envío válido (un solo correo a `info@`, remitente del subdominio y «Responder» a la persona), el rechazo de otro método, otro origen u otro formato, del cuerpo demasiado grande y de los datos inválidos campo por campo, el campo trampa, Turnstile inválido, el límite de frecuencia, la falta del secreto, el fallo de Email Service sin exponer datos y los saltos de línea en el asunto.

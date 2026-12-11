@@ -85,3 +85,18 @@ test('la política de privacidad existe, está enlazada y marca lo pendiente (bo
   for (const proveedor of ['Cloudflare', 'Turnstile', 'Microsoft 365']) assert.ok(p.includes(proveedor), `falta ${proveedor}`);
   assert.ok((html.match(/href="\/privacidad\/"/g) || []).length >= 2, 'el formulario y el pie deben enlazar la política');
 });
+
+test('etiquetas para redes y datos estructurados (P-10, 11 dic)', () => {
+  assert.match(html, /<meta property="og:image" content="https:\/\/ethicalshieldsgroup\.com\/imagenes\/compartir\.jpg"/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
+  assert.ok(existsSync(join(raiz, 'dist', 'imagenes', 'compartir.jpg')), 'falta la imagen para redes');
+  assert.ok(existsSync(join(raiz, 'dist', 'imagenes', 'logo', 'simbolo-512.png')), 'falta el logo cuadrado para los datos estructurados');
+  const bloque = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+  assert.ok(bloque, 'faltan los datos estructurados');
+  const datos = JSON.parse(bloque[1]);
+  const org = datos['@graph'].find((n) => n['@type'] === 'Organization');
+  assert.equal(org.name, 'Ethical Shields Group');
+  assert.equal(org.email, 'info@ethicalshieldsgroup.com');
+  assert.equal(org.legalName, undefined, 'sin razón social hasta que exista (P-06)');
+  assert.deepEqual(org.subOrganization.map((s) => s.name), ['Medical Shields', 'Cuidamos tu Herida', 'Cumbre CHP', 'Ethical Shields AI']);
+});

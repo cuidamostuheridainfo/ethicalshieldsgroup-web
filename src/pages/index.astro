@@ -12,8 +12,27 @@ import Contacto from '../components/Contacto.astro';
 import Pie from '../components/Pie.astro';
 import BotonWhatsApp from '../components/BotonWhatsApp.astro';
 import { es } from '../contenido/es';
+import { sitio } from '../datos/sitio';
+import { empresas } from '../datos/empresas';
+// Datos estructurados para buscadores (Etapa D, 11 dic): solo datos confirmados. Sin razón social ni RIF (P-06).
+const datos = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${sitio.url}/#organizacion`,
+      name: sitio.nombre,
+      url: `${sitio.url}/`,
+      logo: `${sitio.url}/imagenes/logo/simbolo-512.png`,
+      email: sitio.correoFormulario,
+      description: es.seo.descripcion,
+      subOrganization: empresas.filter((e) => e.urlConfirmada).map((e) => ({ '@type': 'Organization', name: e.nombre, url: e.url })),
+    },
+    { '@type': 'WebSite', '@id': `${sitio.url}/#sitio`, name: sitio.nombre, url: `${sitio.url}/`, inLanguage: 'es', publisher: { '@id': `${sitio.url}/#organizacion` } },
+  ],
+};
 ---
-<Base titulo={es.seo.titulo} descripcion={es.seo.descripcion}>
+<Base titulo={es.seo.titulo} descripcion={es.seo.descripcion} datosEstructurados={datos}>
   <Encabezado />
   <main>
     <Hero />

@@ -79,7 +79,7 @@ section.bloque{padding:var(--espacio-seccion) 0}
 form{background:#fff;color:#111;border-radius:var(--radio-tarjeta);padding:34px;display:grid;gap:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 form label{font-size:14px;font-weight:600;color:#111}
 form .nota{font-weight:400;color:#555}
-form a{color:var(--azul)}
+form a{color:var(--azul-texto)}
 form .campo{display:flex;flex-direction:column;gap:8px}
 input,select,textarea{font:inherit;min-height:48px;border-radius:12px;border:1.5px solid var(--azul);background:#fff;color:#111;padding:0 14px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(14,143,203,.35);outline-offset:1px;border-color:var(--marino)}
@@ -93,7 +93,7 @@ textarea{padding:12px 14px;resize:vertical}
 .turnstile{margin:4px 0 12px;min-height:65px}
 /* 3 dic 2026 (Jenny): estados simulados del formulario (enviando, error y confirmación). */
 #form-contacto button[aria-disabled="true"]{opacity:.73;cursor:wait}
-#aviso-form{margin:0;font-size:14px;color:var(--azul);min-height:1.5em;line-height:1.5}
+#aviso-form{margin:0;font-size:14px;color:var(--azul-texto);min-height:1.5em;line-height:1.5}
 #aviso-form[data-estado="error"]{color:#a2233d}
 #aviso-form[data-estado="exito"]{color:#176045}
 /* 4 dic 2026 (Jenny): aviso cuando el correo trae un error de escritura frecuente (.con, gmial, hotmial…). */
@@ -101,7 +101,7 @@ textarea{padding:12px 14px;resize:vertical}
 .sugerencia-correo[hidden]{display:none}
 .sugerencia-correo p{margin:0;flex:1 1 220px}
 .sugerencia-correo strong{display:inline-block;max-width:100%;overflow-wrap:anywhere}
-.sugerencia-correo button{font:inherit;font-weight:700;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer}
+.sugerencia-correo button{font:inherit;font-weight:700;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--azul);background:#fff;color:var(--azul-texto);cursor:pointer}
 .sugerencia-correo button:focus-visible{outline:3px solid rgba(14,143,203,.35);outline-offset:2px}
 
 /* ---------- Pie ---------- */

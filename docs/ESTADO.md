@@ -16,6 +16,17 @@
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
 
+## 11 dic 2026, tarde: SEO y seguridad (Etapa D, bloque 7)
+
+- **CSP activa** (`public/_headers`: `Content-Security-Policy` en lugar de Report-Only). Antes se comprobó en el entorno de prueba publicado, con un `ReportingObserver` de reportes acumulados y la página completa recorrida con Turnstile cargado: 0 infracciones. Después se comprobó activa en local, en `/`, `/privacidad/` y la 404, en PC y en teléfono: 0 infracciones.
+- **Imagen para redes** (P-10): `public/imagenes/compartir.jpg`, 1200×630, 49 KB, con el logo aprobado sobre marino y el mensaje rector. Se regenera con `herramientas/imagen-redes/plantilla.html`.
+- **Etiquetas para redes:** Open Graph y Twitter Card en todas las páginas (`Base.astro`), más `theme-color`. La imagen apunta a `https://ethicalshieldsgroup.com/imagenes/compartir.jpg`, así que solo se verá al compartir cuando el dominio esté conectado (Etapa E).
+- **Datos estructurados (JSON-LD)** en la homepage: `Organization` (nombre, URL, logo cuadrado `simbolo-512.png`, correo, descripción y las cuatro empresas como `subOrganization`) y `WebSite`. Sin razón social ni RIF (P-06). Es un bloque de datos, no código: la CSP no lo ejecuta ni lo bloquea.
+- **Logos de las empresas con medidas declaradas** (`width` y `height`). Se midió en PC y en teléfono: el tamaño visible no cambia.
+- **Revisión de accesibilidad (axe, WCAG 2.1 AA):** la política de privacidad no tiene fallas. En la homepage y la 404 solo falla el contraste del azul de acento `#0E8FCB` en textos pequeños sobre fondo claro (las etiquetas «Quiénes somos» e «Innovación aplicada», el enlace de privacidad del formulario y el enlace de la 404). Jenny aprobó `#0A76A8` (`--azul-texto`) para los textos sobre fondo claro (ver DECISIONES-VIGENTES, 11 dic). Después del cambio: axe sin fallas en las tres páginas y Lighthouse 100 en accesibilidad.
+- **Lighthouse en local:** teléfono 93 en rendimiento, 96 en accesibilidad (solo por el contraste), 96 en buenas prácticas (por el error de Turnstile fuera de su dominio, que solo ocurre en local) y 69 en SEO (por el `noindex`, a propósito hasta la Etapa E). En PC: 100, 96, 96 y 69. El rendimiento real se mide sobre el dominio en la Etapa E: el servidor local no comprime ni usa HTTP/2.
+- **Para la Etapa E:** en la zona `ethicalshieldsgroup.com` hay que apagar las funciones de Cloudflare que insertan código (Email Address Obfuscation, Rocket Loader y otras similares), porque la CSP activa las bloquearía.
+
 ## 11 dic 2026, tarde: borrador de la política de privacidad (Etapa D, bloque 6)
 
 - Nueva página `/privacidad/` (`src/pages/privacidad.astro`), con `noindex` como todo el sitio, enlazada desde el formulario y el pie (`sitio.politicaPrivacidad`).

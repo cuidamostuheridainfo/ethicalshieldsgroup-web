@@ -6,10 +6,10 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--fuente);color:var(--marino);background:#fff;-webkit-font-smoothing:antialiased}
-a{color:var(--azul)}
+a{color:var(--azul-texto)}
 :focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 .contenedor{max-width:var(--ancho-max);margin:0 auto;padding:0 var(--margen-lateral)}
-.etiqueta{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--azul)}
+.etiqueta{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--azul-texto)}
 .etiqueta.sin-margen{margin:0}
 h2{margin:0;font-size:clamp(32px,4.2vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
 .boton{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:var(--radio-boton);font-size:16px;font-weight:700;text-decoration:none;border:0;cursor:pointer}

@@ -7,6 +7,8 @@
   --noche: #070B26;
   --turquesa: #19E6DF;
   --azul: #0E8FCB;
+  /* 11 dic (Jenny): azul para textos sobre fondo claro; cumple el contraste WCAG AA (5,0:1 sobre blanco, 4,7:1 sobre el gris). --azul sigue en bordes y detalles. */
+  --azul-texto: #0A76A8;
   --gris: #F4F6FA;
   --texto2: #4A5280;
   --claro-osc: #C9D2F0;
