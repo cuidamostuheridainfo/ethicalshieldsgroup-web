@@ -94,7 +94,7 @@ Textos de Jenny, 23 nov. Reemplazan el título "Innovación que genera solucione
 
 ## Política de privacidad (BORRADOR, 11 dic)
 
-El texto vive en `src/pages/privacidad.astro`. Son siete apartados: responsable, datos que se recogen, para qué se usan, cómo se tratan (Cloudflare con Turnstile y Email Service, Microsoft 365 y WhatsApp atendido por Medical Shields), plazo de conservación, derechos y cambios. **Estado: BORRADOR.** Pendientes: razón social, RIF y domicilio (P-06), plazo (P-09), fecha de aprobación y revisión legal.
+El texto vive en `src/pages/privacidad.astro`. Son siete apartados: responsable, datos que se recogen, para qué se usan, cómo se tratan (Cloudflare con Turnstile y Email Service, Microsoft 365 y WhatsApp atendido por Medical Shields), plazo de conservación, derechos y cambios. **Estado: BORRADOR.** Plazo de conservación aprobado por Jenny el 11 dic: «Conservamos tu solicitud mientras la atendemos y hasta 12 meses después; luego la eliminamos.» Pendientes: razón social, RIF y domicilio (P-06), fecha de aprobación y revisión legal.
 
 ## 5. Contacto
 
@@ -128,7 +128,7 @@ Textos anteriores (propuesta de la Etapa A), reemplazados el 7 dic por los de la
 | --- | --- | --- |
 | Firma | Logo + Salud · Tecnología · Innovación | APROBADO |
 | Enlaces | Las cuatro empresas · Política de privacidad · [Aviso legal] | PROPUESTA |
-| Derechos | © [año] [Razón social]. Todos los derechos reservados. | POR CONFIRMAR (P-06) |
+| Derechos | © [año] Ethical Shields Group. Todos los derechos reservados. | APROBADO (Jenny, 11 dic): nombre comercial mientras la empresa no esté constituida; luego la razón social (P-06) |
 
 ## SEO
 

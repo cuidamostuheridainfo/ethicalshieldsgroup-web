@@ -83,8 +83,8 @@ export const es = {
     institucional: 'Institucional',
     privacidad: 'Política de privacidad',
     contacto: 'Contacto',
-    // [Razón social]: POR CONFIRMAR (P-06).
-    derechos: (anio: number, razonSocial: string | null) => `© ${anio} ${razonSocial ?? '[Razón social]'}. Todos los derechos reservados.`,
+    // 11 dic (Jenny): mientras la empresa no esté constituida, el pie usa el nombre comercial. Cuando exista la razón social (P-06), va en su lugar.
+    derechos: (anio: number, razonSocial: string | null) => `© ${anio} ${razonSocial ?? 'Ethical Shields Group'}. Todos los derechos reservados.`,
   },
   whatsapp: { etiqueta: 'Escríbenos por WhatsApp' },
 } as const;

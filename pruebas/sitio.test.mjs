@@ -31,9 +31,10 @@ test('las URL de las empresas están confirmadas (P-04, 11 dic) e Innovación mu
   assert.ok((html.match(/data-url-confirmada="true"/g) || []).length >= 8, 'faltan las marcas de URL confirmadas');
 });
 
-test('los datos legales pendientes siguen identificados (P-06)', () => {
-  assert.match(html, /\[Razón social\]/);
-  assert.match(html, /data-pendiente="P-06"/);
+test('el pie usa el nombre comercial mientras falte la razón social (P-06, 11 dic)', () => {
+  assert.match(html, /© \d{4} Ethical Shields Group\. Todos los derechos reservados\./);
+  assert.doesNotMatch(html, /\[Razón social\]/);
+  assert.match(html, /data-pendiente="P-06"/, 'la razón social sigue marcada como pendiente en el código');
 });
 
 test('el formulario es real (D-05), con campo trampa y Turnstile, y WhatsApp sigue activo', () => {
@@ -77,7 +78,8 @@ test('la política de privacidad existe, está enlazada y marca lo pendiente (bo
   assert.match(p, /<meta name="robots" content="noindex, nofollow"/);
   assert.equal((p.match(/<h1[\s>]/g) || []).length, 1);
   assert.match(p, /info@ethicalshieldsgroup\.com/);
-  for (const marca of ['data-pendiente="P-06"', 'data-pendiente="P-09"', 'data-pendiente="aprobacion"']) {
+  assert.match(p, /hasta 12 meses después/, 'plazo de conservación aprobado el 11 dic (P-09)');
+  for (const marca of ['data-pendiente="P-06"', 'data-pendiente="aprobacion"']) {
     assert.ok(p.includes(marca), `falta la marca ${marca}`);
   }
   for (const proveedor of ['Cloudflare', 'Turnstile', 'Microsoft 365']) assert.ok(p.includes(proveedor), `falta ${proveedor}`);

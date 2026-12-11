@@ -15,7 +15,7 @@
       - ~~secreto `TURNSTILE_SECRET`~~: guardado por Jenny en el Worker el 11 dic;
       - ~~commit, compilación y prueba~~: **hecho el 11 dic.** Versión `14cf48bb`; el límite de frecuencia sí está disponible en el plan gratuito. Probado por Jenny en PC y en iPhone. **Bloque 4 terminado.**
    5. **Datos y textos** (en paralelo, no bloquean los pasos anteriores): ver el punto 4 y los textos del punto 3.
-   6. **Política de privacidad:** borrador escrito el 11 dic en `/privacidad/` (`src/pages/privacidad.astro`), enlazado desde el formulario y el pie. Faltan la revisión de Jenny, la razón social (P-06), el plazo de conservación (P-09), la fecha de aprobación y una revisión legal antes de publicar.
+   6. **Política de privacidad:** borrador escrito el 11 dic en `/privacidad/` (`src/pages/privacidad.astro`), enlazado desde el formulario y el pie. Plazo de conservación aprobado (12 meses, 11 dic). Faltan la razón social (P-06), la fecha de aprobación y una revisión legal antes de publicar.
    7. **SEO y seguridad:** JSON-LD, imagen para redes (P-10), CSP activa, Lighthouse, axe y prueba con teclado.
 2. **Repositorio privado.** Jenny decide cuándo cambiarlo, en GitHub: Settings → General → Danger Zone → Change visibility. Workers Builds funciona con repositorios privados y el entorno de Cloudflare ya reemplaza al enlace de GitHub Pages. En el plan gratuito, GitHub Pages se apaga y el enlace de la maqueta deja de funcionar. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
 3. ~~Textos por confirmar~~ **Resuelto el 11 dic (Jenny):** WhatsApp con punto final; título y descripción para Google aprobados; año de inicio 2019 confirmado; URL de las empresas: las actuales (P-04).
@@ -73,7 +73,7 @@ Cada decisión trae la recomendación de Claude. El detalle de cada una está en
 | P-06 | Razón social, RIF y domicilio de la matriz, si difieren del nombre comercial. | Jenny o administración | Política de privacidad y pie legal |
 | ~~P-07~~ | **Aprobado el 11 dic (Jenny):** Información general · Alianzas estratégicas · Prensa y medios · Proveedores · Otro. | | |
 | ~~P-08~~ | **Hecho el 4 dic:** `info@ethicalshieldsgroup.com` (Microsoft 365 de GoDaddy, con SPF, DKIM y DMARC). Ver ESTADO. | | |
-| P-09 | Responsable del tratamiento de datos y plazo de conservación de los correos recibidos, para la política de privacidad. | Jenny | Política de privacidad |
+| P-09 | **Plazo aprobado el 11 dic:** hasta 12 meses después de atender la solicitud. Responsable del tratamiento: sin definir; por ahora Jenny recibe los correos. | Jenny | No bloquea el borrador |
 | P-10 | Imagen para redes (1200×630). El favicon ya está hecho (18 nov). | Claude, en la Etapa C | SEO final |
 | P-11 | **Ya no aplica (23 nov):** la sección Innovación no describe el Vademécum de Péptidos. | | |
 

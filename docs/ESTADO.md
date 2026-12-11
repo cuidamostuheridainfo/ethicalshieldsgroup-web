@@ -21,6 +21,7 @@
 - Nueva página `/privacidad/` (`src/pages/privacidad.astro`), con `noindex` como todo el sitio, enlazada desde el formulario y el pie (`sitio.politicaPrivacidad`).
 - Contenido: solo datos confirmados. Lo que falta va entre corchetes con su marca (`data-pendiente`): razón social, RIF y domicilio (P-06), plazo de conservación (P-09) y fecha de aprobación. Claude no es abogado: antes de publicar conviene una revisión legal.
 - Revisada en Chrome a 1440 y 390 px: sin desborde ni errores. Pruebas: 30 de 30 (una nueva para esta página).
+- **Aprobado por Jenny (11 dic):** el pie dice «© [año] Ethical Shields Group. Todos los derechos reservados.» mientras la empresa no esté constituida, y el plazo de conservación es de hasta 12 meses después de atender la solicitud.
 
 ## 11 dic 2026, tarde: datos y textos (Etapa D, bloque 5)
 
