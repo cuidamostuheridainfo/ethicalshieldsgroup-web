@@ -32,9 +32,22 @@ test('los datos legales pendientes siguen identificados (P-06)', () => {
   assert.match(html, /data-pendiente="P-06"/);
 });
 
-test('el formulario está en modo simulado y WhatsApp es el canal activo', () => {
-  assert.match(html, /<form id="form-contacto"[^>]*data-modo="simulado"/);
-  assert.doesNotMatch(html, /<form[^>]*\saction=/, 'el formulario no debe enviar a ninguna dirección todavía');
+test('el formulario es real (D-05), con campo trampa y Turnstile, y WhatsApp sigue activo', () => {
+  assert.doesNotMatch(html, /data-modo="simulado"/, 'ya no hay modo simulado');
+  assert.doesNotMatch(html, /Demostración\. Los datos se quedan en este navegador/, 'la nota de la maqueta no va en el sitio real');
+  for (const n of ['nombre', 'correo', 'empresa', 'motivo', 'mensaje', 'privacidad', 'sitio_web']) {
+    assert.match(html, new RegExp(`name="${n}"`), `falta el campo ${n}`);
+  }
+  assert.match(html, /class="campo-trampa" aria-hidden="true"/);
+  const turnstile = html.match(/<form id="form-contacto"[^>]*data-turnstile="(activo|pendiente)"/);
+  assert.ok(turnstile, 'el formulario debe indicar el estado de Turnstile');
+  if (turnstile[1] === 'activo') {
+    assert.match(html, /class="cf-turnstile turnstile" data-sitekey="[^"]+" data-action="contacto"/);
+    assert.match(html, /src="https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js"/);
+  }
+  for (const m of ['Información general', 'Alianzas estratégicas', 'Prensa y medios', 'Proveedores', 'Otro']) {
+    assert.ok(html.includes(`<option>${m}</option>`), `falta el motivo ${m}`);
+  }
   assert.match(html, /href="https:\/\/wa\.me\/584122853958\?text=/);
 });
 

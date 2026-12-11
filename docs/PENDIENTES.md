@@ -10,7 +10,10 @@
    1. ~~Inventario del DNS actual y procedimiento escrito.~~ **Hecho el 9 dic:** `docs/DNS-CLOUDFLARE.md` y respaldo en `docs/dns/`. Bloques 1 y 2 terminados el 9 dic: el DNS está en Cloudflare y el correo de `info@` funciona en los dos sentidos (SPF, DKIM y DMARC en PASS). Detalle en ese documento.
    2. ~~Cambio de servidores de nombres a Cloudflare.~~ **Hecho el 9 dic** (autorizado por Jenny).
    3. **Prueba de Email Service:** ~~registrar `info@` como destinatario verificado~~ (hecho, «Verified») y ~~alta para envío~~ (hecho en el subdominio `formulario`, 9 dic). Envío de prueba hecho el 9 dic: llegó a la bandeja de entrada de `info@`. **Bloque 3 terminado.** La ruta temporal `/api/prueba-correo` se quita en el bloque 4, al crear la del formulario.
-   4. **Formulario real:** Turnstile (Jenny crea el widget en el panel), script del Worker, secretos en Cloudflare y pruebas en el entorno protegido.
+   4. **Formulario real.** Código listo el 11 dic: `/api/contacto` en `worker/index.js`, formulario con campo trampa y Turnstile, 29 de 29 pruebas. Falta, en orden:
+      - ~~widget de Turnstile~~: creado el 11 dic por Claude (a pedido de Jenny), «Formulario web Ethical Shields Group», modo Managed, sin pre-clearance, con los hostnames del entorno de prueba, el dominio y `www`. Clave pública en `src/datos/sitio.ts`;
+      - Jenny guarda la clave secreta en el Worker como secreto `TURNSTILE_SECRET` (nunca en el chat ni en el repositorio);
+      - commit, compilación (confirma si el límite de frecuencia está disponible en el plan gratuito) y prueba de envío en PC y en iPhone.
    5. **Datos y textos** (en paralelo, no bloquean los pasos anteriores): ver el punto 4 y los textos del punto 3.
    6. **Política de privacidad:** borrador de Claude con los datos de P-06 y P-09. Conviene una revisión legal antes de publicar.
    7. **SEO y seguridad:** JSON-LD, imagen para redes (P-10), CSP activa, Lighthouse, axe y prueba con teclado.
@@ -18,7 +21,6 @@
 3. **Textos por confirmar (Jenny):**
    - el mensaje de WhatsApp, con o sin punto final;
    - el título de la pestaña y la descripción (propuesta SEO de CONTENIDOS);
-   - los motivos de contacto (P-07).
 4. **Datos que administración reúne en paralelo** (no bloquean Cloudflare, sí la Etapa D):
    - razón social, RIF y domicilio (P-06);
    - responsable de los datos del formulario y plazo de conservación (P-09);
@@ -76,7 +78,7 @@ Cada decisión trae la recomendación de Claude. El detalle de cada una está en
 | P-04 | URL definitivas: Medical Shields (`medicalshields.com` o `medical-shields.com`), CTH, Ethical Shields AI (el sitio actual está en Netlify y se reemplazará), Cumbre (en migración), Vademécum de Péptidos, GesPro e IRIS. | Jenny | Etapa D (enlaces) |
 | P-05 | **Hecho el 23 nov:** texto de trayectoria de Jenny en Quiénes somos. Solo falta confirmar la fecha de inicio (paso 4). | Jenny | No bloquea |
 | P-06 | Razón social, RIF y domicilio de la matriz, si difieren del nombre comercial. | Jenny o administración | Política de privacidad y pie legal |
-| P-07 | Lista de motivos de contacto. Propuesta para aprobar: Información general · Alianzas estratégicas · Prensa y medios · Proveedores · Otro. | Jenny | Formulario |
+| ~~P-07~~ | **Aprobado el 11 dic (Jenny):** Información general · Alianzas estratégicas · Prensa y medios · Proveedores · Otro. | | |
 | ~~P-08~~ | **Hecho el 4 dic:** `info@ethicalshieldsgroup.com` (Microsoft 365 de GoDaddy, con SPF, DKIM y DMARC). Ver ESTADO. | | |
 | P-09 | Responsable del tratamiento de datos y plazo de conservación de los correos recibidos, para la política de privacidad. | Jenny | Política de privacidad |
 | P-10 | Imagen para redes (1200×630). El favicon ya está hecho (18 nov). | Claude, en la Etapa C | SEO final |

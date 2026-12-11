@@ -1,4 +1,4 @@
-// Ethical Shields Group · configuración de Cloudflare Workers (Etapa B, 9 dic 2026; script agregado en la Etapa D).
+// Ethical Shields Group · configuración de Cloudflare Workers (Etapa B, 9 dic 2026; script y formulario en la Etapa D, 11 dic).
 // Los archivos estáticos de dist/ se sirven directamente. El script (worker/index.js) solo atiende /api/*.
 // Decisión del 9 dic (docs/DECISIONES-VIGENTES.md): Workers con recursos estáticos en lugar de Pages.
 // Aquí no van claves, ID de cuenta ni secretos. El acceso protegido (D-09) se configura en Cloudflare, no en este archivo.
@@ -18,6 +18,11 @@
   "send_email": [
     { "name": "CORREO", "destination_address": "info@ethicalshieldsgroup.com" }
   ],
+  // Límite de frecuencia del formulario: 5 envíos por minuto por IP (aproximado, por ubicación de Cloudflare).
+  "ratelimits": [
+    { "name": "LIMITE_CONTACTO", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // TURNSTILE_SECRET es un secreto de Cloudflare (Settings → Variables and Secrets); nunca va en este archivo.
   // Dirección de prueba en workers.dev, protegida con Cloudflare Access.
   "workers_dev": true,
   // Direcciones de vista previa por versión, también protegidas con Access.

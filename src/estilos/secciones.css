@@ -83,7 +83,9 @@ textarea{padding:12px 14px;resize:vertical}
 .fila-privacidad input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--azul)}
 .fila-privacidad label{font-weight:400;line-height:1.5}
 .fila-envio{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.nota-demostracion{font-size:12px}
+/* 11 dic: campo trampa del formulario (fuera de la vista y del teclado) y espacio del widget de Turnstile. */
+.campo-trampa{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.turnstile{margin:4px 0 12px;min-height:65px}
 /* 3 dic 2026 (Jenny): estados simulados del formulario (enviando, error y confirmación). */
 #form-contacto button[aria-disabled="true"]{opacity:.73;cursor:wait}
 #aviso-form{margin:0;font-size:14px;color:var(--azul);min-height:1.5em;line-height:1.5}

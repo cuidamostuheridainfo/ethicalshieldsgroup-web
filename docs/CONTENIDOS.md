@@ -92,14 +92,14 @@ Textos de Jenny, 23 nov. Reemplazan el título "Innovación que genera solucione
 | Título | Conectemos nuevas oportunidades. | APROBADO |
 | Texto | ¿Buscas información, soluciones o una alianza estratégica? Hablemos. | APROBADO |
 | Campos | Nombre y apellido · Correo electrónico · Empresa u organización (opcional) · Motivo de contacto · Mensaje · Aceptación de la política de privacidad | APROBADO |
-| Motivos | Información general · Alianzas estratégicas · Prensa y medios · Proveedores · Otro | PROPUESTA (P-07) |
+| Motivos | Información general · Alianzas estratégicas · Prensa y medios · Proveedores · Otro | APROBADO (Jenny, 11 dic; P-07) |
 | Botón | Solicitar información | APROBADO |
 | Botón durante el envío | Enviando… | APROBADO (3 dic) |
 | Aviso durante el envío | Enviando tu solicitud… | APROBADO (3 dic) |
 | Mensaje de éxito | Recibimos tu solicitud. Gracias por contactarnos. | APROBADO (3 dic) |
 | Mensaje de error | No pudimos enviar tu solicitud. Puedes intentarlo de nuevo. | APROBADO (3 dic) |
 | Aviso de correo mal escrito | ¿Quisiste decir [correo sugerido]? Si tu correo está bien escrito, vuelve a pulsar «Solicitar información». · Botón: Sí, corregir | APROBADO (4 dic) |
-| Nota de la maqueta | Demostración. Los datos se quedan en este navegador. | Solo para la maqueta y el modo simulado; no va en producción |
+| Nota de la maqueta | Demostración. Los datos se quedan en este navegador. | Solo para la maqueta. Retirada del sitio el 11 dic, al activar el formulario real |
 
 Textos anteriores (propuesta de la Etapa A), reemplazados el 7 dic por los de la maqueta del 3 dic: éxito "Gracias. Recibimos tu solicitud y te responderemos pronto."; error "No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp."
 

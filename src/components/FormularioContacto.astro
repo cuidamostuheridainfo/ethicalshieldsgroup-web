@@ -1,32 +1,37 @@
 ---
-// Formulario en MODO SIMULADO (D-05): no envía nada; los datos no salen del navegador.
-// El envío real (función de Cloudflare + Turnstile + proveedor) se activa en la Etapa D.
+// Formulario de contacto REAL (Etapa D, 11 dic 2026; D-05). Envía a /api/contacto (worker/index.js),
+// que valida, comprueba Turnstile y envía el correo a info@ con Cloudflare Email Service. No se guarda nada.
 import { es } from '../contenido/es';
 import { sitio } from '../datos/sitio';
 const t = es.contacto;
 const c = t.campos;
 const privacidad = sitio.politicaPrivacidad ?? '#'; // POR CONFIRMAR (P-06, P-09): página de la Etapa D
+const sitekey = sitio.turnstileSitekey; // null mientras no exista el widget (bloque 4)
 ---
-<form id="form-contacto" aria-label="Formulario de contacto" data-modo="simulado"
+<form id="form-contacto" aria-label="Formulario de contacto" data-turnstile={sitekey ? "activo" : "pendiente"}
   data-texto-enviando={t.enviando} data-aviso-enviando={t.avisoEnviando} data-exito={t.exito} data-error={t.error}
   data-sugerencia-antes={t.sugerenciaAntes} data-sugerencia-despues={t.sugerenciaDespues} data-sugerencia-boton={t.sugerenciaBoton}>
-  <div class="campo"><label for="f-nombre">{c.nombre}</label><input id="f-nombre" autocomplete="name" required></div>
-  <div class="campo"><label for="f-correo">{c.correo}</label><input id="f-correo" type="email" autocomplete="email" required>
+  <div class="campo"><label for="f-nombre">{c.nombre}</label><input id="f-nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="100"></div>
+  <div class="campo"><label for="f-correo">{c.correo}</label><input id="f-correo" name="correo" type="email" autocomplete="email" required maxlength="254">
     <div class="sugerencia-correo" id="sugerencia-correo" hidden aria-live="polite"></div></div>
-  <div class="campo"><label for="f-empresa">{c.empresa} <span class="nota">{c.opcional}</span></label><input id="f-empresa" autocomplete="organization"></div>
+  <div class="campo"><label for="f-empresa">{c.empresa} <span class="nota">{c.opcional}</span></label><input id="f-empresa" name="empresa" autocomplete="organization" maxlength="150"></div>
   <div class="campo"><label for="f-motivo">{c.motivo}</label>
-    <select id="f-motivo" required><option value="">{c.motivoVacio}</option>{t.motivos.map((m) => <option>{m}</option>)}</select></div>
-  <div class="campo"><label for="f-mensaje">{c.mensaje}</label><textarea id="f-mensaje" rows="4" required></textarea></div>
+    <select id="f-motivo" name="motivo" required><option value="">{c.motivoVacio}</option>{t.motivos.map((m) => <option>{m}</option>)}</select></div>
+  <div class="campo"><label for="f-mensaje">{c.mensaje}</label><textarea id="f-mensaje" name="mensaje" rows="4" required minlength="10" maxlength="4000"></textarea></div>
+  <div class="campo-trampa" aria-hidden="true">
+    <label for="f-sitio-web">Sitio web</label><input id="f-sitio-web" name="sitio_web" tabindex="-1" autocomplete="off">
+  </div>
   <div class="fila-privacidad">
-    <input id="f-privacidad" type="checkbox" required>
+    <input id="f-privacidad" name="privacidad" type="checkbox" required>
     <label for="f-privacidad">{c.privacidadAntes}<a href={privacidad}>{c.privacidadEnlace}</a>.</label>
   </div>
+  {sitekey && <div class="cf-turnstile turnstile" data-sitekey={sitekey} data-action="contacto" data-language="es" data-theme="light" data-size="flexible"></div>}
   <div class="fila-envio">
     <button class="boton boton-turquesa" type="submit">{t.boton}</button>
-    <span class="nota nota-demostracion">{t.notaDemostracion}</span>
   </div>
   <p id="aviso-form" role="status"></p>
 </form>
+{sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
   import '../scripts/formulario';
 </script>

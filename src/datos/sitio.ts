@@ -11,7 +11,10 @@ export const sitio = {
     // Igual que en la maqueta. CONTENIDOS lo escribe con punto final; se unifica cuando Jenny lo confirme.
     mensaje: 'Hola, estoy visitando la página de Ethical Shields Group y quisiera recibir más información',
   },
-  correoFormulario: 'info@ethicalshieldsgroup.com', // destino del formulario (D-05); el envío real se activa en la Etapa D
+  correoFormulario: 'info@ethicalshieldsgroup.com', // destino del formulario (D-05): lo envía el Worker (worker/index.js)
+  // Clave pública del widget de Turnstile «Formulario web Ethical Shields Group» (11 dic; no es secreta).
+  // Hostnames del widget: ethicalshieldsgroup-web.ethicalshields.workers.dev, ethicalshieldsgroup.com y www.ethicalshieldsgroup.com.
+  turnstileSitekey: '0x4AAAAAAGrIaCuxTcSUruLd' as string | null,
   razonSocial: null as string | null, // P-06
   rif: null as string | null, // P-06
   politicaPrivacidad: null as string | null, // P-06 y P-09: la página se escribe en la Etapa D

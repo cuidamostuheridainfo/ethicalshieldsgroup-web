@@ -67,7 +67,6 @@ export const es = {
     motivos: ['Información general', 'Alianzas estratégicas', 'Prensa y medios', 'Proveedores', 'Otro'],
     boton: 'Solicitar información',
     // Solo en el modo simulado (D-05); no va en producción.
-    notaDemostracion: 'Demostración. Los datos se quedan en este navegador.',
     // Estados aprobados el 3 dic y aviso del correo aprobado el 4 dic.
     enviando: 'Enviando…',
     avisoEnviando: 'Enviando tu solicitud…',

@@ -33,12 +33,14 @@ test('la homepage tiene idioma español, un solo h1 y noindex', () => {
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
 });
 
-test('el HTML no carga recursos de terceros (fuentes, scripts ni estilos)', () => {
+// 11 dic (Etapa D): Turnstile es el único tercero permitido, solo su script oficial.
+const TERCEROS_PERMITIDOS = ['https://challenges.cloudflare.com/turnstile/v0/api.js'];
+test('el HTML no carga recursos de terceros, salvo el script de Turnstile', () => {
   for (const f of archivos(dist).filter((f) => extname(f) === '.html')) {
     const html = readFileSync(f, 'utf8');
     assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/, `${f} usa Google Fonts`);
     const externos = [...html.matchAll(/<(?:script|link)[^>]+(?:src|href)="(https?:\/\/[^"]+)"/g)]
-      .map((m) => m[1]).filter((u) => !u.startsWith('https://ethicalshieldsgroup.com'));
+      .map((m) => m[1]).filter((u) => !u.startsWith('https://ethicalshieldsgroup.com') && !TERCEROS_PERMITIDOS.includes(u));
     assert.deepEqual(externos, [], `${f} carga recursos externos`);
   }
 });
@@ -59,6 +61,8 @@ test('las hojas de estilo no incrustan fuentes ni imágenes como data: URL', () 
 test('_headers y robots.txt mantienen el sitio fuera de los buscadores', () => {
   const cab = readFileSync(join(dist, '_headers'), 'utf8');
   assert.match(cab, /X-Robots-Tag: noindex, nofollow/);
+  assert.match(cab, /script-src 'self' https:\/\/challenges\.cloudflare\.com;/, 'la CSP debe permitir solo el script de Turnstile');
+  assert.match(cab, /frame-src https:\/\/challenges\.cloudflare\.com;/, 'la CSP debe permitir el marco de Turnstile');
   for (const c of ['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Referrer-Policy:', 'Permissions-Policy:', 'Content-Security-Policy']) {
     assert.ok(cab.includes(c), `falta ${c}`);
   }

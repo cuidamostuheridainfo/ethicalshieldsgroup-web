@@ -1,6 +1,5 @@
-// @ts-nocheck — trasladado desde la maqueta aprobada (3 y 4 dic 2026); los textos ahora vienen de es.ts.
-// 3 dic 2026 (Jenny): estados simulados del formulario. En producción, la confirmación y la limpieza de los campos dependerán de una respuesta exitosa del servidor.
-// Para ver el error en la maqueta: abrir la página con ?demostracion=error.
+// @ts-nocheck — trasladado desde la maqueta aprobada (3 y 4 dic 2026); los textos vienen de es.ts.
+// 11 dic 2026 (Etapa D): envío real a /api/contacto. La confirmación y la limpieza de los campos dependen de una respuesta exitosa del servidor.
 (function(){
   var formulario=document.getElementById('form-contacto');
   var boton=formulario.querySelector('button[type="submit"]');
@@ -8,7 +7,6 @@
   var movimientoReducido=window.matchMedia('(prefers-reduced-motion: reduce)');
   var textoInicial=boton.textContent;
   var enCurso=false;
-  var falloDePrueba=new URLSearchParams(window.location.search).get('demostracion')==='error';
   var animacion=null;
   // Textos aprobados: vienen de src/contenido/es.ts a través de atributos data-* del formulario.
   var T=formulario.dataset;
@@ -78,21 +76,29 @@
     boton.textContent=T.textoEnviando;
     mostrar('enviando',T.avisoEnviando);
 
-    // MODO SIMULADO (D-05): respuesta local; los campos nunca salen del navegador.
-    // En la Etapa D esto se reemplaza por el envío a la función de Cloudflare, y la confirmación
-    // y la limpieza de los campos dependerán de una respuesta exitosa del servidor.
-    window.setTimeout(function(){
+    // Envío real (D-05): el Worker valida, comprueba Turnstile y envía el correo a info@.
+    var campo=function(n){var e=formulario.elements.namedItem(n);return e?e.value:'';};
+    var token=formulario.querySelector('[name="cf-turnstile-response"]');
+    var datos={
+      nombre:campo('nombre'),correo:campo('correo'),empresa:campo('empresa'),motivo:campo('motivo'),mensaje:campo('mensaje'),
+      privacidad:document.getElementById('f-privacidad').checked,
+      sitio_web:campo('sitio_web'),
+      turnstile:token?token.value:''
+    };
+    function terminar(exito){
       enCurso=false;
       boton.removeAttribute('aria-disabled');
       boton.textContent=textoInicial;
-      if(falloDePrueba){
-        falloDePrueba=false;
-        mostrar('error',T.error);
-        return;
-      }
+      // Cada token de Turnstile sirve una sola vez: se pide uno nuevo después de cada intento.
+      if(window.turnstile&&formulario.querySelector('.cf-turnstile')){try{window.turnstile.reset(formulario.querySelector('.cf-turnstile'));}catch(e){}}
+      if(!exito){mostrar('error',T.error);return;}
       formulario.reset();
       correoRevisado=null;
       mostrar('exito',T.exito);
-    },1100);
+    }
+    fetch('/api/contacto',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(datos),credentials:'same-origin'})
+      .then(function(r){return r.ok?r.json():{ok:false};})
+      .then(function(r){terminar(!!(r&&r.ok));})
+      .catch(function(){terminar(false);});
   });
 })();

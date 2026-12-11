@@ -14,6 +14,17 @@
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
 
+## 11 dic 2026: Etapa D, bloque 4 (formulario real), código listo
+
+- **Motivos de contacto aprobados por Jenny (P-07):** Información general · Alianzas estratégicas · Prensa y medios · Proveedores · Otro.
+- **`/api/contacto`** (`worker/index.js`): solo POST, mismo origen y JSON de hasta 16 000 caracteres. Valida los campos (nombre 2–100, correo hasta 254 con formato, empresa hasta 150, motivo de la lista, mensaje 10–4000, privacidad aceptada) y quita los saltos de línea del nombre y del asunto. Tiene un campo trampa (si llega lleno, responde ok sin enviar), un límite de 5 envíos por minuto por IP y la comprobación de Turnstile en el servidor (éxito, mismo dominio y acción `contacto`). Envía con Email Service a `info@`, con «Responder» dirigido al correo de la persona. No guarda nada, y los registros solo llevan códigos de error.
+- **Ruta temporal `/api/prueba-correo` retirada.**
+- **Formulario** (`FormularioContacto.astro` y `src/scripts/formulario.ts`): sin modo simulado ni nota de demostración. Envía a `/api/contacto`, y la confirmación y la limpieza de los campos dependen de la respuesta del servidor; en cualquier fallo muestra el texto de error aprobado. Se conservó el aviso de correo mal escrito. Turnstile aparece cuando exista la clave pública; mientras tanto, el formulario marca `data-turnstile="pendiente"`.
+- **CSP (Report-Only):** se permite solo `https://challenges.cloudflare.com` en `script-src` y `frame-src`, como pide Turnstile.
+- **Pruebas:** 29 de 29. Wrangler en modo simulado reconoce `CORREO` (solo `info@`), `LIMITE_CONTACTO` (5 por 60 s) y `ASSETS`.
+- **Turnstile:** widget «Formulario web Ethical Shields Group» creado el 11 dic (modo Managed, sin pre-clearance; hostnames: `ethicalshieldsgroup-web.ethicalshields.workers.dev`, `ethicalshieldsgroup.com` y `www.ethicalshieldsgroup.com`). La clave pública va en `src/datos/sitio.ts`. La secreta la guarda Jenny como secreto `TURNSTILE_SECRET` del Worker; no está en el repositorio.
+- **Sin confirmar:** si el límite de frecuencia de Workers está disponible en el plan gratuito; la documentación no lo dice. El código funciona igual sin él.
+
 ## 9 dic 2026, 16:28: envío de prueba con Email Service, correcto
 
 - Compilación del commit `39ecc3f` en Workers Builds, ya con el script del Worker.
