@@ -2,7 +2,9 @@
 
 Última actualización: 9 de diciembre de 2026.
 
-**Resumen para retomar (11 dic, mediodía):** el **formulario real funciona** en el entorno de prueba, probado por Jenny en PC y en iPhone: Turnstile, envío con Cloudflare Email Service a `info@` desde `formulario@formulario.ethicalshieldsgroup.com` y respuesta directa a quien escribe. Los bloques 1 a 4 de la Etapa D están terminados. Quedan los datos legales, la política de privacidad, y el SEO y la seguridad (ver PENDIENTES).
+**Resumen para retomar (11 dic, tarde):** **la Etapa D está terminada en lo técnico.** En el entorno protegido funcionan el DNS en Cloudflare, el formulario real (Turnstile y Email Service), la política de privacidad (borrador), la CSP activa, la imagen para redes, Open Graph y los datos estructurados; axe no encuentra fallas y Lighthouse da 100 en accesibilidad. **Quedan decisiones, no trabajo técnico:** la razón social, el RIF y el domicilio (la empresa todavía no está constituida), la fecha de aprobación y la revisión legal de la política de privacidad, el destino del botón de Innovación (gerencia) y cuándo pasar el repositorio a privado. Después viene la Etapa E, con autorización aparte.
+
+**Resumen del 11 dic, mediodía:** el **formulario real funciona** en el entorno de prueba, probado por Jenny en PC y en iPhone: Turnstile, envío con Cloudflare Email Service a `info@` desde `formulario@formulario.ethicalshieldsgroup.com` y respuesta directa a quien escribe. Los bloques 1 a 4 de la Etapa D están terminados. Quedan los datos legales, la política de privacidad, y el SEO y la seguridad (ver PENDIENTES).
 
 **Resumen del 9 dic, 12:00:** **el DNS de `ethicalshieldsgroup.com` está en Cloudflare** desde las 11:49, con los 13 registros de correo copiados y comprobados. El correo de `info@` funciona en los dos sentidos: SPF, DKIM y DMARC en PASS. El dominio sigue registrado en GoDaddy, y la zona de GoDaddy se conserva como respaldo. La raíz del dominio no tiene web hasta la Etapa E. Detalle en `docs/DNS-CLOUDFLARE.md`. Siguiente bloque de la Etapa D: prueba de Cloudflare Email Service (ver PENDIENTES).
 
@@ -15,6 +17,12 @@
 **Resumen del 7 dic:** las **Etapas B y C están hechas en local** y en GitHub (commits `2d10345` y `95f69d2`). El sitio en Astro (`src/`) reproduce la maqueta aprobada (`diseno/maqueta/`) en PC, tableta y teléfono, con el formulario en modo simulado. Pasa 15 de 15 pruebas (`npm run verificar`), y Jenny lo revisó en Windows (Node.js 24.18.0) y en su iPhone. No hay cuentas ni servicios creados, y no se tocaron Cloudflare, GoDaddy, el DNS, el dominio ni el correo. El repositorio sigue público. El siguiente paso es la parte de la Etapa B en Cloudflare, que necesita la cuenta del grupo, los correos para Access y la autorización de Jenny (ver PENDIENTES).
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
+
+## 11 dic 2026, tarde: cierre del bloque 7 en el entorno publicado
+
+- Versión publicada con el commit `3e2f51c`. El sitio responde con `Content-Security-Policy` activa (sin Report-Only), `og:image` y JSON-LD.
+- Chrome de Jenny, con sesión de Access: página completa recorrida, Turnstile verifica («¡Operación exitosa!») y `ReportingObserver` con reportes acumulados da 0 infracciones. Las etiquetas ya se ven en `#0A76A8` y el pie dice «© 2026 Ethical Shields Group».
+- **Prueba con teclado** (local, 1440 px): 31 paradas en orden lógico (encabezado, hero, ecosistema, formulario, pie y WhatsApp), todas con indicador de foco visible. El campo trampa y el botón desactivado de Innovación no reciben foco. Las paradas de Turnstile en local corresponden a su aviso de error por dominio no reconocido, que solo ocurre en local.
 
 ## 11 dic 2026, tarde: SEO y seguridad (Etapa D, bloque 7)
 

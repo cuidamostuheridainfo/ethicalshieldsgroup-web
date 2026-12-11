@@ -1,5 +1,10 @@
 # Pruebas
 
+## 11 dic 2026: CSP activa en el entorno publicado y prueba con teclado
+
+- **Entorno publicado** (commit `3e2f51c`): cabecera `Content-Security-Policy` activa; Turnstile verifica; 0 infracciones (`ReportingObserver`, acumulados) después de recorrer la página completa.
+- **Teclado** (local, 1440 px): 31 paradas en orden lógico, todas con foco visible; el campo trampa y el botón desactivado de Innovación no reciben foco.
+
 ## 11 dic 2026: SEO y seguridad (Etapa D, bloque 7)
 
 - **CSP en el entorno publicado (Report-Only), Chrome de Jenny con sesión de Access:** `ReportingObserver` con reportes acumulados después de recorrer toda la página con Turnstile cargado: 0 infracciones.
