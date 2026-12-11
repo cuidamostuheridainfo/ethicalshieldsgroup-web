@@ -132,7 +132,7 @@ Textos anteriores (propuesta de la Etapa A), reemplazados el 7 dic por los de la
 | --- | --- | --- |
 | Firma | Logo + Salud · Tecnología · Innovación | APROBADO |
 | Enlaces | Las cuatro empresas · Política de privacidad · [Aviso legal] | PROPUESTA |
-| Derechos | © [año] Ethical Shields Group. Todos los derechos reservados. | APROBADO (Jenny, 11 dic): nombre comercial mientras la empresa no esté constituida; luego la razón social (P-06) |
+| Derechos | © [año] Ethical Shields Group. Todos los derechos reservados. | APROBADO (Jenny, 11 dic). El sitio no lleva razón social, RIF ni domicilio |
 
 ## SEO
 

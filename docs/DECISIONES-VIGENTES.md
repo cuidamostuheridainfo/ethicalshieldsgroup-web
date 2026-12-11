@@ -1,5 +1,9 @@
 # Decisiones vigentes
 
+## 11 dic 2026: sin datos legales en el sitio (Jenny)
+
+- El sitio no lleva razón social, RIF ni domicilio, ni en el pie, ni en la política de privacidad, ni en los datos estructurados. El pie dice «© [año] Ethical Shields Group. Todos los derechos reservados.». P-06 queda cerrado.
+
 ## 11 dic 2026: política de privacidad (Jenny)
 
 - Se usa el texto aprobado por el abogado (el de la Cumbre y las charlas), con «Ethical Shields Group» como entidad. No se edita sin aprobación.

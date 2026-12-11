@@ -14,6 +14,6 @@ const privacidad = sitio.politicaPrivacidad ?? '#'; // /privacidad/: texto aprob
       </nav>
       <nav aria-label="Institucional"><span>{t.institucional}</span><a href={privacidad}>{t.privacidad}</a><a href="#contacto">{t.contacto}</a></nav>
     </div>
-    <p class="pie-derechos" data-pendiente={sitio.razonSocial ? undefined : 'P-06'}>{t.derechos(new Date().getFullYear(), sitio.razonSocial)}</p>
+    <p class="pie-derechos">{t.derechos(new Date().getFullYear())}</p>
   </div>
 </footer>

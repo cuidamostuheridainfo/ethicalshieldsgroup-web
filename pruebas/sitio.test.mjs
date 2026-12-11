@@ -31,10 +31,9 @@ test('las URL de las empresas están confirmadas (P-04, 11 dic) e Innovación mu
   assert.ok((html.match(/data-url-confirmada="true"/g) || []).length >= 8, 'faltan las marcas de URL confirmadas');
 });
 
-test('el pie usa el nombre comercial mientras falte la razón social (P-06, 11 dic)', () => {
+test('el pie usa el nombre comercial, sin razón social, RIF ni domicilio (Jenny, 11 dic)', () => {
   assert.match(html, /© \d{4} Ethical Shields Group\. Todos los derechos reservados\./);
-  assert.doesNotMatch(html, /\[Razón social\]/);
-  assert.match(html, /data-pendiente="P-06"/, 'la razón social sigue marcada como pendiente en el código');
+  assert.doesNotMatch(html, /\[Razón social\]|data-pendiente="P-06"|RIF/);
 });
 
 test('el formulario es real (D-05), con campo trampa y Turnstile, y WhatsApp sigue activo', () => {
@@ -98,6 +97,6 @@ test('etiquetas para redes y datos estructurados (P-10, 11 dic)', () => {
   const org = datos['@graph'].find((n) => n['@type'] === 'Organization');
   assert.equal(org.name, 'Ethical Shields Group');
   assert.equal(org.email, 'info@ethicalshieldsgroup.com');
-  assert.equal(org.legalName, undefined, 'sin razón social hasta que exista (P-06)');
+  assert.equal(org.legalName, undefined, 'el sitio no lleva razón social (11 dic)');
   assert.deepEqual(org.subOrganization.map((s) => s.name), ['Medical Shields', 'Cuidamos tu Herida', 'Cumbre CHP', 'Ethical Shields AI']);
 });

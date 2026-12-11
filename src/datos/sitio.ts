@@ -15,7 +15,5 @@ export const sitio = {
   // Clave pública del widget de Turnstile «Formulario web Ethical Shields Group» (11 dic; no es secreta).
   // Hostnames del widget: ethicalshieldsgroup-web.ethicalshields.workers.dev, ethicalshieldsgroup.com y www.ethicalshieldsgroup.com.
   turnstileSitekey: '0x4AAAAAAGrIaCuxTcSUruLd' as string | null,
-  razonSocial: null as string | null, // P-06
-  rif: null as string | null, // P-06
   politicaPrivacidad: '/privacidad/' as string | null, // texto aprobado por el abogado (el de la Cumbre y las charlas), 11 dic
 } as const;
