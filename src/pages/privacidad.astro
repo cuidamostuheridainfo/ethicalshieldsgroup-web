@@ -1,0 +1,49 @@
+---
+// Política de privacidad · BORRADOR (Etapa D, bloque 6; 11 dic 2026). Pendiente de revisión de Jenny y, antes de publicar, de una revisión legal.
+// Solo contiene datos confirmados (docs/ESTADO.md, 11 dic). Lo que falta va entre corchetes con su código de pendiente.
+// Si cambia algo del formulario o de los proveedores (worker/index.js, D-05), hay que revisar esta página.
+import Base from '../layouts/Base.astro';
+import { sitio } from '../datos/sitio';
+import { empresas } from '../datos/empresas';
+const correo = sitio.correoFormulario;
+const nombresEmpresas = empresas.map((e) => e.nombre);
+const listaEmpresas = `${nombresEmpresas.slice(0, -1).join(', ')} y ${nombresEmpresas.at(-1)}`;
+---
+<Base titulo={`Política de privacidad · ${sitio.nombre}`} descripcion={`Cómo trata ${sitio.nombre} los datos que envías en el formulario de contacto.`}>
+  <main class="contenedor pagina-simple legal">
+    <p class="legal-volver"><a href="/">← Volver al inicio</a></p>
+    <h1>Política de privacidad</h1>
+    <p class="legal-fecha" data-pendiente="aprobacion">Borrador · Última actualización: [fecha de aprobación]</p>
+
+    <h2>1. Quién es responsable de tus datos</h2>
+    <p>Este sitio pertenece a {sitio.nombre}, grupo empresarial integrado por {listaEmpresas}.</p>
+    <p data-pendiente="P-06">[Razón social, RIF y domicilio: pendientes.]</p>
+    <p>Para cualquier consulta sobre tus datos, escríbenos a <a href={`mailto:${correo}`}>{correo}</a>.</p>
+
+    <h2>2. Qué datos recogemos</h2>
+    <p>Solo los que escribes en el formulario de contacto: nombre y apellido, correo electrónico, empresa u organización (opcional), motivo de contacto y mensaje, además de tu aceptación de esta política.</p>
+    <p>Este sitio no usa cookies de publicidad ni herramientas de analítica.</p>
+
+    <h2>3. Para qué los usamos</h2>
+    <p>Únicamente para responder tu solicitud. No los usamos para enviarte publicidad, y no los vendemos ni los cedemos a terceros con fines comerciales.</p>
+
+    <h2>4. Cómo los tratamos</h2>
+    <p>Cuando envías el formulario, tus datos se envían por correo electrónico a {correo}. El sitio no los guarda en ninguna base de datos.</p>
+    <p>Para esto intervienen dos proveedores:</p>
+    <ul>
+      <li><strong>Cloudflare</strong> aloja el sitio, envía el correo y, con su servicio Turnstile, comprueba que quien envía el formulario es una persona. Para esa comprobación, Turnstile procesa datos técnicos del navegador y de la conexión, como la dirección IP.</li>
+      <li><strong>Microsoft 365</strong> aloja el buzón donde recibimos tu solicitud.</li>
+    </ul>
+    <p>Estos proveedores pueden tratar los datos fuera de Venezuela.</p>
+    <p>Si nos escribes por WhatsApp, la conversación la atiende el equipo de Medical Shields y se rige además por las condiciones de WhatsApp.</p>
+
+    <h2>5. Cuánto tiempo los conservamos</h2>
+    <p data-pendiente="P-09">[Plazo de conservación: por definir.]</p>
+
+    <h2>6. Tus derechos</h2>
+    <p>Puedes pedirnos en cualquier momento que te digamos qué datos tuyos tenemos, que los corrijamos o que los eliminemos. Escríbenos a <a href={`mailto:${correo}`}>{correo}</a>.</p>
+
+    <h2>7. Cambios en esta política</h2>
+    <p>Si la cambiamos, publicaremos la nueva versión en esta página con su fecha.</p>
+  </main>
+</Base>

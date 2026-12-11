@@ -92,6 +92,10 @@ Textos de Jenny, 23 nov. Reemplazan el título "Innovación que genera solucione
 | Cinta del recuadro | Próximamente | APROBADO (Jenny, 11 dic), mientras la gerencia decide a dónde lleva el botón |
 | Botón «Conoce nuestra visión de innovación» | Visible pero desactivado, sin enlace | Provisional |
 
+## Política de privacidad (BORRADOR, 11 dic)
+
+El texto vive en `src/pages/privacidad.astro`. Son siete apartados: responsable, datos que se recogen, para qué se usan, cómo se tratan (Cloudflare con Turnstile y Email Service, Microsoft 365 y WhatsApp atendido por Medical Shields), plazo de conservación, derechos y cambios. **Estado: BORRADOR.** Pendientes: razón social, RIF y domicilio (P-06), plazo (P-09), fecha de aprobación y revisión legal.
+
 ## 5. Contacto
 
 | Elemento | Texto | Estado |

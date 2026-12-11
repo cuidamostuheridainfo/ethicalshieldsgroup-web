@@ -16,6 +16,12 @@
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
 
+## 11 dic 2026, tarde: borrador de la política de privacidad (Etapa D, bloque 6)
+
+- Nueva página `/privacidad/` (`src/pages/privacidad.astro`), con `noindex` como todo el sitio, enlazada desde el formulario y el pie (`sitio.politicaPrivacidad`).
+- Contenido: solo datos confirmados. Lo que falta va entre corchetes con su marca (`data-pendiente`): razón social, RIF y domicilio (P-06), plazo de conservación (P-09) y fecha de aprobación. Claude no es abogado: antes de publicar conviene una revisión legal.
+- Revisada en Chrome a 1440 y 390 px: sin desborde ni errores. Pruebas: 30 de 30 (una nueva para esta página).
+
 ## 11 dic 2026, tarde: datos y textos (Etapa D, bloque 5)
 
 - **Decisiones de Jenny:** la empresa matriz todavía no está constituida (sin razón social, RIF ni domicilio); responsable de los datos y plazo de conservación sin definir, por ahora los correos los recibe Jenny; URL de las empresas: las actuales, que se cambian cuando cada web se actualice; año de inicio 2019 confirmado; título y descripción para Google aprobados; mensaje de WhatsApp a criterio de Claude: va con punto final, como en CONTENIDOS.

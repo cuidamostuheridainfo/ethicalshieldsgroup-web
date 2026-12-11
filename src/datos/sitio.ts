@@ -17,5 +17,5 @@ export const sitio = {
   turnstileSitekey: '0x4AAAAAAGrIaCuxTcSUruLd' as string | null,
   razonSocial: null as string | null, // P-06
   rif: null as string | null, // P-06
-  politicaPrivacidad: null as string | null, // P-06 y P-09: la página se escribe en la Etapa D
+  politicaPrivacidad: '/privacidad/' as string | null, // BORRADOR (11 dic): src/pages/privacidad.astro; faltan P-06, P-09 y la revisión legal
 } as const;

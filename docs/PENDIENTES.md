@@ -15,7 +15,7 @@
       - ~~secreto `TURNSTILE_SECRET`~~: guardado por Jenny en el Worker el 11 dic;
       - ~~commit, compilación y prueba~~: **hecho el 11 dic.** Versión `14cf48bb`; el límite de frecuencia sí está disponible en el plan gratuito. Probado por Jenny en PC y en iPhone. **Bloque 4 terminado.**
    5. **Datos y textos** (en paralelo, no bloquean los pasos anteriores): ver el punto 4 y los textos del punto 3.
-   6. **Política de privacidad:** borrador de Claude con los datos de P-06 y P-09. Conviene una revisión legal antes de publicar.
+   6. **Política de privacidad:** borrador escrito el 11 dic en `/privacidad/` (`src/pages/privacidad.astro`), enlazado desde el formulario y el pie. Faltan la revisión de Jenny, la razón social (P-06), el plazo de conservación (P-09), la fecha de aprobación y una revisión legal antes de publicar.
    7. **SEO y seguridad:** JSON-LD, imagen para redes (P-10), CSP activa, Lighthouse, axe y prueba con teclado.
 2. **Repositorio privado.** Jenny decide cuándo cambiarlo, en GitHub: Settings → General → Danger Zone → Change visibility. Workers Builds funciona con repositorios privados y el entorno de Cloudflare ya reemplaza al enlace de GitHub Pages. En el plan gratuito, GitHub Pages se apaga y el enlace de la maqueta deja de funcionar. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
 3. ~~Textos por confirmar~~ **Resuelto el 11 dic (Jenny):** WhatsApp con punto final; título y descripción para Google aprobados; año de inicio 2019 confirmado; URL de las empresas: las actuales (P-04).

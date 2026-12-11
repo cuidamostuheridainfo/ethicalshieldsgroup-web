@@ -74,7 +74,7 @@ Después de leer, decir en dos o tres líneas en qué punto estamos y cuál es e
 | `wrangler.jsonc` | Configuración de Cloudflare Workers (9 dic): publica `dist/`; el script solo atiende `/api/*`; envío de correo limitado a `info@`. Sin claves ni ID de la cuenta. |
 | `worker/index.js` | Script del Worker (Etapa D): `/api/contacto`, el formulario real (validación, Turnstile, límite de frecuencia y envío a `info@`). |
 | `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `.nvmrc` | Proyecto Astro. Versiones fijas. Sin incrustar recursos como data: ni estilos en línea, para una CSP estricta. |
-| `src/pages/` | `index.astro` (homepage, Etapa C) y `404.astro`. |
+| `src/pages/` | `index.astro` (homepage, Etapa C), `404.astro` y `privacidad.astro` (política de privacidad, BORRADOR del 11 dic). |
 | `src/layouts/Base.astro` | `<head>` común. `noindex` mientras el sitio no esté aprobado. |
 | `src/estilos/` | `tokens.css` (colores, tipografía y espacios de la maqueta) y `global.css`. |
 | `src/datos/` | `sitio.ts` (WhatsApp, destino del formulario, datos legales pendientes) y `empresas.ts` (textos, logos, datos del hero; URL POR CONFIRMAR, P-04). |

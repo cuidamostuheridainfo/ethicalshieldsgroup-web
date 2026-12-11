@@ -69,3 +69,17 @@ test('los textos aprobados están en la página', () => {
     assert.ok(html.includes(t), `falta el texto: ${t}`);
   }
 });
+
+test('la política de privacidad existe, está enlazada y marca lo pendiente (borrador del 11 dic)', () => {
+  const ruta = join(raiz, 'dist', 'privacidad', 'index.html');
+  assert.ok(existsSync(ruta), 'falta dist/privacidad/index.html');
+  const p = readFileSync(ruta, 'utf8');
+  assert.match(p, /<meta name="robots" content="noindex, nofollow"/);
+  assert.equal((p.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(p, /info@ethicalshieldsgroup\.com/);
+  for (const marca of ['data-pendiente="P-06"', 'data-pendiente="P-09"', 'data-pendiente="aprobacion"']) {
+    assert.ok(p.includes(marca), `falta la marca ${marca}`);
+  }
+  for (const proveedor of ['Cloudflare', 'Turnstile', 'Microsoft 365']) assert.ok(p.includes(proveedor), `falta ${proveedor}`);
+  assert.ok((html.match(/href="\/privacidad\/"/g) || []).length >= 2, 'el formulario y el pie deben enlazar la política');
+});
