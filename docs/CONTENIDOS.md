@@ -53,7 +53,7 @@ Textos anteriores (19 nov), reemplazados: Medical Shields "Especializada en solu
 | Título | Más que empresas. Un ecosistema conectado. | APROBADO |
 | Texto | En Ethical Shields Group integramos salud, tecnología e innovación para ofrecer soluciones que conectan personas, profesionales y organizaciones. | APROBADO |
 | Cierre | Cuatro empresas especializadas. Una visión compartida. Más posibilidades. | APROBADO |
-| Trayectoria breve | Hace más de seis años comenzamos acercando soluciones médicas internacionales a Venezuela. Hoy impulsamos la atención especializada, el intercambio científico y la innovación tecnológica: desde soluciones orientadas a vivir más años con salud y autonomía hasta aplicaciones con IA que ayudan a las empresas a automatizar procesos y gestionar mejor sus operaciones. | APROBADO (23 nov). "Más de seis años" cuenta desde 2019, inicio de Medical Shields; Jenny confirmará la fecha |
+| Trayectoria breve | Hace más de seis años comenzamos acercando soluciones médicas internacionales a Venezuela. Hoy impulsamos la atención especializada, el intercambio científico y la innovación tecnológica: desde soluciones orientadas a vivir más años con salud y autonomía hasta aplicaciones con IA que ayudan a las empresas a automatizar procesos y gestionar mejor sus operaciones. | APROBADO (23 nov). "Más de seis años" cuenta desde 2019, inicio de Medical Shields; fecha confirmada por Jenny el 11 dic |
 | Enlace de cierre | Descubre cómo nuestras empresas pueden conectar contigo → (lleva a #empresas; enlace en negrita con subrayado turquesa, no botón) | APROBADO (23 nov). Reemplaza el botón "Conoce nuestras empresas" de esta sección |
 
 ## 3. Nuestro ecosistema
@@ -85,6 +85,13 @@ Textos de Jenny, 23 nov. Reemplazan el título "Innovación que genera solucione
 | Recuadro: texto | Exploramos cómo el conocimiento científico y las nuevas tecnologías pueden transformar la prevención, el cuidado y la calidad de vida. | APROBADO (23 nov) |
 | Botón | Conoce nuestra visión de innovación → | APROBADO (23 nov). Lleva a la web de péptidos (Jenny, 23 nov), que pasará a alojarse en Ethical Shields Group. Por ahora apunta a peptidos.medical-shields.com hasta tener la dirección nueva |
 
+## 4b. Innovación: cinta provisional (11 dic, Jenny)
+
+| Elemento | Texto | Estado |
+| --- | --- | --- |
+| Cinta del recuadro | Próximamente | APROBADO (Jenny, 11 dic), mientras la gerencia decide a dónde lleva el botón |
+| Botón «Conoce nuestra visión de innovación» | Visible pero desactivado, sin enlace | Provisional |
+
 ## 5. Contacto
 
 | Elemento | Texto | Estado |
@@ -108,7 +115,7 @@ Textos anteriores (propuesta de la Etapa A), reemplazados el 7 dic por los de la
 | Elemento | Texto | Estado |
 | --- | --- | --- |
 | Número | +58 412-2853958 (Medical Shields) | APROBADO |
-| Mensaje precargado | Hola, estoy visitando la página de Ethical Shields Group y quisiera recibir más información. | APROBADO |
+| Mensaje precargado | Hola, estoy visitando la página de Ethical Shields Group y quisiera recibir más información. | APROBADO; con punto final en el sitio desde el 11 dic |
 | Etiqueta accesible | Escríbenos por WhatsApp | PROPUESTA |
 
 ## Pie
@@ -123,5 +130,5 @@ Textos anteriores (propuesta de la Etapa A), reemplazados el 7 dic por los de la
 
 | Elemento | Texto | Estado |
 | --- | --- | --- |
-| Título de la pestaña | Ethical Shields Group · Salud, Tecnología e Innovación | PROPUESTA |
-| Descripción (máximo 155 caracteres) | Grupo empresarial que integra salud, tecnología e innovación a través de cuatro empresas especializadas con una visión compartida. | PROPUESTA |
+| Título de la pestaña | Ethical Shields Group · Salud, Tecnología e Innovación | APROBADO (Jenny, 11 dic) |
+| Descripción (máximo 155 caracteres) | Grupo empresarial que integra salud, tecnología e innovación a través de cuatro empresas especializadas con una visión compartida. | APROBADO (Jenny, 11 dic) |

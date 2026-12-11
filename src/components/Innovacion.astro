@@ -10,12 +10,15 @@ const t = es.innovacion;
       <h2 id="titulo-innovacion">{t.tituloLinea1}<br>{t.tituloLinea2}</h2>
       <p class="texto-grande">{t.texto}</p>
     </div>
-    <div class="destacado" data-entrada-seccion="recuadro">
+    <div class={enlaceInnovacion.url ? 'destacado' : 'destacado con-cinta'} data-entrada-seccion="recuadro">
+      {!enlaceInnovacion.url && <span class="cinta-proximamente">{t.proximamente}</span>}
       <p class="destacado-etiqueta">{t.recuadroEtiqueta}</p>
       <h3>{t.recuadroTitulo}</h3>
       <p class="destacado-texto">{t.recuadroTexto}</p>
-      <div><a class="boton boton-marino" href={enlaceInnovacion.url} target="_blank" rel="noopener" data-url-confirmada={String(enlaceInnovacion.urlConfirmada)}>{t.boton}
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      {enlaceInnovacion.url
+        ? <div><a class="boton boton-marino" href={enlaceInnovacion.url} target="_blank" rel="noopener" data-url-confirmada={String(enlaceInnovacion.urlConfirmada)}>{t.boton}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        : <div><span class="boton boton-marino boton-inactivo" aria-disabled="true">{t.boton} <span class="solo-lectores">({t.proximamente})</span></span></div>}
     </div>
   </div>
 </section>

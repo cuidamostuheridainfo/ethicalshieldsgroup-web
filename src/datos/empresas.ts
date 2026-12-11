@@ -1,6 +1,7 @@
 // Las cuatro empresas del grupo, en el orden aprobado (23 nov 2026): Medical Shields, Cuidamos tu Herida,
 // Cumbre CHP y Ethical Shields AI. Textos: docs/CONTENIDOS.md (APROBADOS el 23 nov).
-// Las URL son las de la maqueta y quedan POR CONFIRMAR (P-04): `urlConfirmada: false`.
+// URL de las empresas: las actuales, confirmadas por Jenny el 11 dic (P-04); se cambian cuando cada web se actualice.
+// medical-shields.com redirige a medicalshields.com (comprobado el 11 dic). El enlace de Innovación sigue sin confirmar.
 export type IdEmpresa = 'medical' | 'cth' | 'cumbre' | 'ai';
 
 export interface Empresa {
@@ -24,7 +25,7 @@ export interface Empresa {
 export const empresas: Empresa[] = [
   {
     id: 'medical', nombre: 'Medical Shields',
-    url: 'https://medicalshields.com/', urlConfirmada: false, // ¿medicalshields.com o medical-shields.com? (P-04)
+    url: 'https://medicalshields.com/', urlConfirmada: true,
     texto: 'Acercamos a Venezuela soluciones internacionales para el cuidado de la piel y la innovación farmacéutica, como representantes exclusivos de laboratorios especializados.',
     boton: 'Conoce nuestras soluciones',
     logo: '/imagenes/empresas/medical-shields.svg',
@@ -34,7 +35,7 @@ export const empresas: Empresa[] = [
   },
   {
     id: 'cth', nombre: 'Cuidamos tu Herida',
-    url: 'https://cuidamostuherida.com/', urlConfirmada: false,
+    url: 'https://cuidamostuherida.com/', urlConfirmada: true,
     texto: 'Cuidado médico avanzado de la piel y las heridas, con enfoque en prevención y longevidad. Atención para pacientes y soluciones para empresas, organizaciones y seguros.',
     boton: 'Explora nuestros servicios',
     logo: '/imagenes/empresas/cuidamos-tu-herida.png',
@@ -44,7 +45,7 @@ export const empresas: Empresa[] = [
   },
   {
     id: 'cumbre', nombre: 'Cumbre CHP',
-    url: 'https://cumbrechp.org/', urlConfirmada: false,
+    url: 'https://cumbrechp.org/', urlConfirmada: true,
     texto: 'Conectamos profesionales de distintas disciplinas para compartir avances y explorar el futuro de la medicina. Próximo encuentro: medicina en desastres y tecnología para la longevidad.',
     boton: 'Descubre la próxima Cumbre',
     logo: '/imagenes/empresas/cumbre-chp.png',
@@ -54,7 +55,7 @@ export const empresas: Empresa[] = [
   },
   {
     id: 'ai', nombre: 'Ethical Shields AI',
-    url: 'https://ethicalshields.ai/', urlConfirmada: false,
+    url: 'https://ethicalshields.ai/', urlConfirmada: true,
     texto: 'Transformamos procesos dispersos en una gestión conectada. Desarrollamos aplicaciones con IA para automatizar operaciones, desde la captación de clientes hasta la cobranza, los pagos y los bancos.',
     boton: 'Explora lo que desarrollamos',
     logo: '/imagenes/empresas/ethical-shields-ai.png', logoEmblema: true,
@@ -64,5 +65,7 @@ export const empresas: Empresa[] = [
   },
 ];
 
-// Botón de Innovación: web de péptidos (Jenny, 23 nov). Dirección provisional hasta definir la nueva (PENDIENTES, paso 6).
-export const enlaceInnovacion = { url: 'https://peptidos.medical-shields.com/', urlConfirmada: false };
+// Botón de Innovación (11 dic, Jenny): «Próximamente» mientras la gerencia decide a dónde lleva.
+// Antes llevaba a peptidos.medical-shields.com (hoy 404; el sitio pasa a peptidos.longevityshields.com como empresa independiente).
+// Para reactivarlo basta con poner la dirección en `url`: el botón vuelve a ser un enlace y la cinta desaparece.
+export const enlaceInnovacion = { url: null as string | null, urlConfirmada: false };

@@ -2,7 +2,9 @@
 
 Última actualización: 9 de diciembre de 2026.
 
-**Resumen para retomar (9 dic, 12:00):** **el DNS de `ethicalshieldsgroup.com` está en Cloudflare** desde las 11:49, con los 13 registros de correo copiados y comprobados. El correo de `info@` funciona en los dos sentidos: SPF, DKIM y DMARC en PASS. El dominio sigue registrado en GoDaddy, y la zona de GoDaddy se conserva como respaldo. La raíz del dominio no tiene web hasta la Etapa E. Detalle en `docs/DNS-CLOUDFLARE.md`. Siguiente bloque de la Etapa D: prueba de Cloudflare Email Service (ver PENDIENTES).
+**Resumen para retomar (11 dic, mediodía):** el **formulario real funciona** en el entorno de prueba, probado por Jenny en PC y en iPhone: Turnstile, envío con Cloudflare Email Service a `info@` desde `formulario@formulario.ethicalshieldsgroup.com` y respuesta directa a quien escribe. Los bloques 1 a 4 de la Etapa D están terminados. Quedan los datos legales, la política de privacidad, y el SEO y la seguridad (ver PENDIENTES).
+
+**Resumen del 9 dic, 12:00:** **el DNS de `ethicalshieldsgroup.com` está en Cloudflare** desde las 11:49, con los 13 registros de correo copiados y comprobados. El correo de `info@` funciona en los dos sentidos: SPF, DKIM y DMARC en PASS. El dominio sigue registrado en GoDaddy, y la zona de GoDaddy se conserva como respaldo. La raíz del dominio no tiene web hasta la Etapa E. Detalle en `docs/DNS-CLOUDFLARE.md`. Siguiente bloque de la Etapa D: prueba de Cloudflare Email Service (ver PENDIENTES).
 
 **Resumen de la tarde del 9 dic (antes del cambio):** Jenny autorizó la **Etapa D** y eligió **Cloudflare Email Service** para el formulario. Eso adelanta a la Etapa D el cambio del DNS de `ethicalshieldsgroup.com` a Cloudflare, con autorización específica y procedimiento escrito antes. Primer paso: el inventario del DNS actual en GoDaddy (ver PENDIENTES).
 
@@ -13,6 +15,19 @@
 **Resumen del 7 dic:** las **Etapas B y C están hechas en local** y en GitHub (commits `2d10345` y `95f69d2`). El sitio en Astro (`src/`) reproduce la maqueta aprobada (`diseno/maqueta/`) en PC, tableta y teléfono, con el formulario en modo simulado. Pasa 15 de 15 pruebas (`npm run verificar`), y Jenny lo revisó en Windows (Node.js 24.18.0) y en su iPhone. No hay cuentas ni servicios creados, y no se tocaron Cloudflare, GoDaddy, el DNS, el dominio ni el correo. El repositorio sigue público. El siguiente paso es la parte de la Etapa B en Cloudflare, que necesita la cuenta del grupo, los correos para Access y la autorización de Jenny (ver PENDIENTES).
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
+
+## 11 dic 2026, tarde: datos y textos (Etapa D, bloque 5)
+
+- **Decisiones de Jenny:** la empresa matriz todavía no está constituida (sin razón social, RIF ni domicilio); responsable de los datos y plazo de conservación sin definir, por ahora los correos los recibe Jenny; URL de las empresas: las actuales, que se cambian cuando cada web se actualice; año de inicio 2019 confirmado; título y descripción para Google aprobados; mensaje de WhatsApp a criterio de Claude: va con punto final, como en CONTENIDOS.
+- **Aplicado en el sitio:** las cuatro URL de las empresas marcadas como confirmadas (`urlConfirmada: true`), WhatsApp con punto final y los comentarios actualizados. Pruebas: 29 de 29.
+- **Comprobado el 11 dic:** las cuatro webs responden 200. `medical-shields.com` y `www.medical-shields.com` redirigen a `medicalshields.com`, la que usa el sitio, así que la duda de P-04 sobre Medical Shields queda resuelta.
+- **Problema encontrado: el botón de Innovación lleva a `peptidos.medical-shields.com`, que hoy responde 404.** Según Jenny (11 dic, en el proyecto de péptidos), ese sitio se traslada a `peptidos.longevityshields.com` como empresa independiente, sin relación visible con Medical Shields ni con Ethical Shields Group. Por eso el botón no debe llevar a la web nueva sin una decisión de Jenny.
+- **Decisión de Jenny (11 dic):** mientras la gerencia decide, el recuadro lleva una cinta diagonal «Próximamente» y el botón queda visible pero desactivado, sin enlace. Para reactivarlo basta con poner la dirección en `enlaceInnovacion.url` (`src/datos/empresas.ts`).
+
+## 11 dic 2026, mediodía: formulario real publicado y probado
+
+- **Publicado** en el entorno de prueba: versión `14cf48bb`, compilada desde el commit «Etapa D: formulario real…». El Worker tiene el secreto `TURNSTILE_SECRET` (cifrado), `CORREO` y `LIMITE_CONTACTO`. **El límite de frecuencia sí está disponible en el plan gratuito** (queda resuelta la duda).
+- **Prueba de Jenny en PC y en iPhone:** Turnstile verifica solo («¡Operación exitosa!», modo Managed), el formulario muestra «Recibimos tu solicitud. Gracias por contactarnos.» y deja los campos vacíos, el correo llega a `info@` y «Responder» va al correo escrito en el formulario. **Bloque 4 de la Etapa D terminado.**
 
 ## 11 dic 2026: Etapa D, bloque 4 (formulario real), código listo
 

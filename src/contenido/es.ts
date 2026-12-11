@@ -29,7 +29,7 @@ export const es = {
     tituloLinea2: 'Un ecosistema conectado.',
     texto: 'En Ethical Shields Group integramos salud, tecnología e innovación para ofrecer soluciones que conectan personas, profesionales y organizaciones.',
     cierre: 'Cuatro empresas especializadas. Una visión compartida. Más posibilidades.',
-    // «Hace más de seis años» cuenta desde 2019: POR CONFIRMAR el año de inicio (PENDIENTES, paso 4).
+    // «Hace más de seis años» cuenta desde 2019, inicio de Medical Shields (confirmado por Jenny el 11 dic).
     trayectoria: 'Hace más de seis años comenzamos acercando soluciones médicas internacionales a Venezuela. Hoy impulsamos la atención especializada, el intercambio científico y la innovación tecnológica: desde soluciones orientadas a vivir más años con salud y autonomía hasta aplicaciones con IA que ayudan a las empresas a automatizar procesos y gestionar mejor sus operaciones.',
     enlace: 'Descubre cómo nuestras empresas pueden conectar contigo',
   },
@@ -47,6 +47,7 @@ export const es = {
     recuadroTitulo: 'Una mirada hacia la longevidad',
     recuadroTexto: 'Exploramos cómo el conocimiento científico y las nuevas tecnologías pueden transformar la prevención, el cuidado y la calidad de vida.',
     boton: 'Conoce nuestra visión de innovación',
+    proximamente: 'Próximamente', // cinta del recuadro mientras el botón no tenga destino (11 dic)
   },
   contacto: {
     etiqueta: 'Contacto',

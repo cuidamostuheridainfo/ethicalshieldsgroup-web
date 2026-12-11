@@ -12,21 +12,14 @@
    3. **Prueba de Email Service:** ~~registrar `info@` como destinatario verificado~~ (hecho, «Verified») y ~~alta para envío~~ (hecho en el subdominio `formulario`, 9 dic). Envío de prueba hecho el 9 dic: llegó a la bandeja de entrada de `info@`. **Bloque 3 terminado.** La ruta temporal `/api/prueba-correo` se quita en el bloque 4, al crear la del formulario.
    4. **Formulario real.** Código listo el 11 dic: `/api/contacto` en `worker/index.js`, formulario con campo trampa y Turnstile, 29 de 29 pruebas. Falta, en orden:
       - ~~widget de Turnstile~~: creado el 11 dic por Claude (a pedido de Jenny), «Formulario web Ethical Shields Group», modo Managed, sin pre-clearance, con los hostnames del entorno de prueba, el dominio y `www`. Clave pública en `src/datos/sitio.ts`;
-      - Jenny guarda la clave secreta en el Worker como secreto `TURNSTILE_SECRET` (nunca en el chat ni en el repositorio);
-      - commit, compilación (confirma si el límite de frecuencia está disponible en el plan gratuito) y prueba de envío en PC y en iPhone.
+      - ~~secreto `TURNSTILE_SECRET`~~: guardado por Jenny en el Worker el 11 dic;
+      - ~~commit, compilación y prueba~~: **hecho el 11 dic.** Versión `14cf48bb`; el límite de frecuencia sí está disponible en el plan gratuito. Probado por Jenny en PC y en iPhone. **Bloque 4 terminado.**
    5. **Datos y textos** (en paralelo, no bloquean los pasos anteriores): ver el punto 4 y los textos del punto 3.
    6. **Política de privacidad:** borrador de Claude con los datos de P-06 y P-09. Conviene una revisión legal antes de publicar.
    7. **SEO y seguridad:** JSON-LD, imagen para redes (P-10), CSP activa, Lighthouse, axe y prueba con teclado.
 2. **Repositorio privado.** Jenny decide cuándo cambiarlo, en GitHub: Settings → General → Danger Zone → Change visibility. Workers Builds funciona con repositorios privados y el entorno de Cloudflare ya reemplaza al enlace de GitHub Pages. En el plan gratuito, GitHub Pages se apaga y el enlace de la maqueta deja de funcionar. Opcional: en GitHub Desktop, usar el correo privado de GitHub para los próximos commits.
-3. **Textos por confirmar (Jenny):**
-   - el mensaje de WhatsApp, con o sin punto final;
-   - el título de la pestaña y la descripción (propuesta SEO de CONTENIDOS);
-4. **Datos que administración reúne en paralelo** (no bloquean Cloudflare, sí la Etapa D):
-   - razón social, RIF y domicilio (P-06);
-   - responsable de los datos del formulario y plazo de conservación (P-09);
-   - direcciones definitivas de las empresas (P-04);
-   - el año de inicio (2019);
-   - las observaciones del comité, si llegan más.
+3. ~~Textos por confirmar~~ **Resuelto el 11 dic (Jenny):** WhatsApp con punto final; título y descripción para Google aprobados; año de inicio 2019 confirmado; URL de las empresas: las actuales (P-04).
+4. **Datos legales (11 dic):** la empresa matriz todavía no está constituida, así que no hay razón social, RIF ni domicilio (P-06). El responsable de los datos del formulario y el plazo de conservación no están definidos; por ahora Jenny recibe los correos (P-09). **Pendiente de la gerencia:** a dónde lleva el botón de Innovación. Mientras tanto, cinta «Próximamente» (ver ESTADO, 11 dic).
 5. **Etapa D:** ver el punto 1.
 6. **Etapa E (necesita autorización aparte):** aprobación final, conexión del dominio al Worker (el DNS ya estará en Cloudflare desde la Etapa D), quitar `noindex` y pruebas sobre el dominio real.
 

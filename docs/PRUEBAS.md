@@ -1,5 +1,13 @@
 # Pruebas
 
+## 11 dic 2026: formulario real (Etapa D, bloque 4)
+
+- **Pruebas automáticas:** 29 de 29 en Linux y en Windows (PC de Jenny). Cubren la configuración, el envío válido (un solo correo a `info@`, remitente del subdominio y «Responder» a la persona), el rechazo de otro método, otro origen u otro formato, del cuerpo demasiado grande y de los datos inválidos campo por campo, el campo trampa, Turnstile inválido, el límite de frecuencia, la falta del secreto, el fallo de Email Service sin exponer datos y los saltos de línea en el asunto.
+- **Wrangler en modo simulado:** reconoce `CORREO`, `LIMITE_CONTACTO` y `ASSETS`.
+- **En Cloudflare (versión `14cf48bb`):** el Worker tiene `TURNSTILE_SECRET`, `CORREO` y `LIMITE_CONTACTO`.
+- **Jenny, en PC (Chrome) y en iPhone (Safari), con sesión de Access:** Turnstile verifica solo, sale el mensaje de éxito aprobado, el correo llega a `info@` y «Responder» va al correo de la persona. En el teléfono, la casilla de Turnstile se ve bien.
+- **Pendiente:** probar la CSP activa (hoy en Report-Only) con Turnstile, Lighthouse y axe (bloque 7).
+
 ## 9 dic 2026: envío de prueba con Cloudflare Email Service
 
 - Pruebas automáticas: 24 de 24 en Linux y en Windows (PC de Jenny). Wrangler en modo simulado reconoce los bindings `CORREO` (solo `info@`) y `ASSETS`.

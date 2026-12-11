@@ -8,8 +8,8 @@ export const sitio = {
   whatsapp: {
     numero: '+58 412-2853958', // Medical Shields
     enlace: 'https://wa.me/584122853958',
-    // Igual que en la maqueta. CONTENIDOS lo escribe con punto final; se unifica cuando Jenny lo confirme.
-    mensaje: 'Hola, estoy visitando la página de Ethical Shields Group y quisiera recibir más información',
+    // Con punto final, como en CONTENIDOS (11 dic: Jenny lo dejó a criterio; se unifica con CONTENIDOS).
+    mensaje: 'Hola, estoy visitando la página de Ethical Shields Group y quisiera recibir más información.',
   },
   correoFormulario: 'info@ethicalshieldsgroup.com', // destino del formulario (D-05): lo envía el Worker (worker/index.js)
   // Clave pública del widget de Turnstile «Formulario web Ethical Shields Group» (11 dic; no es secreta).

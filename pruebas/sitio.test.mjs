@@ -23,8 +23,12 @@ test('el ecosistema tiene las cuatro empresas en el orden aprobado', () => {
   assert.deepEqual(nombres, ['Medical Shields', 'Cuidamos tu Herida', 'Cumbre CHP', 'Ethical Shields AI']);
 });
 
-test('los enlaces sin confirmar siguen marcados como pendientes (P-04)', () => {
-  assert.ok((html.match(/data-url-confirmada="false"/g) || []).length >= 9, 'faltan marcas de URL sin confirmar');
+test('las URL de las empresas están confirmadas (P-04, 11 dic) e Innovación muestra «Próximamente»', () => {
+  assert.equal((html.match(/data-url-confirmada="false"/g) || []).length, 0, 'no debe quedar ningún enlace sin confirmar');
+  assert.doesNotMatch(html, /peptidos\.medical-shields\.com/, 'el enlace antiguo de péptidos (404) no debe estar');
+  assert.match(html, /<span class="cinta-proximamente">Próximamente<\/span>/);
+  assert.match(html, /class="boton boton-marino boton-inactivo" aria-disabled="true"/);
+  assert.ok((html.match(/data-url-confirmada="true"/g) || []).length >= 8, 'faltan las marcas de URL confirmadas');
 });
 
 test('los datos legales pendientes siguen identificados (P-06)', () => {
