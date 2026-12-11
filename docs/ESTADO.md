@@ -2,7 +2,7 @@
 
 Última actualización: 9 de diciembre de 2026.
 
-**Resumen para retomar (11 dic, tarde):** **la Etapa D está terminada en lo técnico.** En el entorno protegido funcionan el DNS en Cloudflare, el formulario real (Turnstile y Email Service), la política de privacidad (borrador), la CSP activa, la imagen para redes, Open Graph y los datos estructurados; axe no encuentra fallas y Lighthouse da 100 en accesibilidad. **Quedan decisiones, no trabajo técnico:** la razón social, el RIF y el domicilio (la empresa todavía no está constituida), la fecha de aprobación y la revisión legal de la política de privacidad, el destino del botón de Innovación (gerencia) y cuándo pasar el repositorio a privado. Después viene la Etapa E, con autorización aparte.
+**Resumen para retomar (11 dic, tarde):** **la Etapa D está terminada en lo técnico.** En el entorno protegido funcionan el DNS en Cloudflare, el formulario real (Turnstile y Email Service), la política de privacidad (texto aprobado por el abogado), la CSP activa, la imagen para redes, Open Graph y los datos estructurados; axe no encuentra fallas y Lighthouse da 100 en accesibilidad. **Quedan decisiones, no trabajo técnico:** la razón social, el RIF y el domicilio (la empresa todavía no está constituida), avisarle al abogado del ajuste en el apartado de cookies, el destino del botón de Innovación (gerencia) y cuándo pasar el repositorio a privado. Después viene la Etapa E, con autorización aparte.
 
 **Resumen del 11 dic, mediodía:** el **formulario real funciona** en el entorno de prueba, probado por Jenny en PC y en iPhone: Turnstile, envío con Cloudflare Email Service a `info@` desde `formulario@formulario.ethicalshieldsgroup.com` y respuesta directa a quien escribe. Los bloques 1 a 4 de la Etapa D están terminados. Quedan los datos legales, la política de privacidad, y el SEO y la seguridad (ver PENDIENTES).
 
@@ -17,6 +17,13 @@
 **Resumen del 7 dic:** las **Etapas B y C están hechas en local** y en GitHub (commits `2d10345` y `95f69d2`). El sitio en Astro (`src/`) reproduce la maqueta aprobada (`diseno/maqueta/`) en PC, tableta y teléfono, con el formulario en modo simulado. Pasa 15 de 15 pruebas (`npm run verificar`), y Jenny lo revisó en Windows (Node.js 24.18.0) y en su iPhone. No hay cuentas ni servicios creados, y no se tocaron Cloudflare, GoDaddy, el DNS, el dominio ni el correo. El repositorio sigue público. El siguiente paso es la parte de la Etapa B en Cloudflare, que necesita la cuenta del grupo, los correos para Access y la autorización de Jenny (ver PENDIENTES).
 
 **Historial de los resúmenes anteriores:** el 4 dic se publicaron los seis cambios de animación (`0db977f`) y el aviso del correo (`f39672b`), probados en el iPhone de Jenny; ese día también se creó el buzón `info@ethicalshieldsgroup.com`. Hasta el 23 nov la maqueta estaba en revisión del comité (Etapa A).
+
+## 11 dic 2026, tarde: política de privacidad aprobada por el abogado
+
+- Jenny confirmó que la política aprobada por el abogado es la de la Cumbre, que también usan las charlas, y autorizó leer `cumbre-web/politica-de-privacidad.html` solo para copiarla. No se modificó nada en `cumbre-web`.
+- `/privacidad/` tiene ahora ese texto, con el nombre «Ethical Shields Group» y la concordancia gramatical que exige el cambio. Reemplaza al borrador de Claude.
+- Se señaló a Jenny que el apartado de cookies afirma un uso de cookies para estadística que este sitio no tiene (D-10). **Decisión de Jenny (11 dic):** se quita ese texto y el apartado dice que el sitio no usa cookies de estadística, publicidad ni seguimiento.
+- El plazo de conservación de 12 meses que Jenny aprobó para el borrador no figura en el texto aprobado. Si se quiere publicar, también pasa por el abogado.
 
 ## 11 dic 2026, tarde: cierre del bloque 7 en el entorno publicado
 

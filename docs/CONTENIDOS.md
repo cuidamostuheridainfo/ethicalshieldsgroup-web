@@ -92,9 +92,13 @@ Textos de Jenny, 23 nov. Reemplazan el título "Innovación que genera solucione
 | Cinta del recuadro | Próximamente | APROBADO (Jenny, 11 dic), mientras la gerencia decide a dónde lleva el botón |
 | Botón «Conoce nuestra visión de innovación» | Visible pero desactivado, sin enlace | Provisional |
 
-## Política de privacidad (BORRADOR, 11 dic)
+## Política de privacidad (APROBADA, 11 dic)
 
-El texto vive en `src/pages/privacidad.astro`. Son siete apartados: responsable, datos que se recogen, para qué se usan, cómo se tratan (Cloudflare con Turnstile y Email Service, Microsoft 365 y WhatsApp atendido por Medical Shields), plazo de conservación, derechos y cambios. **Estado: BORRADOR.** Plazo de conservación aprobado por Jenny el 11 dic: «Conservamos tu solicitud mientras la atendemos y hasta 12 meses después; luego la eliminamos.» Pendientes: razón social, RIF y domicilio (P-06), fecha de aprobación y revisión legal.
+- **Texto:** el aprobado por el abogado, el mismo de la Cumbre (`cumbre-web/politica-de-privacidad.html`) y de las charlas (confirmado por Jenny el 11 dic). Está en `src/pages/privacidad.astro` y no se edita sin aprobación del abogado.
+- **Únicos cambios:** «la II Cumbre Internacional para el Cuidado Avanzado de Heridas, Piel y Longevidad» pasa a «Ethical Shields Group», y «comprometida» a «comprometido».
+- **Reemplaza** al borrador de Claude de la misma mañana: siete apartados, proveedores y plazo de 12 meses.
+- **Cookies (decisión de Jenny, 11 dic):** se quitó el texto aprobado de ese apartado, que describía cookies de estadística, y quedó: «Este sitio web no utiliza cookies para análisis estadístico, publicidad ni seguimiento de sus visitas.». Es la única diferencia de contenido con el texto aprobado.
+- **Señalado a Jenny, sin cambios:** el apartado de uso de la información admite correos publicitarios, y el formulario no tiene ese uso.
 
 ## 5. Contacto
 

@@ -17,5 +17,5 @@ export const sitio = {
   turnstileSitekey: '0x4AAAAAAGrIaCuxTcSUruLd' as string | null,
   razonSocial: null as string | null, // P-06
   rif: null as string | null, // P-06
-  politicaPrivacidad: '/privacidad/' as string | null, // BORRADOR (11 dic): src/pages/privacidad.astro; faltan P-06, P-09 y la revisión legal
+  politicaPrivacidad: '/privacidad/' as string | null, // texto aprobado por el abogado (el de la Cumbre y las charlas), 11 dic
 } as const;

@@ -71,18 +71,19 @@ test('los textos aprobados están en la página', () => {
   }
 });
 
-test('la política de privacidad existe, está enlazada y marca lo pendiente (borrador del 11 dic)', () => {
+test('la política de privacidad es el texto aprobado por el abogado (Cumbre y charlas), con el nombre del grupo', () => {
   const ruta = join(raiz, 'dist', 'privacidad', 'index.html');
   assert.ok(existsSync(ruta), 'falta dist/privacidad/index.html');
   const p = readFileSync(ruta, 'utf8');
   assert.match(p, /<meta name="robots" content="noindex, nofollow"/);
   assert.equal((p.match(/<h1[\s>]/g) || []).length, 1);
-  assert.match(p, /info@ethicalshieldsgroup\.com/);
-  assert.match(p, /hasta 12 meses después/, 'plazo de conservación aprobado el 11 dic (P-09)');
-  for (const marca of ['data-pendiente="P-06"', 'data-pendiente="aprobacion"']) {
-    assert.ok(p.includes(marca), `falta la marca ${marca}`);
+  for (const t of ['Nuestra política', 'Información que es recogida', 'Uso de la información recogida', 'Cookies', 'Enlaces a terceros', 'Control de su información personal']) {
+    assert.ok(p.includes(`<h2>${t}</h2>`), `falta el apartado ${t}`);
   }
-  for (const proveedor of ['Cloudflare', 'Turnstile', 'Microsoft 365']) assert.ok(p.includes(proveedor), `falta ${proveedor}`);
+  assert.ok(p.includes('Ethical Shields Group no venderá, cederá ni distribuirá la información personal'));
+  assert.ok(p.includes('Este sitio web no utiliza cookies para análisis estadístico, publicidad ni seguimiento de sus visitas.'), 'cookies: el sitio no las usa (11 dic)');
+  assert.doesNotMatch(p, /emplea las cookies/, 'no debe afirmar que usa cookies de estadística');
+  assert.doesNotMatch(p, /II Cumbre Internacional/, 'no debe quedar el nombre de la Cumbre');
   assert.ok((html.match(/href="\/privacidad\/"/g) || []).length >= 2, 'el formulario y el pie deben enlazar la política');
 });
 

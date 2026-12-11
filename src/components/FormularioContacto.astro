@@ -5,7 +5,7 @@ import { es } from '../contenido/es';
 import { sitio } from '../datos/sitio';
 const t = es.contacto;
 const c = t.campos;
-const privacidad = sitio.politicaPrivacidad ?? '#'; // /privacidad/, borrador del 11 dic
+const privacidad = sitio.politicaPrivacidad ?? '#'; // /privacidad/: texto aprobado por el abogado (11 dic)
 const sitekey = sitio.turnstileSitekey; // null mientras no exista el widget (bloque 4)
 ---
 <form id="form-contacto" aria-label="Formulario de contacto" data-turnstile={sitekey ? "activo" : "pendiente"}

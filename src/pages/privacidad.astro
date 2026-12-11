@@ -1,49 +1,37 @@
 ---
-// Política de privacidad · BORRADOR (Etapa D, bloque 6; 11 dic 2026). Pendiente de revisión de Jenny y, antes de publicar, de una revisión legal.
-// Solo contiene datos confirmados (docs/ESTADO.md, 11 dic). Lo que falta va entre corchetes con su código de pendiente.
-// Si cambia algo del formulario o de los proveedores (worker/index.js, D-05), hay que revisar esta página.
+// Política de privacidad (11 dic 2026): texto APROBADO POR EL ABOGADO, el mismo de la Cumbre (cumbre-web/politica-de-privacidad.html)
+// y de las charlas, confirmado por Jenny. Solo cambian el nombre de la entidad y la concordancia gramatical que eso exige
+// («la II Cumbre…» → «Ethical Shields Group»; «comprometida» → «comprometido»). No se edita el contenido sin aprobación del abogado.
+// Única diferencia de contenido (Jenny, 11 dic): el apartado «Cookies» dice que el sitio no las usa, porque no tiene analítica (D-10);
+// el texto aprobado describía cookies de estadística.
 import Base from '../layouts/Base.astro';
 import { sitio } from '../datos/sitio';
-import { empresas } from '../datos/empresas';
-const correo = sitio.correoFormulario;
-const nombresEmpresas = empresas.map((e) => e.nombre);
-const listaEmpresas = `${nombresEmpresas.slice(0, -1).join(', ')} y ${nombresEmpresas.at(-1)}`;
+const N = sitio.nombre;
 ---
-<Base titulo={`Política de privacidad · ${sitio.nombre}`} descripcion={`Cómo trata ${sitio.nombre} los datos que envías en el formulario de contacto.`}>
+<Base titulo={`Política de privacidad · ${N}`} descripcion={`Cómo ${N} usa y protege la información que proporcionan los usuarios de su sitio web.`}>
   <main class="contenedor pagina-simple legal">
     <p class="legal-volver"><a href="/">← Volver al inicio</a></p>
     <h1>Política de privacidad</h1>
-    <p class="legal-fecha" data-pendiente="aprobacion">Borrador · Última actualización: [fecha de aprobación]</p>
 
-    <h2>1. Quién es responsable de tus datos</h2>
-    <p>Este sitio pertenece a {sitio.nombre}, grupo empresarial integrado por {listaEmpresas}.</p>
-    <p data-pendiente="P-06">[Razón social, RIF y domicilio: pendientes.]</p>
-    <p>Para cualquier consulta sobre tus datos, escríbenos a <a href={`mailto:${correo}`}>{correo}</a>.</p>
+    <h2>Nuestra política</h2>
+    <p>La presente Política de Privacidad establece los términos en que {N} usa y protege la información que es proporcionada por sus usuarios al momento de utilizar su sitio web. Estamos comprometidos con la seguridad de los datos de sus usuarios. Cuando le pedimos llenar los campos de información personal con la cual usted pueda ser identificado, lo hacemos asegurando que sólo se empleará de acuerdo con los términos de este documento. Sin embargo esta Política de Privacidad puede cambiar con el tiempo o ser actualizada por lo que le recomendamos y enfatizamos revisar continuamente esta página para asegurarse que está de acuerdo con dichos cambios.</p>
 
-    <h2>2. Qué datos recogemos</h2>
-    <p>Solo los que escribes en el formulario de contacto: nombre y apellido, correo electrónico, empresa u organización (opcional), motivo de contacto y mensaje, además de tu aceptación de esta política.</p>
-    <p>Este sitio no usa cookies de publicidad ni herramientas de analítica.</p>
+    <h2>Información que es recogida</h2>
+    <p>Nuestro sitio web podrá recoger información personal por ejemplo: Nombre, información de contacto como su dirección de correo electrónica e información demográfica.</p>
 
-    <h2>3. Para qué los usamos</h2>
-    <p>Únicamente para responder tu solicitud. No los usamos para enviarte publicidad, y no los vendemos ni los cedemos a terceros con fines comerciales.</p>
+    <h2>Uso de la información recogida</h2>
+    <p>Nuestro sitio web emplea la información con el fin de proporcionar el mejor servicio posible para mejorar nuestros productos y servicios. Es posible que sean enviados correos electrónicos periódicamente a través de nuestro sitio con ofertas especiales, nuevos productos y otra información publicitaria que consideremos relevante para usted o que pueda brindarle algún beneficio, estos correos electrónicos serán enviados a la dirección que usted proporcione.</p>
+    <p>{N} está altamente comprometido para cumplir con el compromiso de mantener su información segura.</p>
 
-    <h2>4. Cómo los tratamos</h2>
-    <p>Cuando envías el formulario, tus datos se envían por correo electrónico a {correo}. El sitio no los guarda en ninguna base de datos.</p>
-    <p>Para esto intervienen dos proveedores:</p>
-    <ul>
-      <li><strong>Cloudflare</strong> aloja el sitio, envía el correo y, con su servicio Turnstile, comprueba que quien envía el formulario es una persona. Para esa comprobación, Turnstile procesa datos técnicos del navegador y de la conexión, como la dirección IP.</li>
-      <li><strong>Microsoft 365</strong> aloja el buzón donde recibimos tu solicitud.</li>
-    </ul>
-    <p>Estos proveedores pueden tratar los datos fuera de Venezuela.</p>
-    <p>Si nos escribes por WhatsApp, la conversación la atiende el equipo de Medical Shields y se rige además por las condiciones de WhatsApp.</p>
+    <h2>Cookies</h2>
+    {/* 11 dic (Jenny): este sitio no usa cookies de estadística (D-10), así que se quitó el texto aprobado de este apartado y se indica que no las usa. */}
+    <p>Este sitio web no utiliza cookies para análisis estadístico, publicidad ni seguimiento de sus visitas.</p>
 
-    <h2>5. Cuánto tiempo los conservamos</h2>
-    <p>Conservamos tu solicitud mientras la atendemos y hasta 12 meses después; luego la eliminamos.</p>
+    <h2>Enlaces a terceros</h2>
+    <p>Este sitio web pudiera contener enlaces a otros sitios que pudieran ser de su interés. Una vez que usted de clic en estos enlaces y abandone nuestra página, ya no tenemos control sobre al sitio al que es redirigido y por lo tanto no somos responsables de los términos o privacidad ni de la protección de sus datos en esos otros sitios terceros. Dichos sitios están sujetos a sus propias políticas de privacidad por lo cual es recomendable que los consulte para confirmar que usted está de acuerdo con estas.</p>
 
-    <h2>6. Tus derechos</h2>
-    <p>Puedes pedirnos en cualquier momento que te digamos qué datos tuyos tenemos, que los corrijamos o que los eliminemos. Escríbenos a <a href={`mailto:${correo}`}>{correo}</a>.</p>
-
-    <h2>7. Cambios en esta política</h2>
-    <p>Si la cambiamos, publicaremos la nueva versión en esta página con su fecha.</p>
+    <h2>Control de su información personal</h2>
+    <p>{N} no venderá, cederá ni distribuirá la información personal que sea recopilada sin su consentimiento, salvo que sea requerido por un juez con un orden judicial.</p>
+    <p>{N} se reserva el derecho de cambiar los términos de la presente Política de Privacidad en cualquier momento.</p>
   </main>
 </Base>

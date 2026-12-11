@@ -1,5 +1,10 @@
 # Decisiones vigentes
 
+## 11 dic 2026: política de privacidad (Jenny)
+
+- Se usa el texto aprobado por el abogado (el de la Cumbre y las charlas), con «Ethical Shields Group» como entidad. No se edita sin aprobación.
+- Única excepción: el apartado «Cookies» dice que el sitio no usa cookies de estadística, publicidad ni seguimiento, porque no tiene analítica (D-10).
+
 ## 11 dic 2026: azul para textos sobre fondo claro (Jenny)
 
 - Los textos en el azul de acento sobre fondo claro pasan de `#0E8FCB` a **`#0A76A8`** (token `--azul-texto`), porque `#0E8FCB` no cumple el contraste WCAG AA en tamaños pequeños. Se aplica a las etiquetas de sección, los enlaces sobre fondo claro (el de privacidad del formulario y el de la 404, entre otros), el aviso de estado del formulario y el botón «Sí, corregir». Estos dos últimos tenían el mismo problema y solo aparecen al usar el formulario.
